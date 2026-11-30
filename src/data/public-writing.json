@@ -1,18 +1,18 @@
 {
-  "refreshed": "2026-11-22T23:42:45.966086+00:00",
+  "refreshed": "2026-11-30T00:35:56.616335+00:00",
   "windowDays": 90,
-  "windowStart": "2026-08-24",
+  "windowStart": "2026-09-01",
   "sources": [
     {
       "name": "LinkedIn",
       "status": "fresh",
-      "lastSuccess": "2026-11-22T23:42:45.966086+00:00",
+      "lastSuccess": "2026-11-30T00:35:56.616335+00:00",
       "error": null
     },
     {
       "name": "Medium",
       "status": "fresh",
-      "lastSuccess": "2026-11-22T23:42:45.966086+00:00",
+      "lastSuccess": "2026-11-30T00:35:56.616335+00:00",
       "error": null
     },
     {
@@ -24,11 +24,84 @@
     {
       "name": "Cosmic Notebook",
       "status": "fresh",
-      "lastSuccess": "2026-11-22T23:42:45.966086+00:00",
+      "lastSuccess": "2026-11-30T00:35:56.616335+00:00",
       "error": null
     }
   ],
   "entries": [
+    {
+      "title": "How Mercury may have kept its giant-impact makeover",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-29_solar-system_mercury-mantle-dust/",
+      "published": "2026-11-29T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "Mercury may have lost much of its rocky mantle in a giant impact, but the ejected material should have threatened to fall back. New simulations suggest collisions could grind that debris into dust and remove it faster than Mercury could reclaim it.",
+      "tags": [
+        "Solar System & Planetary Science",
+        "Planet Formation"
+      ]
+    },
+    {
+      "title": "A consistent weigh-in redraws four sub-Neptune interiors",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-28_exoplanets_sub-neptune-mass-recheck/",
+      "published": "2026-11-28T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "Astronomers reanalysed 1,039 velocity measurements with one consistent framework and obtained robust masses for four transiting sub-Neptunes. One is compatible with Earth-like rock, while the other three need water or a thin hydrogen-helium envelope.",
+      "tags": [
+        "Exoplanets"
+      ]
+    },
+    {
+      "title": "Molecular clouds may preserve a hidden microquasar's jet tracks",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-27_black-holes_hess-j1023-jet-fossils/",
+      "published": "2026-11-27T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "ALMA has resolved dozens of thin molecular filaments around the bright gamma-ray source HESS J1023−575. Their alignment and shape match simulations of a long-lived microquasar jet, suggesting that cold gas can preserve the tracks of a compact engine after the jet itself fades.",
+      "tags": [
+        "Black Holes",
+        "Stars & Stellar Evolution"
+      ]
+    },
+    {
+      "title": "The Milky Way's Norma arm may be a star-forming shock front",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-26_galaxies_norma-arm-bar-shock-front/",
+      "published": "2026-11-26T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "Young-star masers used to map part of the Norma spiral arm line up with a simulated shock along the Milky Way's central bar. The result suggests that this familiar section of the Galaxy's map may instead be a star-forming dust lane shaped by the bar.",
+      "tags": [
+        "Galaxies & Galactic Evolution"
+      ]
+    },
+    {
+      "title": "Webb reads a star's final mixing in Cassiopeia A's dust",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-25_stars_cassiopeia-a-dust-shell-merger/",
+      "published": "2026-11-25T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "Webb has separated the infrared fingerprints of dust in three tiny regions of the Cassiopeia A supernova remnant. Their sharply different chemistry suggests that burning layers inside the original star mixed shortly before its core collapsed.",
+      "tags": [
+        "Stars & Stellar Evolution"
+      ]
+    },
+    {
+      "title": "Euclid finds a 360-million-solar-mass black hole at cosmic dawn",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-24_cosmology_euclid-farthest-quasar/",
+      "published": "2026-11-24T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "Euclid has found the most distant confirmed quasar, seen when the Universe was about 630 million years old. Its central black hole already held roughly 360 million Suns' worth of mass, yet it was feeding well below its theoretical limit when observed.",
+      "tags": [
+        "Black Holes",
+        "Cosmology & Early Universe"
+      ]
+    },
+    {
+      "title": "Tiny solar explosions reveal reconnection near the visible surface",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-23_sun-space-weather_ellerman-bombs-reconnection/",
+      "published": "2026-11-23T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "The Inouye Solar Telescope has measured the magnetic fields, temperatures, and motions inside 14 Ellerman bombs, brief flashes low in the Sun's atmosphere. The observations provide direct spectropolarimetric evidence that magnetic reconnection can occur close to the visible surfa",
+      "tags": [
+        "Sun & Space Weather"
+      ]
+    },
     {
       "title": "A lattice algorithm found a pulsar hidden in sparse gamma rays",
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-22_stars_lattice-gamma-ray-pulsar/",
@@ -1482,44 +1555,45 @@
       "windowDays": null,
       "entries": [
         {
-          "title": "A lattice algorithm found a pulsar hidden in sparse gamma rays",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-22_stars_lattice-gamma-ray-pulsar/",
-          "published": "2026-11-22T00:00:00+00:00",
+          "title": "How Mercury may have kept its giant-impact makeover",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-29_solar-system_mercury-mantle-dust/",
+          "published": "2026-11-29T00:00:00+00:00",
           "source": "Cosmic Notebook",
-          "excerpt": "A new search method uncovered PSR J1622-7204, a neutron star that spins 261 times each second, in 15 years of sparse gamma-ray data. By turning the missing rotations between photons into a geometry problem, the researchers cut a previously unsuccessful search from centuries of pr",
+          "excerpt": "Mercury may have lost much of its rocky mantle in a giant impact, but the ejected material should have threatened to fall back. New simulations suggest collisions could grind that debris into dust and remove it faster than Mercury could reclaim it.",
           "tags": [
+            "Solar System & Planetary Science",
+            "Planet Formation"
+          ]
+        },
+        {
+          "title": "A consistent weigh-in redraws four sub-Neptune interiors",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-28_exoplanets_sub-neptune-mass-recheck/",
+          "published": "2026-11-28T00:00:00+00:00",
+          "source": "Cosmic Notebook",
+          "excerpt": "Astronomers reanalysed 1,039 velocity measurements with one consistent framework and obtained robust masses for four transiting sub-Neptunes. One is compatible with Earth-like rock, while the other three need water or a thin hydrogen-helium envelope.",
+          "tags": [
+            "Exoplanets"
+          ]
+        },
+        {
+          "title": "Molecular clouds may preserve a hidden microquasar's jet tracks",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-27_black-holes_hess-j1023-jet-fossils/",
+          "published": "2026-11-27T00:00:00+00:00",
+          "source": "Cosmic Notebook",
+          "excerpt": "ALMA has resolved dozens of thin molecular filaments around the bright gamma-ray source HESS J1023−575. Their alignment and shape match simulations of a long-lived microquasar jet, suggesting that cold gas can preserve the tracks of a compact engine after the jet itself fades.",
+          "tags": [
+            "Black Holes",
             "Stars & Stellar Evolution"
           ]
         },
         {
-          "title": "Twelve dust grains reveal ancient water beyond Neptune",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-21_solar-system_kuiper-belt-heavy-water/",
-          "published": "2026-11-21T00:00:00+00:00",
+          "title": "The Milky Way's Norma arm may be a star-forming shock front",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-26_galaxies_norma-arm-bar-shock-front/",
+          "published": "2026-11-26T00:00:00+00:00",
           "source": "Cosmic Notebook",
-          "excerpt": "Twelve microscopic dust grains collected above Earth preserve the chemical mark of water from beyond the giant planets. Their oxygen isotopes suggest that the young Solar System contained a distant water reservoir that remained surprisingly isolated.",
+          "excerpt": "Young-star masers used to map part of the Norma spiral arm line up with a simulated shock along the Milky Way's central bar. The result suggests that this familiar section of the Galaxy's map may instead be a star-forming dust lane shaped by the bar.",
           "tags": [
-            "Solar System & Planetary Science"
-          ]
-        },
-        {
-          "title": "Two quasars heated a vast bubble in the young universe",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-20_galaxies_dual-quasar-hot-gas-bubble/",
-          "published": "2026-11-20T00:00:00+00:00",
-          "source": "Cosmic Notebook",
-          "excerpt": "Millimeter observations have revealed an immense store of hot gas around two quasars seen 2.8 billion years after the Big Bang. Its measured thermal energy is far greater than gravity alone is expected to produce, pointing to powerful heating by growing black holes.",
-          "tags": [
-            "Galaxies & Galactic Evolution",
-            "Black Holes"
-          ]
-        },
-        {
-          "title": "A star spent seven years spiraling inside its giant companion",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-19_stars_bao-common-envelope-inspiral/",
-          "published": "2026-11-19T00:00:00+00:00",
-          "source": "Cosmic Notebook",
-          "excerpt": "Astronomers traced seven years of gradual brightening from a binary in Andromeda before it erupted in 2025. The evidence is best explained by a small star spiraling through a giant companion's shared envelope and probably merging with its core.",
-          "tags": [
-            "Stars & Stellar Evolution"
+            "Galaxies & Galactic Evolution"
           ]
         }
       ]
@@ -1553,24 +1627,16 @@
       ]
     },
     {
-      "label": "AI agent communication protocol",
-      "source": "Medium",
-      "count": 1,
+      "label": "sub-Neptune exoplanets",
+      "source": "Cosmic Notebook",
+      "count": 2,
       "basis": "Google autocomplete phrase matched to a public title, excerpt, or topic tag",
       "evidence": [
         {
-          "title": "The Language AI Agents Speak",
-          "url": "https://ojaashampiholi.medium.com/the-language-ai-agents-speak-9055d36ecb21",
-          "published": "2026-08-29T11:06:01+00:00"
-        }
-      ]
-    },
-    {
-      "label": "sub-Neptune exoplanets",
-      "source": "Cosmic Notebook",
-      "count": 1,
-      "basis": "Google autocomplete phrase matched to a public title, excerpt, or topic tag",
-      "evidence": [
+          "title": "A consistent weigh-in redraws four sub-Neptune interiors",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-28_exoplanets_sub-neptune-mass-recheck/",
+          "published": "2026-11-28T00:00:00+00:00"
+        },
         {
           "title": "A sub-Neptune circles its red dwarf backwards",
           "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-27_exoplanets_gj-3090-b-retrograde/",
@@ -1581,7 +1647,7 @@
     {
       "label": "planet formation in protoplanetary disks",
       "source": "Cosmic Notebook",
-      "count": 12,
+      "count": 13,
       "basis": "Google autocomplete phrase matched to a public title, excerpt, or topic tag",
       "evidence": [
         {
@@ -1604,7 +1670,7 @@
     {
       "label": "black hole jets explained",
       "source": "Cosmic Notebook",
-      "count": 7,
+      "count": 8,
       "basis": "Google autocomplete phrase matched to a public title, excerpt, or topic tag",
       "evidence": [
         {
@@ -1618,9 +1684,9 @@
           "published": "2026-10-01T00:00:00+00:00"
         },
         {
-          "title": "Chandra resolves the most distant X-ray jet into two parts",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-25_black-holes_distant-xray-jet-two-components/",
-          "published": "2026-10-25T00:00:00+00:00"
+          "title": "Molecular clouds may preserve a hidden microquasar's jet tracks",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-27_black-holes_hess-j1023-jet-fossils/",
+          "published": "2026-11-27T00:00:00+00:00"
         }
       ]
     },
