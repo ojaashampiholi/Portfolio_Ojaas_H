@@ -1,18 +1,18 @@
 {
-  "refreshed": "2026-11-30T00:35:56.616335+00:00",
+  "refreshed": "2026-12-07T00:28:36.847021+00:00",
   "windowDays": 90,
-  "windowStart": "2026-09-01",
+  "windowStart": "2026-09-08",
   "sources": [
     {
       "name": "LinkedIn",
       "status": "fresh",
-      "lastSuccess": "2026-11-30T00:35:56.616335+00:00",
+      "lastSuccess": "2026-12-07T00:28:36.847021+00:00",
       "error": null
     },
     {
       "name": "Medium",
       "status": "fresh",
-      "lastSuccess": "2026-11-30T00:35:56.616335+00:00",
+      "lastSuccess": "2026-12-07T00:28:36.847021+00:00",
       "error": null
     },
     {
@@ -24,11 +24,97 @@
     {
       "name": "Cosmic Notebook",
       "status": "fresh",
-      "lastSuccess": "2026-11-30T00:35:56.616335+00:00",
+      "lastSuccess": "2026-12-07T00:28:36.847021+00:00",
       "error": null
     }
   ],
   "entries": [
+    {
+      "title": "Two neutron stars nearly escaped each other, but stayed bound",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-06_stars_psr-j0653-extreme-orbit/",
+      "published": "2026-12-06T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "Two neutron stars about 4,000 light-years away follow the most elongated orbit known for such a pair. Their 79-day path is so stretched that the stars' farthest separation is about 260 times their closest, preserving evidence of the supernova that formed the second neutron star.",
+      "tags": [
+        "Stars & Stellar Evolution",
+        "Gravity & Fundamental Physics"
+      ]
+    },
+    {
+      "title": "A massive galaxy cluster already existed at redshift 2.92",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-05_galaxies_spt0111-early-massive-cluster/",
+      "published": "2026-12-05T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "Three observing methods have converged on a galaxy cluster at redshift 2.92, when the universe was only a fraction of its present age. Its inferred mass makes it the highest-redshift massive cluster yet detected, though its dust-rich surroundings remain open to interpretation.",
+      "tags": [
+        "Galaxies & Galactic Evolution"
+      ]
+    },
+    {
+      "title": "A nearby triple star survived a stellar death without tightening",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-04_stars_welopoai-wide-survivor/",
+      "published": "2026-12-04T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "Astronomers found a white dwarf hidden beside a nearby red dwarf, turning an ordinary-looking star into the closest known triple system with two white dwarfs. The inner pair remains on a surprisingly wide orbit even though the white dwarf's giant ancestor should have pulled its c",
+      "tags": [
+        "Stars & Stellar Evolution"
+      ]
+    },
+    {
+      "title": "A bare super-Earth may have stored light elements in its core",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-03_exoplanets_toi-1685b-bare-core/",
+      "published": "2026-12-03T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "JWST found no clear atmospheric features while TOI-1685b crossed its star, ruling out a substantial cloud-free hydrogen envelope. The hot super-Earth may instead carry some of its light elements inside its metal core, though that interior remains a model-based interpretation rath",
+      "tags": [
+        "Exoplanets"
+      ]
+    },
+    {
+      "title": "Gaia turns stellar wobbles into a census of 26 dormant black holes",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-02_black-holes_gaia-dormant-black-hole-census/",
+      "published": "2026-12-02T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "Gaia has assembled a catalogue of 26 dormant black holes in wide binary systems, including 23 not previously reported. It found them through the tiny orbital wobbles of visible companion stars rather than light from the black holes themselves.",
+      "tags": [
+        "Black Holes"
+      ]
+    },
+    {
+      "title": "Flat Oceans: Trained Neural Networks Hide Vast Regions Where Nothing Changes",
+      "url": "https://ojaashampiholi.medium.com/flat-oceans-trained-neural-networks-hide-vast-regions-where-nothing-changes-54bd913da5e2",
+      "published": "2026-12-01T23:36:01+00:00",
+      "source": "Medium",
+      "excerpt": "",
+      "tags": [
+        "neural-networks",
+        "mathematics",
+        "data-science",
+        "ai",
+        "llm"
+      ]
+    },
+    {
+      "title": "A radio floor hints that quiet galaxies keep their black holes switched on",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-01_galaxies_quiet-black-holes-radio-floor/",
+      "published": "2026-12-01T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "A study of 113,228 galaxies found a faint radio glow that stops declining with star formation and instead rises with stellar mass. The pattern may come from supermassive black holes accreting at extremely low rates, though the signal is statistical rather than a direct black-hole",
+      "tags": [
+        "Galaxies & Galactic Evolution",
+        "Black Holes"
+      ]
+    },
+    {
+      "title": "The faintest supernova refused to fade quickly",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-30_stars_sn-2024vjm-faint-supernova/",
+      "published": "2026-11-30T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "SN 2024vjm was an exceptionally faint thermonuclear supernova, yet it dimmed more slowly than brighter explosions of its class. Its sluggish ejecta trapped radioactive energy, while an earlier Euclid image showed that the star system behind it was also unusually faint.",
+      "tags": [
+        "Stars & Stellar Evolution"
+      ]
+    },
     {
       "title": "How Mercury may have kept its giant-impact makeover",
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-29_solar-system_mercury-mantle-dust/",
@@ -1397,20 +1483,6 @@
         "iot",
         "raspberry-pi"
       ]
-    },
-    {
-      "title": "PySpark Analysis on Airport Data",
-      "url": "https://medium.com/data-science/pyspark-analysis-on-airport-data-6d10aaf9cbb1",
-      "published": "2021-05-16T22:48:40+00:00",
-      "source": "Medium",
-      "excerpt": "",
-      "tags": [
-        "spark-sql",
-        "data-analysis",
-        "pyspark",
-        "big-data",
-        "google-colab"
-      ]
     }
   ],
   "shown": {
@@ -1457,6 +1529,20 @@
       "windowDays": 180,
       "entries": [
         {
+          "title": "Flat Oceans: Trained Neural Networks Hide Vast Regions Where Nothing Changes",
+          "url": "https://ojaashampiholi.medium.com/flat-oceans-trained-neural-networks-hide-vast-regions-where-nothing-changes-54bd913da5e2",
+          "published": "2026-12-01T23:36:01+00:00",
+          "source": "Medium",
+          "excerpt": "",
+          "tags": [
+            "neural-networks",
+            "mathematics",
+            "data-science",
+            "ai",
+            "llm"
+          ]
+        },
+        {
           "title": "Your Agent Passed the Benchmark. Should You Ship It?",
           "url": "https://ojaashampiholi.medium.com/your-agent-passed-the-benchmark-should-you-ship-it-92cd8e613874",
           "published": "2026-10-12T23:16:01+00:00",
@@ -1494,20 +1580,6 @@
             "ai-incidents",
             "ai-agent",
             "genai"
-          ]
-        },
-        {
-          "title": "From APIs to Actuators: How to Engineer AI Agents for the Physical World",
-          "url": "https://ojaashampiholi.medium.com/from-apis-to-actuators-how-to-engineer-ai-agents-for-the-physical-world-2d57a5cf19cf",
-          "published": "2026-09-03T11:06:00+00:00",
-          "source": "Medium",
-          "excerpt": "AI agents are steadily moving beyond software with time. For the past few years, most Agentic systems have operated in environments built…",
-          "tags": [
-            "robotics",
-            "ai-robot",
-            "robotics-automation",
-            "llm",
-            "agentic-ai"
           ]
         }
       ]
@@ -1555,45 +1627,44 @@
       "windowDays": null,
       "entries": [
         {
-          "title": "How Mercury may have kept its giant-impact makeover",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-29_solar-system_mercury-mantle-dust/",
-          "published": "2026-11-29T00:00:00+00:00",
+          "title": "Two neutron stars nearly escaped each other, but stayed bound",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-06_stars_psr-j0653-extreme-orbit/",
+          "published": "2026-12-06T00:00:00+00:00",
           "source": "Cosmic Notebook",
-          "excerpt": "Mercury may have lost much of its rocky mantle in a giant impact, but the ejected material should have threatened to fall back. New simulations suggest collisions could grind that debris into dust and remove it faster than Mercury could reclaim it.",
+          "excerpt": "Two neutron stars about 4,000 light-years away follow the most elongated orbit known for such a pair. Their 79-day path is so stretched that the stars' farthest separation is about 260 times their closest, preserving evidence of the supernova that formed the second neutron star.",
           "tags": [
-            "Solar System & Planetary Science",
-            "Planet Formation"
+            "Stars & Stellar Evolution",
+            "Gravity & Fundamental Physics"
           ]
         },
         {
-          "title": "A consistent weigh-in redraws four sub-Neptune interiors",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-28_exoplanets_sub-neptune-mass-recheck/",
-          "published": "2026-11-28T00:00:00+00:00",
+          "title": "A massive galaxy cluster already existed at redshift 2.92",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-05_galaxies_spt0111-early-massive-cluster/",
+          "published": "2026-12-05T00:00:00+00:00",
           "source": "Cosmic Notebook",
-          "excerpt": "Astronomers reanalysed 1,039 velocity measurements with one consistent framework and obtained robust masses for four transiting sub-Neptunes. One is compatible with Earth-like rock, while the other three need water or a thin hydrogen-helium envelope.",
+          "excerpt": "Three observing methods have converged on a galaxy cluster at redshift 2.92, when the universe was only a fraction of its present age. Its inferred mass makes it the highest-redshift massive cluster yet detected, though its dust-rich surroundings remain open to interpretation.",
           "tags": [
-            "Exoplanets"
+            "Galaxies & Galactic Evolution"
           ]
         },
         {
-          "title": "Molecular clouds may preserve a hidden microquasar's jet tracks",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-27_black-holes_hess-j1023-jet-fossils/",
-          "published": "2026-11-27T00:00:00+00:00",
+          "title": "A nearby triple star survived a stellar death without tightening",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-04_stars_welopoai-wide-survivor/",
+          "published": "2026-12-04T00:00:00+00:00",
           "source": "Cosmic Notebook",
-          "excerpt": "ALMA has resolved dozens of thin molecular filaments around the bright gamma-ray source HESS J1023−575. Their alignment and shape match simulations of a long-lived microquasar jet, suggesting that cold gas can preserve the tracks of a compact engine after the jet itself fades.",
+          "excerpt": "Astronomers found a white dwarf hidden beside a nearby red dwarf, turning an ordinary-looking star into the closest known triple system with two white dwarfs. The inner pair remains on a surprisingly wide orbit even though the white dwarf's giant ancestor should have pulled its c",
           "tags": [
-            "Black Holes",
             "Stars & Stellar Evolution"
           ]
         },
         {
-          "title": "The Milky Way's Norma arm may be a star-forming shock front",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-26_galaxies_norma-arm-bar-shock-front/",
-          "published": "2026-11-26T00:00:00+00:00",
+          "title": "A bare super-Earth may have stored light elements in its core",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-03_exoplanets_toi-1685b-bare-core/",
+          "published": "2026-12-03T00:00:00+00:00",
           "source": "Cosmic Notebook",
-          "excerpt": "Young-star masers used to map part of the Norma spiral arm line up with a simulated shock along the Milky Way's central bar. The result suggests that this familiar section of the Galaxy's map may instead be a star-forming dust lane shaped by the bar.",
+          "excerpt": "JWST found no clear atmospheric features while TOI-1685b crossed its star, ruling out a substantial cloud-free hydrogen envelope. The hot super-Earth may instead carry some of its light elements inside its metal core, though that interior remains a model-based interpretation rath",
           "tags": [
-            "Galaxies & Galactic Evolution"
+            "Exoplanets"
           ]
         }
       ]
@@ -1610,19 +1681,6 @@
           "title": "AI Incident Reports Need to Separate Evidence From Explanation",
           "url": "https://ojaashampiholi.medium.com/ai-incident-reports-need-to-separate-evidence-from-explanation-f14c9632d286",
           "published": "2026-09-22T13:11:01+00:00"
-        }
-      ]
-    },
-    {
-      "label": "engineering AI agents",
-      "source": "Medium",
-      "count": 1,
-      "basis": "Google autocomplete phrase matched to a public title, excerpt, or topic tag",
-      "evidence": [
-        {
-          "title": "From APIs to Actuators: How to Engineer AI Agents for the Physical World",
-          "url": "https://ojaashampiholi.medium.com/from-apis-to-actuators-how-to-engineer-ai-agents-for-the-physical-world-2d57a5cf19cf",
-          "published": "2026-09-03T11:06:00+00:00"
         }
       ]
     },
@@ -1647,7 +1705,7 @@
     {
       "label": "planet formation in protoplanetary disks",
       "source": "Cosmic Notebook",
-      "count": 13,
+      "count": 11,
       "basis": "Google autocomplete phrase matched to a public title, excerpt, or topic tag",
       "evidence": [
         {
@@ -1661,16 +1719,16 @@
           "published": "2026-09-18T00:00:00+00:00"
         },
         {
-          "title": "JWST watches planet-forming disks lose their gas",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-02_planet-formation_jwst-disk-winds/",
-          "published": "2026-09-02T00:00:00+00:00"
+          "title": "JWST finds glassy ice in a young planetary system",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-18_planet-formation_beta-pictoris-dirty-ice/",
+          "published": "2026-11-18T00:00:00+00:00"
         }
       ]
     },
     {
       "label": "black hole jets explained",
       "source": "Cosmic Notebook",
-      "count": 8,
+      "count": 6,
       "basis": "Google autocomplete phrase matched to a public title, excerpt, or topic tag",
       "evidence": [
         {
