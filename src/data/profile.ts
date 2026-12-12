@@ -1,7 +1,7 @@
 export const profile = {
-  name: 'Ojaas Hampiholi', role: 'Data Scientist, AI Engineer, and ML Engineer',
-  headline: 'Builder.',
-  intro: 'I’m a builder, learner, and teacher who likes exploring how technology works, turning ideas into useful systems, and making what I learn easier for others to understand and build on.',
+  name: 'Ojaas Hampiholi', role: 'Data Scientist',
+  headline: 'Applied ML leadership and AI evaluation',
+  intro: 'I lead applied ML work for TV customer engagement at Samsung. In my independent research, I study when AI evaluators disagree and when to ask for human review.',
   aim: 'Currently thinking about AI, intelligent systems, products, and what humans should do with all this new technology. I build systems, write about ideas, and occasionally try to figure out where technology is going next.',
   email: 'ojaas2013@gmail.com', linkedin: 'https://www.linkedin.com/in/ojaashampiholi/', github: 'https://github.com/ojaashampiholi'
 };

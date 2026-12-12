@@ -7,11 +7,21 @@ import {sitePath} from '../../data/paths';
 const roles = ['customer-intelligence','payments-ml'].map(slug=>projects.find(project=>project.slug===slug)!);
 const independent = projects.filter(project=>project.workplace==='Independent exploration');
 ---
-<Base title="Work" description="Samsung customer intelligence, Amazon payments ML, and two independent exploration projects: LitLens and CVPilot AI.">
+<Base title="Industry and applied ML work" description="Data science roadmap ownership, team leadership, and production ML at Samsung and Amazon.">
 <div class="wrap">
-<PortfolioPageHeading title="Work" intro={profile.intro} />
+<PortfolioPageHeading title="Industry" intro="I lead applied ML for Samsung’s TV customer engagement, from choosing what to build to deciding when it’s ready to roll out. Previously, I worked on real-time payment ranking at Amazon." />
 <section id="industry" class="industry-landing" tabindex="-1" aria-labelledby="industry-heading">
-<div class="industry-heading"><h2 id="industry-heading">Industry</h2><a href="#people-leadership">People leadership <span aria-hidden="true">↓</span></a></div>
+<div class="industry-heading"><h2 id="industry-heading">What I lead</h2><a href="#people-leadership">People leadership <span aria-hidden="true">↓</span></a></div>
+  <nav class="industry-actions" aria-label="Industry résumé and contact">
+    <a href={sitePath('/resume.pdf')}>Industry résumé (PDF)</a>
+    <a href={`mailto:${profile.email}?subject=Applied%20ML%20leadership`}>Discuss an industry role</a>
+  </nav>
+<ul class="leadership-scope">
+  <li><strong>Roadmap:</strong> I own priorities for audience segmentation, recommendations, and production ML in Samsung’s TV customer engagement work.</li>
+  <li><strong>Technical decisions:</strong> I led the move to learned recommendation ranking, decided how to rank products with little interaction history, and set rollout and monitoring criteria.</li>
+  <li><strong>Team delivery and development:</strong> I give analysts and engineers feedback and technical reviews. On support automation, teammates owned individual pieces; I owned development and deployment end to end, and reported progress to leadership.</li>
+</ul>
+<h2 id="industry-cases">Selected industry work</h2>
 {roles.map(role=><section class="section work-group"><p class="eyebrow">{role.hat}</p><h3>{role.workplace}</h3><p class="role-line">{role.roleTitle} · {role.tenure}</p><article class="work-row"><h4><a href={sitePath(`/work/${role.slug}/`)}>{role.name}</a></h4><p>{role.summary}</p></article></section>)}
 </section>
 <section class="section work-group"><h2>Independent exploration projects</h2><p class="role-line">My own projects, separate from Samsung and Amazon.</p>{independent.map(project=><article class="work-row"><p class="eyebrow">{project.hat}</p><h3><a href={sitePath(`/work/${project.slug}/`)}>{project.name}</a></h3><p>{project.summary}</p></article>)}</section>
@@ -22,6 +32,10 @@ const independent = projects.filter(project=>project.workplace==='Independent ex
 
 
 <style>
+.industry-actions { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: .8rem 0 0; }
+.industry-actions a { display: inline-flex; min-height: 44px; align-items: center; color: var(--accent); }
+.leadership-scope { padding-left: 1.25rem; margin: .4rem 0 1.6rem; max-width: 70ch; }
+.leadership-scope li { margin-block: .55rem; }
 .industry-landing { scroll-margin-top: 1.25rem; padding-top: 1.1rem; }
 .industry-heading { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap: .25rem 1rem; padding: .5rem 0 .45rem; border-top: 3px solid var(--accent); }
 .industry-heading h2 { font-family: Nunito, sans-serif; }

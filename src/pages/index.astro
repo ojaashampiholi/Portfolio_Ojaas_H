@@ -1,16 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
-import { evaluationEssay, industryHref, litlens, researchHref } from '../data/portfolio-paths';
+import { industryHref, researchHref, varierr } from '../data/portfolio-paths';
 import PublicWriting from '../components/PublicWriting.astro';
 import Contact from '../components/Contact.astro';
 import {profile, projects} from '../data/profile';
 import {sitePath} from '../data/paths';
 const industry = projects.filter(p => p.workplace !== "Independent exploration");
 ---
-<Base title="Builder" description="Ojaas Hampiholi is a builder, learner, and teacher who likes exploring how technology works, turning ideas into useful systems, and making what he learns easier for others to understand and build on.">
+<Base title={profile.headline} description={profile.intro}>
 <div class="wrap">
 <section class="hero path-hero">
-  <p class="eyebrow">Data scientist · AI engineer · ML engineer</p>
+  <p class="eyebrow">Data Scientist at Samsung · Previously Amazon</p>
   <h1>{profile.headline}</h1>
   <p class="intro">{profile.intro}</p>
 </section>
@@ -20,6 +20,7 @@ const industry = projects.filter(p => p.workplace !== "Independent exploration")
 <div class="portfolio-paths">
   <section id="industry" class="portfolio-path industry" aria-labelledby="industry-title" tabindex="-1">
     <h2 id="industry-title">Industry</h2>
+    <p class="path-intro">How I lead teams and deliver production ML.</p>
     {industry.map(p => <article class="path-entry">
       <p class="path-label">{p.workplace}</p>
       <h3><a href={sitePath(`/work/${p.slug}/`)}>{p.name}</a></h3>
@@ -29,15 +30,16 @@ const industry = projects.filter(p => p.workplace !== "Independent exploration")
   </section>
   <section id="research" class="portfolio-path research" aria-labelledby="research-title" tabindex="-1">
     <h2 id="research-title">Research</h2>
+    <p class="path-intro">When can we trust AI evaluators, and when do we ask a human?</p>
     <article class="path-entry">
-      <p class="path-label">Independent project</p>
-      <h3><a href={sitePath(`/work/${litlens.slug}/`)}>{litlens.name}</a></h3>
-      <p>{litlens.summary}</p>
+      <p class="path-label">Independent benchmark reproduction</p>
+      <h3><a href={sitePath(varierr.path)}>{varierr.title}</a></h3>
+      <p>Adding judge disagreement left fewer errors than averaging on this split. The result was inconclusive, and GPT-4 alone did better.</p>
     </article>
     <article class="path-entry">
-      <p class="path-label">Essay · Medium</p>
-      <h3><a href={evaluationEssay.url}>{evaluationEssay.title}</a></h3>
-      <p>{evaluationEssay.excerpt}</p>
+      <p class="path-label">Work in progress</p>
+      <h3><a href={`${researchHref}#current-work`}>Fresh tests across model families</a></h3>
+      <p>I’m testing fresh judges separately from the archived-score replay. No results yet.</p>
     </article>
     <a href={researchHref} class="path-link">Explore research</a>
   </section>
@@ -50,10 +52,12 @@ const industry = projects.filter(p => p.workplace !== "Independent exploration")
 
 <style>
 .path-hero { max-width: 48rem; padding: clamp(1.8rem,4.8vw,4.25rem) 0 0; margin-bottom: clamp(1.4rem,3vw,2.35rem); }
+.path-hero h1 { font-size: clamp(2.4rem,5.8vw,4.55rem); line-height: 1.04; }
+.path-intro { margin: -.38rem 0 1rem; color: var(--muted); }
 .path-hero .eyebrow { color: var(--muted); }
 .path-hero .intro { margin-top: .65rem; max-width: 62ch; }
 .portfolio-paths { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.75rem,2vw,1.55rem); margin: 0 0 2.6rem; align-items: stretch; }
-.portfolio-path { --path-fill: #eff3ef; background: var(--path-fill); border: 1px solid var(--rule); border-top: 3px solid var(--accent); padding: clamp(.78rem,2.8vw,1.65rem); display:grid; grid-template-rows:auto auto 1fr auto; min-width:0; scroll-margin-top:1rem; }
+.portfolio-path { --path-fill: #eff3ef; background: var(--path-fill); border: 1px solid var(--rule); border-top: 3px solid var(--accent); padding: clamp(.78rem,2.8vw,1.65rem); display:grid; grid-template-rows:auto auto auto 1fr auto; min-width:0; scroll-margin-top:1rem; }
 .research { --path-fill: #eef0f7; }
 .portfolio-path:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
 .portfolio-path h2 { font: 600 clamp(1.45rem,2.85vw,2.15rem)/1.1 Nunito,sans-serif; margin: 0 0 .78rem; }
