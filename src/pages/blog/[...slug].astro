@@ -10,5 +10,10 @@ const article={headline:post.data.title,description:post.data.description,datePu
 <Base title={post.data.title} description={post.data.description} article={article}><div class="wrap"><header class="page-head"><a class="breadcrumb" href={sitePath('/blog/')}>← Portfolio blog</a><h1>{post.data.title}</h1><p>{post.data.description}</p><div class="post-meta"><span>By <a href={sitePath('/about/')}>Ojaas Hampiholi</a></span><time datetime={post.data.published.toISOString()}>{formatDate(post.data.published)}</time></div></header></div><article class="reading blog-reading">{headings.length>2&&<nav aria-label="Article contents"><p class="eyebrow">In this article</p><ul>{headings.filter(h=>h.depth===2).map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}<Content/></article></Base>
 
 <style>
+.blog-reading :global(.replay-results) { width:100%; border-collapse:collapse; margin:1.25rem 0; }
+.blog-reading :global(.replay-results caption) { text-align:left; font-weight:700; padding:0 0 .4rem; }
+.blog-reading :global(.replay-results th),
+.blog-reading :global(.replay-results td) { text-align:left; padding:.55rem .55rem; border-bottom:1px solid var(--rule); vertical-align:top; overflow-wrap:anywhere; }
+.blog-reading :global(.replay-results thead th) { background:var(--wash); }
 .blog-reading :global(img) { display: block; max-width: 100%; height: auto; }
 </style>

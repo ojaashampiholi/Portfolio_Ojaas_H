@@ -1,6 +1,6 @@
 from pathlib import Path
 from html.parser import HTMLParser
-from urllib.parse import urlparse, unquote
+from urllib.parse import urlparse, unquote, urljoin
 import json, os, xml.etree.ElementTree as ET
 root=Path('dist')
 class Page(HTMLParser):
@@ -55,6 +55,9 @@ for path,p in pages.items():
  for link in p.links:
   u=urlparse(link)
   if u.scheme or u.netloc:continue
+  # Resolve Markdown-relative paths from the actual served page, not its canonical.
+  serving_path=base+'/'+path.relative_to(root).as_posix().removesuffix('index.html')
+  u=urlparse(urljoin(serving_path,link))
   link_path=unquote(u.path)
   if base and base!='/' and (link_path==base or link_path.startswith(base+'/')):link_path=link_path[len(base):] or '/'
   target=root / link_path.lstrip('/') if link_path else path
