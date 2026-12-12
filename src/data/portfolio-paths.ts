@@ -2,7 +2,7 @@ import { projects } from "./profile";
 import { sitePath } from "./paths";
 
 export const industryHref = `${sitePath("/work/")}#industry`;
-export const researchHref = `${sitePath("/writing/")}#research`;
+export const researchHref = sitePath("/research/");
 
 // Curated from the existing writing feed, intentionally pinned so a
 // refresh of recent posts does not change or remove this entry point.

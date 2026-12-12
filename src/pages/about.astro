@@ -6,12 +6,13 @@ import Elsewhere from '../components/Elsewhere.astro';
 import {profile} from '../data/profile';
 import {sitePath} from '../data/paths';
 ---
-<Base kind="about" title="About" description="About Ojaas Hampiholi, a builder, learner, and teacher. Experience at Samsung and Amazon, education, and the other pages published under the same name.">
+<Base kind="about" title="About" description="Ojaas Hampiholi’s experience at Samsung and Amazon, education, teaching, and independent AI evaluation research.">
 <div class="wrap">
-<PortfolioPageHeading title="About" intro={profile.intro}>
+<PortfolioPageHeading title="About" intro="I’m a data scientist at Samsung and previously worked on payments ML at Amazon. Teaching and independent AI evaluation research are also part of my work.">
   <nav class="about-links" aria-label="Résumé and professional profile">
     <a href={sitePath('/resume.pdf')}>Résumé</a>
     <a href={profile.linkedin}>LinkedIn</a>
+    <a href={sitePath('/research/')}>Research interests</a>
   </nav>
 </PortfolioPageHeading>
 <section class="section"><div class="section-heading"><h2>Experience</h2></div><div class="timeline"><div class="date">JAN 2023 — PRESENT</div><div><h3>Samsung Electronics America</h3><p><strong>Data Scientist, Customer Intelligence</strong></p><p>I own the data science roadmap for Samsung’s TV customer engagement work. I lead a team across audience segmentation, product recommendations, and production ML, and help analysts and engineers develop through regular feedback and technical reviews.</p></div></div><div class="timeline"><div class="date">JUN 2021 — JAN 2023</div><div><h3>Amazon</h3><p><strong>Software Development Engineer, Payments ML</strong></p><p>Payment ranking, ML observability, and data compliance workflows. Mentored engineers contributing to ML systems.</p></div></div><div class="timeline"><div class="date">2020 — 2021</div><div><h3>Teaching and applied data science</h3><p>Graduate teaching assistant at Indiana University Bloomington, including graduate-level Data Visualization. Data science internship at TechPoint on regional COVID-19 forecasting.</p></div></div></section>

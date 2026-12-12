@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import PortfolioPageHeading from '../../components/PortfolioPageHeading.astro';
+import {evaluationEssay, litlens, varierr} from '../../data/portfolio-paths';
+import {profile} from '../../data/profile';
+import {sitePath} from '../../data/paths';
+---
+<Base title="Research on AI evaluator reliability" description="Ojaas Hampiholi’s independent research on LLM judge disagreement, evaluation under a review budget, and human escalation.">
+  <div class="wrap research-page">
+    <PortfolioPageHeading title="Research" intro="When AI evaluators disagree, how do we tell which cases need another model, more evidence, or human review?" />
+
+    <section class="research-block" aria-labelledby="agenda-heading">
+      <h2 id="agenda-heading">What I want to understand</h2>
+      <p>Two evaluators can disagree because one made a mistake or because the task permits more than one defensible answer. I want to tell those cases apart and use limited review time where it matters most. My focus is on reliable evaluation and escalation: when to trust an assessment, when to gather more evidence, and when to hand the decision to a person.</p>
+    </section>
+
+    <section class="research-block" aria-labelledby="selected-heading">
+      <h2 id="selected-heading">Selected research evidence</h2>
+      <article class="work-row">
+        <p class="eyebrow">Completed · Independent benchmark reproduction</p>
+        <h3><a href={sitePath(varierr.path)}>{varierr.title}</a></h3>
+        <p>At a fixed review budget, using the gap between two archived judges left 29 benchmark errors unreviewed, compared with 36 for averaging and 27 for GPT-4 alone. The improvement over averaging was inconclusive. The write-up covers the exploratory analysis, how I reproduced the results, and why I stopped tuning the holdout.</p>
+      </article>
+    </section>
+
+    <section id="current-work" class="research-block" aria-labelledby="current-heading">
+      <h2 id="current-heading">Current work</h2>
+      <p><strong>In progress:</strong> I started a separate OpenRouter pilot with open-weight models. It uses a different scoring prompt from the historical VariErr judges, and the results aren’t ready to compare or report.</p>
+      <p><strong>Next question:</strong> Does disagreement still help decide what to review when we use a fixed scoring protocol across model families and compare against a strong single judge?</p>
+    </section>
+
+    <section class="research-block" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related projects and writing</h2>
+      <ul class="related">
+        <li><a href={sitePath(`/work/${litlens.slug}/`)}>LitLens</a> · An independent tool I built for reading and organizing research, separate from my evaluation experiments.</li>
+        <li><a href={evaluationEssay.url}>{evaluationEssay.title}</a> · A Medium essay on production readiness, not a research result.</li>
+        <li><a href={sitePath('/blog/')}>Portfolio blog</a> · Dated write-ups from my own projects and experiments.</li>
+      </ul>
+    </section>
+
+    <section class="research-block" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Discuss a research project</h2>
+      <p>I’m interested in doctoral research and collaborations on AI evaluation, annotation disagreement, and reliable human oversight.</p>
+      <a class="text-link" href={`mailto:${profile.email}?subject=AI%20evaluation%20research`}>Email me about research ↗</a>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .research-page { padding-bottom: 1.5rem; }
+  .research-block { max-width: 72ch; padding: 1.4rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
+  .research-block h2 { font-family: Nunito, sans-serif; font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: .45rem; }
+  .research-block p + p { margin-top: .65rem; }
+  .research-block a { color: var(--accent); text-underline-offset: .15em; }
+  .research-block .work-row { margin-top: .7rem; padding: 1rem 1.05rem; background: #eef0f7; border-left: 3px solid var(--accent); }
+  .related { padding-left: 1.2rem; }
+  .related li { margin-block: .55rem; }
+  @media (prefers-color-scheme: dark) { .research-block .work-row { background: #2a2d3d; } }
+</style>

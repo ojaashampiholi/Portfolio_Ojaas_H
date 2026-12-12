@@ -31,6 +31,13 @@ public=os.getenv('PUBLIC_INDEXABLE')=='true'
 origin=os.getenv('SITE_URL','http://localhost:4321').rstrip('/')
 base=os.getenv('BASE_PATH','/').rstrip('/')
 assert base+'/resume.pdf' in pages[root/'about/index.html'].links, 'About must render a résumé link'
+home=pages[root/'index.html']
+assert base+'/work/#industry' in home.links and base+'/research/' in home.links, 'Homepage must link to both paths'
+industry=pages[root/'work/index.html']
+assert base+'/resume.pdf' in industry.links and 'industry-cases' in industry.ids, 'Industry must retain its résumé and cases'
+research=pages[root/'research/index.html']
+assert base+'/blog/varierr-judge-disagreement/' in research.links and 'current-work' in research.ids, 'Research must link to its flagship evidence and current work'
+assert 'research' in pages[root/'writing/index.html'].ids, 'Keep the old Writing research anchor working'
 with (root/'resume.pdf').open('rb') as resume:
  assert resume.read(5)==b'%PDF-', 'Expected a built résumé PDF at the linked path'
 

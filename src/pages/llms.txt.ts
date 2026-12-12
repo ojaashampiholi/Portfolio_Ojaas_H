@@ -21,6 +21,7 @@ export const GET:APIRoute=async({site})=>{
     `- ${origin}/work/`,
     ...projects.map(project=>`- ${origin}/work/${project.slug}/`),
     `- ${origin}/writing/`,
+    `- ${origin}/research/ — Research agenda and selected evidence`,
     `- ${origin}/blog/`,
     ...posts.map(post=>`- ${origin}/blog/${post.id}/`),
     `- ${origin}/rss.xml`,

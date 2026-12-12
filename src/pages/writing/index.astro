@@ -1,30 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PortfolioPageHeading from '../../components/PortfolioPageHeading.astro';
-import { evaluationEssay, litlens, varierr } from '../../data/portfolio-paths';
+import {researchHref} from '../../data/portfolio-paths';
 import PublicWriting from '../../components/PublicWriting.astro';
-import {profile} from '../../data/profile';
 import {sitePath} from '../../data/paths';
 ---
-<Base kind="writing" title="AI engineering writing" description="Essays and notes on AI agents, incident reports, and production machine learning by Ojaas Hampiholi."><div class="wrap"><PortfolioPageHeading title="Writing" intro={profile.intro} />
-<section id="research" class="research-landing" tabindex="-1" aria-labelledby="research-heading">
-  <h2 id="research-heading">Research</h2>
-  <article class="work-row research-feature"><p class="eyebrow">Portfolio blog · VariErr NLI</p><h3><a href={sitePath(varierr.path)}>{varierr.title}</a></h3><p>At the same review budget, using judge disagreement beat averaging on this split, but the result was inconclusive and GPT-4 alone did better.</p></article>
-  <div class="research-items">
-    <article class="work-row"><p class="eyebrow">Independent project</p><h3><a href={sitePath(`/work/${litlens.slug}/`)}>{litlens.name}</a></h3><p>{litlens.summary}</p></article>
-    <article class="work-row"><p class="eyebrow">Essay · Medium</p><h3><a href={evaluationEssay.url}>{evaluationEssay.title}</a></h3><p>{evaluationEssay.excerpt}</p></article>
+<Base kind="writing" title="Writing elsewhere" description="Ojaas Hampiholi’s essays and posts from Medium and LinkedIn, fiction on Substack, and astronomy from The Cosmic Notebook.">
+  <div class="wrap">
+    <PortfolioPageHeading title="Writing" intro="What I publish elsewhere: technical essays, shorter posts, fiction, and astronomy." />
+    <p id="research" class="writing-crosslinks"><a class="text-link" href={researchHref}>Research agenda and selected evidence ↗</a> · <a class="text-link" href={sitePath('/blog/')}>Original posts on the portfolio blog ↗</a></p>
+    <PublicWriting/>
   </div>
-</section>
-<p><a class="text-link" href={sitePath('/blog/')}>Browse the portfolio blog ↗</a></p><PublicWriting/></div></Base>
-
+</Base>
 
 <style>
-.research-landing { scroll-margin-top: 1.25rem; padding: 1rem clamp(.8rem,3vw,1.55rem) 1.4rem; margin: .15rem 0 2rem; border-top: 3px solid var(--accent); background: #eef0f7; }
-.research-landing > h2 { font-family: Nunito, sans-serif; margin-bottom: .6rem; }
-.research-landing :global(h3 a) { text-decoration: underline; text-decoration-thickness:1px; text-underline-offset:3px; }
-.research-feature { margin-bottom: 1rem; }
-.research-items { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
-.research-landing:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
-@media(max-width: 660px) { .research-items { grid-template-columns: 1fr; gap: .2rem; } }
-@media(prefers-color-scheme: dark) { .research-landing { background: #2a2d3d; } }
+  .writing-crosslinks { margin: 0 0 1.5rem; scroll-margin-top: 1rem; }
 </style>
