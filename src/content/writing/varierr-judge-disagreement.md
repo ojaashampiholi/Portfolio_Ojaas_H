@@ -1,6 +1,7 @@
 ---
 title: "Can disagreement between LLM judges improve a review queue?"
-description: "A VariErr NLI replay and exploratory analysis: when two LLM judges disagree, does that help decide which annotation errors to review?"
+description: "Independent VariErr NLI replay: compare two archived LLM judges at a fixed 20% review budget, with exploratory analysis, exact methods, and limitations."
+updated: 2026-12-13T01:53:14+05:30
 published: 2026-12-13T01:18:19+05:30
 draft: false
 tags: [LLM evaluation, Annotation disagreement, Benchmark reproduction]
@@ -26,7 +27,16 @@ The comparison asks which labels a rule would send for review. Two rules use one
 
 ![Errors among 281 unreviewed labels: 46 for GPT-3.5 alone, 36 for the mean, 29 for mean plus gap, and 27 for GPT-4 alone.](./varierr-review-chart.webp)
 
-*Each rule sent 70 of 351 held-out labels to review. Fewer benchmark errors left unreviewed is better.*
+<table class="replay-results">
+  <caption>Benchmark errors among the 281 unreviewed labels</caption>
+  <thead><tr><th scope="col">Review rule</th><th scope="col">Errors left</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">GPT-3.5 alone</th><td>46</td></tr>
+    <tr><th scope="row">Mean of both judges</th><td>36</td></tr>
+    <tr><th scope="row">Mean plus disagreement</th><td>29</td></tr>
+    <tr><th scope="row">GPT-4 alone</th><td>27</td></tr>
+  </tbody>
+</table>
 
 ## What the result changed for me
 
@@ -39,6 +49,18 @@ The gap rule sent **30 of 182** labels retained on ambiguous items to review, co
 I stopped tuning against this holdout. The study uses two historical judges from the same provider and a benchmark selected for disagreement. It does not measure whether a judge changes its answer when rerun, how well a human reviewer resolves a flagged case, or what happens in production.
 
 The [original paper and judge prompt](https://aclanthology.org/2024.acl-long.123.pdf#page=13) document how the archived scores were generated.
+
+## Data, methods, and reproduction
+
+These are the inputs and checks for the **archived-score** run. The links point to the original authors’ public files.
+
+- **Inputs:** [VariErr annotations at the pinned dataset revision](https://huggingface.co/datasets/mainlp/varierr/blob/2762826d869bf57b21ffed907c217f6dd45a91ab/varierr.json), [GPT-3.5 archived scores](https://github.com/mainlp/VariErr-NLI/blob/b2cbdd3bc3ca2a618fc16ac078f471623152c923/predictions/gpt-3.5-turbo/neg_avg_score.json), and [GPT-4 archived scores](https://github.com/mainlp/VariErr-NLI/blob/b2cbdd3bc3ca2a618fc16ac078f471623152c923/predictions/gpt-4-1106-preview/neg_avg_score.json).
+- **Matching:** I kept labels proposed in round one, matched the archived keys using each explanation’s legacy item prefix plus the label’s first letter, and checked that all 878 candidate keys joined to both score files. Error labels come from the benchmark.
+- **Split:** Lowercase each premise and collapse whitespace to define its group. Use one GroupShuffleSplit with a 40% group holdout and seed 42. Expect 527 development labels and 351 held-out labels, with no premise group split across them.
+- **Ranking:** The files store negative average validity, so a higher score means higher review priority. Rank single judges directly. For the other two rules, fit a standard scaler and logistic regression (C=1) on development only, using either the mean score or the mean plus absolute gap. Review the 70 highest-risk held-out labels; break equal scores by the ascending SHA-256 hash of the legacy label key.
+- **Uncertainty:** Use 5,000 paired premise-group bootstrap samples (seed 7326), keeping the queues fixed. A successful replay leaves 46, 36, 29, and 27 errors unreviewed for the four rules, in the order shown above. No model calls are needed for those counts.
+
+This page documents how the replay works; it does not include a downloadable notebook. If you want to check the replay assumptions or help design a stronger comparison, see the [proposed follow-up on my Research page](../../research/#proposed-study).
 
 ## Fresh model inference: in progress
 
