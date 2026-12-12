@@ -30,7 +30,11 @@ const independent = projects.filter(project=>project.workplace==='Independent ex
 </section>
 <section class="section work-group"><h2>Independent exploration projects</h2><p class="role-line">My own projects, separate from Samsung and Amazon.</p>{independent.map(project=><article class="work-row"><p class="eyebrow">{project.hat}</p><h3><a href={sitePath(`/work/${project.slug}/`)}>{project.name}</a></h3><p>{project.summary}</p></article>)}</section>
 <SearchTerms/>
-<section id="people-leadership" class="section" tabindex="-1" aria-labelledby="leadership-heading"><h2 id="leadership-heading">People leadership</h2><p style="margin-top:18px">I care about helping people grow into more confident, independent decision-makers.</p><p style="margin-top:18px">At work, that often means mentoring, teaching, and giving people enough context and ownership to make strong decisions without needing constant direction. Outside work, I volunteer my time to design learning paths and help professionals apply AI and data concepts to real problems.</p><p style="margin-top:18px">I also built and led an AI upskilling program for 25 professionals across data engineering, analytics, and product management.</p><p style="margin-top:18px">Teaching is part of how I lead, but it is also part of how I learn. Explaining an idea clearly usually forces me to understand it better myself.</p></section>
+<section id="people-leadership" class="section" tabindex="-1" aria-labelledby="leadership-heading"><h2 id="leadership-heading">People leadership</h2>
+<article class="coaching-example" aria-labelledby="coaching-example">
+  <h3 id="coaching-example">Coaching a new analyst on executive reporting</h3>
+  <p>I mentored an early-career analyst at Samsung for six months on how to put together reports for senior leadership. We worked on choosing what mattered, fitting more useful information into less space, and making the takeaway easy to understand. Over that period, the number of revision rounds after review went from about five on average to one or two.</p>
+</article><p style="margin-top:18px">I care about helping people grow into more confident, independent decision-makers.</p><p style="margin-top:18px">At work, that often means mentoring, teaching, and giving people enough context and ownership to make strong decisions without needing constant direction. Outside work, I volunteer my time to design learning paths and help professionals apply AI and data concepts to real problems.</p><p style="margin-top:18px">I also built and led an AI upskilling program for 25 professionals across data engineering, analytics, and product management.</p><p style="margin-top:18px">Teaching is part of how I lead, but it is also part of how I learn. Explaining an idea clearly usually forces me to understand it better myself.</p></section>
 </div>
 </Base>
 
@@ -46,6 +50,8 @@ const independent = projects.filter(project=>project.workplace==='Independent ex
 .industry-heading { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap: .25rem 1rem; padding: .5rem 0 .45rem; border-top: 3px solid var(--accent); }
 .industry-heading h2 { font-family: Nunito, sans-serif; }
 .industry-heading a { display:inline-flex; align-items:center; gap:.23rem; min-height:44px; color:var(--accent); }
+.coaching-example { max-width:70ch; margin:.75rem 0 1rem; padding:.9rem 1rem; background:var(--wash); border-left:3px solid var(--accent); }
+.coaching-example h3 { font-family:Nunito,sans-serif; margin-bottom:.35rem; }
 #people-leadership { scroll-margin-top:1.2rem; }
 #people-leadership:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
 .industry-landing :global(.work-group:first-of-type) { margin-top: .1rem; padding-top: .85rem; }
