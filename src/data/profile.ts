@@ -11,8 +11,10 @@ export const identities = [
   {name:'Medium', url:'https://medium.com/@ojaashampiholi', note:'Essays on agents, incident reports, and production ML.'},
   {name:'Kaggle', url:'https://www.kaggle.com/ojaashampiholi', note:'Notebooks under the same name.'}
 ];
+export const cosmicNotebookUrl = 'https://ojaashampiholi.github.io/the-cosmic-notebook/';
+
 export const outside = [
-  {name:'The Cosmic Notebook', url:'https://ojaashampiholi.github.io/the-cosmic-notebook/', note:'Astronomy notes, separate from the work.'},
+  {name:'The Cosmic Notebook', url:cosmicNotebookUrl, note:'Astronomy notes, separate from the work.'},
   {name:'Substack', url:'https://ojaashampiholi.substack.com/', note:'Fiction, separate from the work.'}
 ];
 export const projects = [
