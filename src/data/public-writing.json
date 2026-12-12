@@ -24,11 +24,73 @@
     {
       "name": "Cosmic Notebook",
       "status": "fresh",
-      "lastSuccess": "2026-12-07T00:28:36.847021+00:00",
+      "lastSuccess": "2026-12-12T19:59:22.221785+00:00",
       "error": null
     }
   ],
   "entries": [
+    {
+      "title": "A solar loop brightens after its footpoints begin to swirl",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-12_sun-space-weather_braided-coronal-loop/",
+      "published": "2026-12-12T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "Three brightenings in a solar coronal loop followed increases in swirling motion and magnetic-energy flow at the loop's footpoint by two to four minutes. The timing and apparent unwinding of hot strands support magnetic braiding as one way the Sun heats its corona, although the s",
+      "tags": [
+        "Sun & Space Weather"
+      ]
+    },
+    {
+      "title": "JWST catches three possible newborn moons",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-11_exoplanets_storm-58-candidate-exomoons/",
+      "published": "2026-12-11T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "JWST recorded four brief dimmings from STORM 58, a young object about eight times Jupiter's mass in the Orion Nebula Cluster. The researchers favor three transiting moons, but orbiting dust clumps remain a viable explanation.",
+      "tags": [
+        "Exoplanets",
+        "Planet Formation"
+      ]
+    },
+    {
+      "title": "A cosmic lens reveals a tight black hole pair",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-10_black-holes_tight-dual-agn/",
+      "published": "2026-12-10T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "A natural gravitational lens let astronomers distinguish two active supermassive black holes only about 570 light-years apart in the young universe. Deep X-ray spectra closed off an earlier alternative in which one source was merely a bright knot in a jet.",
+      "tags": [
+        "Black Holes"
+      ]
+    },
+    {
+      "title": "Two candidate planets may share the same orbit",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-09_exoplanets_coorbital-sub-neptunes/",
+      "published": "2026-12-09T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "K2 data contain two transit signals that repeat every 9.49 days and appear almost opposite each other around the same star. The candidates could be sub-Neptunes sharing one horseshoe-like orbit, but further timing and radial-velocity observations are needed to confirm that interp",
+      "tags": [
+        "Exoplanets"
+      ]
+    },
+    {
+      "title": "A galaxy trails 620,000 light-years of stripped hydrogen",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-08_galaxies_abell-3408-hydrogen-tail/",
+      "published": "2026-12-08T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "A MeerKAT survey of the galaxy cluster Abell 3408 has found a one-sided neutral-hydrogen tail about 190 kiloparsecs long. X-ray data show that the galaxy sits near a clump of hot cluster gas, supporting the idea that ram pressure is sweeping away its fuel for future stars.",
+      "tags": [
+        "Galaxies & Galactic Evolution"
+      ]
+    },
+    {
+      "title": "Methanol survives the fall toward planet-forming disks",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-07_planet-formation_methanol-survives-collapse/",
+      "published": "2026-12-07T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "Methanol appears to retain roughly the same abundance relative to water as icy material falls toward four of five young stars. The comparison links cold interstellar ice to the warm material feeding planet-forming disks, while leaving later disk chemistry to explain much of the d",
+      "tags": [
+        "Planet Formation",
+        "Astrobiology & Habitability"
+      ]
+    },
     {
       "title": "Two neutron stars nearly escaped each other, but stayed bound",
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-06_stars_psr-j0653-extreme-orbit/",
@@ -230,6 +292,14 @@
       ]
     },
     {
+      "title": "The Last Edition of a Kingdom",
+      "url": "https://ojaashampiholi.substack.com/p/the-last-edition-of-a-kingdom",
+      "published": "2026-11-19",
+      "source": "Substack",
+      "excerpt": "A reporter investigates how a princely state was sold and who still benefits.",
+      "tags": []
+    },
+    {
       "title": "JWST finds glassy ice in a young planetary system",
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-18_planet-formation_beta-pictoris-dirty-ice/",
       "published": "2026-11-18T00:00:00+00:00",
@@ -343,6 +413,14 @@
       ]
     },
     {
+      "title": "The Man Who Signed Both Orders",
+      "url": "https://ojaashampiholi.substack.com/p/the-man-who-signed-both-orders",
+      "published": "2026-11-08",
+      "source": "Substack",
+      "excerpt": "Contradictory orders pull an intelligence officer into a power struggle in Paris.",
+      "tags": []
+    },
+    {
       "title": "We demand AI disclosure, but can’t agree on what deserves disclosing.",
       "url": "https://www.linkedin.com/posts/ojaashampiholi_we-demand-ai-disclosure-but-cant-agree-activity-7524869732286705665-M9Ly",
       "published": "2026-11-07T16:25:49.495000+00:00",
@@ -441,6 +519,14 @@
       "tags": [
         "Solar System & Planetary Science"
       ]
+    },
+    {
+      "title": "The Good Citizen Award",
+      "url": "https://ojaashampiholi.substack.com/p/the-good-citizen-award",
+      "published": "2026-10-30",
+      "source": "Substack",
+      "excerpt": "A murder investigation during Edinburgh’s festival season exposes the city’s power brokers.",
+      "tags": []
     },
     {
       "title": "Two faint galaxies glow beside a nearly pristine reservoir of cosmic gas",
@@ -582,6 +668,14 @@
         "Gravity & Fundamental Physics",
         "Cosmology & Early Universe"
       ]
+    },
+    {
+      "title": "The Settlement Clause",
+      "url": "https://ojaashampiholi.substack.com/p/the-settlement-clause",
+      "published": "2026-10-20",
+      "source": "Substack",
+      "excerpt": "A short story about the parts of an institution that survive a change in the law.",
+      "tags": []
     },
     {
       "title": "A hot Jupiter has two sharply different atmospheric edges",
@@ -1589,35 +1683,35 @@
       "windowDays": null,
       "entries": [
         {
-          "title": "The Executive Shuttle",
-          "url": "https://ojaashampiholi.substack.com/p/the-executive-shuttle",
-          "published": "2026-10-05T01:06:26+00:00",
+          "title": "The Last Edition of a Kingdom",
+          "url": "https://ojaashampiholi.substack.com/p/the-last-edition-of-a-kingdom",
+          "published": "2026-11-19",
           "source": "Substack",
-          "excerpt": "The Wrong Shuttle, the Right Secrets, and the Cost of Speaking Up",
+          "excerpt": "A reporter investigates how a princely state was sold and who still benefits.",
           "tags": []
         },
         {
-          "title": "The Seating Plan",
-          "url": "https://ojaashampiholi.substack.com/p/the-seating-plan",
-          "published": "2026-09-25T22:43:10+00:00",
+          "title": "The Man Who Signed Both Orders",
+          "url": "https://ojaashampiholi.substack.com/p/the-man-who-signed-both-orders",
+          "published": "2026-11-08",
           "source": "Substack",
-          "excerpt": "At a charity gala built on careful appearances, one man follows the wrong instructions.",
+          "excerpt": "Contradictory orders pull an intelligence officer into a power struggle in Paris.",
           "tags": []
         },
         {
-          "title": "Declared Value",
-          "url": "https://ojaashampiholi.substack.com/p/declared-value",
-          "published": "2026-09-15T12:17:42+00:00",
+          "title": "The Good Citizen Award",
+          "url": "https://ojaashampiholi.substack.com/p/the-good-citizen-award",
+          "published": "2026-10-30",
           "source": "Substack",
-          "excerpt": "When Empty Containers Carry Very Real Money",
+          "excerpt": "A murder investigation during Edinburgh’s festival season exposes the city’s power brokers.",
           "tags": []
         },
         {
-          "title": "The River That Remembers",
-          "url": "https://ojaashampiholi.substack.com/p/the-river-that-remembers",
-          "published": "2026-09-07T06:11:53+00:00",
+          "title": "The Settlement Clause",
+          "url": "https://ojaashampiholi.substack.com/p/the-settlement-clause",
+          "published": "2026-10-20",
           "source": "Substack",
-          "excerpt": "When Ancient Warnings Outlast Modern Certainty",
+          "excerpt": "A short story about the parts of an institution that survive a change in the law.",
           "tags": []
         }
       ]
@@ -1627,42 +1721,42 @@
       "windowDays": null,
       "entries": [
         {
-          "title": "Two neutron stars nearly escaped each other, but stayed bound",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-06_stars_psr-j0653-extreme-orbit/",
-          "published": "2026-12-06T00:00:00+00:00",
+          "title": "A solar loop brightens after its footpoints begin to swirl",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-12_sun-space-weather_braided-coronal-loop/",
+          "published": "2026-12-12T00:00:00+00:00",
           "source": "Cosmic Notebook",
-          "excerpt": "Two neutron stars about 4,000 light-years away follow the most elongated orbit known for such a pair. Their 79-day path is so stretched that the stars' farthest separation is about 260 times their closest, preserving evidence of the supernova that formed the second neutron star.",
+          "excerpt": "Three brightenings in a solar coronal loop followed increases in swirling motion and magnetic-energy flow at the loop's footpoint by two to four minutes. The timing and apparent unwinding of hot strands support magnetic braiding as one way the Sun heats its corona, although the s",
           "tags": [
-            "Stars & Stellar Evolution",
-            "Gravity & Fundamental Physics"
+            "Sun & Space Weather"
           ]
         },
         {
-          "title": "A massive galaxy cluster already existed at redshift 2.92",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-05_galaxies_spt0111-early-massive-cluster/",
-          "published": "2026-12-05T00:00:00+00:00",
+          "title": "JWST catches three possible newborn moons",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-11_exoplanets_storm-58-candidate-exomoons/",
+          "published": "2026-12-11T00:00:00+00:00",
           "source": "Cosmic Notebook",
-          "excerpt": "Three observing methods have converged on a galaxy cluster at redshift 2.92, when the universe was only a fraction of its present age. Its inferred mass makes it the highest-redshift massive cluster yet detected, though its dust-rich surroundings remain open to interpretation.",
+          "excerpt": "JWST recorded four brief dimmings from STORM 58, a young object about eight times Jupiter's mass in the Orion Nebula Cluster. The researchers favor three transiting moons, but orbiting dust clumps remain a viable explanation.",
           "tags": [
-            "Galaxies & Galactic Evolution"
+            "Exoplanets",
+            "Planet Formation"
           ]
         },
         {
-          "title": "A nearby triple star survived a stellar death without tightening",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-04_stars_welopoai-wide-survivor/",
-          "published": "2026-12-04T00:00:00+00:00",
+          "title": "A cosmic lens reveals a tight black hole pair",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-10_black-holes_tight-dual-agn/",
+          "published": "2026-12-10T00:00:00+00:00",
           "source": "Cosmic Notebook",
-          "excerpt": "Astronomers found a white dwarf hidden beside a nearby red dwarf, turning an ordinary-looking star into the closest known triple system with two white dwarfs. The inner pair remains on a surprisingly wide orbit even though the white dwarf's giant ancestor should have pulled its c",
+          "excerpt": "A natural gravitational lens let astronomers distinguish two active supermassive black holes only about 570 light-years apart in the young universe. Deep X-ray spectra closed off an earlier alternative in which one source was merely a bright knot in a jet.",
           "tags": [
-            "Stars & Stellar Evolution"
+            "Black Holes"
           ]
         },
         {
-          "title": "A bare super-Earth may have stored light elements in its core",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-03_exoplanets_toi-1685b-bare-core/",
-          "published": "2026-12-03T00:00:00+00:00",
+          "title": "Two candidate planets may share the same orbit",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-09_exoplanets_coorbital-sub-neptunes/",
+          "published": "2026-12-09T00:00:00+00:00",
           "source": "Cosmic Notebook",
-          "excerpt": "JWST found no clear atmospheric features while TOI-1685b crossed its star, ruling out a substantial cloud-free hydrogen envelope. The hot super-Earth may instead carry some of its light elements inside its metal core, though that interior remains a model-based interpretation rath",
+          "excerpt": "K2 data contain two transit signals that repeat every 9.49 days and appear almost opposite each other around the same star. The candidates could be sub-Neptunes sharing one horseshoe-like orbit, but further timing and radial-velocity observations are needed to confirm that interp",
           "tags": [
             "Exoplanets"
           ]
