@@ -1,15 +1,59 @@
 ---
 import {render} from 'astro:content';
+import {getImage} from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import {publishedPosts,formatDate} from '../../data/posts';
+import {publishedPosts,formatDate,readingMinutes} from '../../data/posts';
+import {profile} from '../../data/profile';
 import {sitePath} from '../../data/paths';
-export async function getStaticPaths(){return (await publishedPosts()).map(post=>({params:{slug:post.id},props:{post}}));}
-const {post}=Astro.props;const {Content,headings}=await render(post);
-const article={headline:post.data.title,description:post.data.description,datePublished:post.data.published.toISOString(),...(post.data.updated?{dateModified:post.data.updated.toISOString()}:{}),inLanguage:'en'};
+
+export async function getStaticPaths() {
+  return (await publishedPosts()).map(post => ({params:{slug:post.id},props:{post}}));
+}
+
+const {post} = Astro.props;
+const {Content,headings} = await render(post);
+const contents = headings.filter(heading => heading.depth === 2);
+const data = post.data;
+const image = data.shareImage && await getImage({src:data.shareImage.src,width:1200,format:'jpg',quality:88});
+const shareImage = image && data.shareImage ? {url:new URL(image.src,Astro.site ?? Astro.url).href,alt:data.shareImage.alt} : undefined;
+const article = {
+  headline:data.title,
+  description:data.description,
+  datePublished:data.published.toISOString(),
+  ...(data.updated ? {dateModified:data.updated.toISOString()} : {}),
+  ...(shareImage ? {image:shareImage.url} : {}),
+  inLanguage:'en',
+};
 ---
-<Base title={post.data.title} description={post.data.description} article={article}><div class="wrap"><header class="page-head"><a class="breadcrumb" href={sitePath('/blog/')}>← Portfolio blog</a><h1>{post.data.title}</h1><p>{post.data.description}</p><div class="post-meta"><span>By <a href={sitePath('/about/')}>Ojaas Hampiholi</a></span><time datetime={post.data.published.toISOString()}>{formatDate(post.data.published)}</time></div></header></div><article class="reading blog-reading">{headings.length>2&&<nav aria-label="Article contents"><p class="eyebrow">In this article</p><ul>{headings.filter(h=>h.depth===2).map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}<Content/></article></Base>
+<Base title={data.seoTitle??data.title} description={data.description} article={article} shareImage={shareImage}>
+  <div class="wrap">
+    <header class="page-head">
+      <a class="breadcrumb" href={sitePath('/blog/')}>← Portfolio blog</a>
+      <h1>{data.title}</h1>
+      <p>{data.description}</p>
+      <div class="post-meta">
+        <span>By <a href={sitePath('/about/')}>{profile.name}</a></span>
+        {data.format&&<span>{data.format}</span>}
+        <span>Published <time datetime={data.published.toISOString()}>{formatDate(data.published)}</time></span>
+        {data.updated&&data.updated>data.published&&<span>Updated <time datetime={data.updated.toISOString()}>{formatDate(data.updated)}</time></span>}
+        <span>{readingMinutes(post.body)} min read</span>
+      </div>
+    </header>
+  </div>
+  <article class="reading blog-reading">
+    {contents.length>2&&<nav aria-label="Article contents"><p class="eyebrow">In this article</p><ul>{contents.map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}
+    <Content/>
+    {data.next&&<aside class="blog-next" aria-label="Read next">
+      <p class="eyebrow">Read next</p>
+      <a href={sitePath(data.next.path)}>{data.next.label}</a>
+    </aside>}
+  </article>
+</Base>
 
 <style>
+.blog-next { border-top:1px solid var(--rule); margin-top:2rem; padding-top:.65rem; }
+.blog-reading .blog-next p { margin:0 0 .25rem; }
+.blog-next a { display:inline-flex; align-items:center; min-height:44px; }
 .blog-reading :global(.replay-results) { width:100%; border-collapse:collapse; margin:1.25rem 0; }
 .blog-reading :global(.replay-results caption) { text-align:left; font-weight:700; padding:0 0 .4rem; }
 .blog-reading :global(.replay-results th),

@@ -45,6 +45,20 @@ for path,p in pages.items():
  assert p.h1==1,(path,'h1 count')
  assert p.canonical.startswith(origin+'/'),(path,'canonical')
  assert p.schemas and p.schemas[0]['@graph'][0]['name']=='Ojaas Hampiholi'
+ posting=next((item for item in p.schemas[0]['@graph'] if item['@type']=='BlogPosting'),None)
+ if posting:
+  person=posting['author']
+  assert person['name']=='Ojaas Hampiholi' and person['url']==origin+base+'/about/', (path,'blog attribution')
+  assert p.meta['author']==person['name'] and base+'/about/' in p.links and person['name'] in p.title,(path,'blog author mismatch')
+  assert posting['mainEntityOfPage']==p.canonical,(path,'blog canonical')
+  if image:=posting.get('image'):
+   assert p.meta.get('og:image')==image==p.meta.get('twitter:image'),(path,'share image metadata')
+   assert p.meta.get('og:image:alt') and p.meta.get('twitter:image:alt'),(path,'share image alt')
+   assert image.startswith(origin+base+'/'),(path,'absolute share image')
+   file=root/unquote(urlparse(image).path[len(base)+1:])
+   assert file.is_file(),(path,'missing built share image',file)
+  else:
+   assert 'og:image' not in p.meta and p.meta['twitter:card']=='summary',(path,'image-less post fallback')
  redirect=p.meta.get('refresh')
  if redirect:
   assert redirect.startswith('0;url='),(path,'malformed redirect',redirect)
