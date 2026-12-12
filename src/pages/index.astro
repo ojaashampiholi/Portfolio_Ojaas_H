@@ -24,7 +24,7 @@ const industry = projects.filter(p => p.workplace !== "Independent exploration")
     {industry.map(p => <article class="path-entry">
       <p class="path-label">{p.workplace}</p>
       <h3><a href={sitePath(`/work/${p.slug}/`)}>{p.name}</a></h3>
-      <p>{p.summary}</p>
+      <p>{p.slug==='payments-ml'?'I built a system that helped Amazon choose which payment option to show first at checkout.':p.summary}</p>
     </article>)}
     <a href={industryHref} class="path-link">Explore industry work</a>
   </section>
@@ -37,9 +37,9 @@ const industry = projects.filter(p => p.workplace !== "Independent exploration")
       <p>I checked whether disagreements helped flag mistakes for human review. The result was inconclusive, and GPT-4 alone did better.</p>
     </article>
     <article class="path-entry">
-      <p class="path-label">Work in progress</p>
-      <h3><a href={`${researchHref}#current-work`}>Fresh tests across model families</a></h3>
-      <p>I’m testing fresh judges separately from the archived-score replay. No results yet.</p>
+      <p class="path-label">Proposed · Not run</p>
+      <h3><a href={`${researchHref}#proposed-study`}>When should an AI decision go to a human?</a></h3>
+      <p>I propose testing whether disagreements help choose which answers to review, without ignoring differences in human opinion.</p>
     </article>
     <a href={researchHref} class="path-link">Explore research</a>
   </section>

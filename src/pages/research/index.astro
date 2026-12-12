@@ -37,9 +37,13 @@ import {sitePath} from '../../data/paths';
 
     <section id="proposed-study" class="research-block" aria-labelledby="test-heading">
       <p class="eyebrow">Proposed · Not run</p>
-      <h2 id="test-heading">A test on fresh data</h2>
-      <p>I’d use a benchmark that preserves individual human votes, a fixed rubric across several model families, and a fresh holdout kept separate from development. I’d compare three ways to use the same review budget: a strong single judge picked on development data, a panel score alone, and that same score plus disagreement. I’d report invalid outputs and coverage separately rather than count failures as ties.</p>
-      <p><strong>What would change my mind:</strong> I’d look for fewer mistakes left unreviewed on cases where humans agree, without systematically sending more minority-backed answers for review on split-vote cases. If the difference is uncertain, or if the stronger single judge does as well, I wouldn’t add the second judge on this evidence.</p>
+      <h2 id="test-heading">Does judge disagreement help decide what to review?</h2>
+      <p>I’d first check whether <a href="https://huggingface.co/datasets/nvidia/HelpSteer2#preferences-new---1-oct-2024">HelpSteer2-Preference’s individual votes</a> provide enough unanimous and split-vote pairs to compare. I’d hold back prompts and their response pairs from development, use the same rubric across model families, and compare three ways to allocate a 20% review budget: a strong single judge chosen on development data, a panel score alone, and that same score plus disagreement.</p>
+      <dl class="test-rules">
+        <div><dt>How I’d measure it</dt><dd>For each unreviewed pair, measure how often the selected answer disagrees with a randomly drawn recorded human vote. Report unanimous and split-vote cases separately. Call a case unanimous only when at least two valid votes agree on the same answer and no valid vote dissents or ties. Agreement is not proof of correctness.</dd></div>
+        <div><dt>Ties and failed calls</dt><dd>Keep explicit ties as valid votes, not failed answers. After a fixed retry limit, missing or unparseable judge replies get review priority and count against the same 20% budget. If failures alone exceed that budget, report that the method could not meet it. Report valid coverage separately.</dd></div>
+        <div><dt>What would justify another judge</dt><dd>My starting target is two fewer disagreements per 100 unreviewed pairs against the development-selected single judge, with paired uncertainty reported. I’d also compare against the panel without disagreement, watch whether more minority-backed preferences are sent to review, and report inference cost per 100 pairs and latency, including retries. I’d use the development pilot to fix the minimum worthwhile gain and acceptable cost and split-vote trade-offs before opening the holdout.</dd></div>
+      </dl>
     </section>
 
     <section class="research-block" aria-labelledby="related-heading">
@@ -62,6 +66,9 @@ import {sitePath} from '../../data/paths';
 <style>
   .research-jump { display:flex; flex-wrap:wrap; gap:0 .85rem; margin-top:.5rem; }
   .research-jump a { display:inline-flex; align-items:center; min-height:44px; }
+  .test-rules { display:grid; gap:.65rem; margin:.85rem 0 0; }
+  .test-rules dt { font-weight:700; }
+  .test-rules dd { margin:.13rem 0 0; }
   .brief-steps { display:grid; gap:.65rem; margin:1rem 0; }
   .brief-steps > div { padding:.8rem 1rem; background:#eef0f7; border-left:3px solid var(--accent); min-width:0; }
   .brief-steps dt { font-weight:700; }

@@ -11,7 +11,7 @@ const independent = projects.filter(project=>project.workplace==='Independent ex
 <div class="wrap">
 <PortfolioPageHeading title="Industry" intro="I lead applied ML for Samsung’s TV customer engagement, from choosing what to build to deciding when it’s ready to roll out. Previously, I worked on real-time payment ranking at Amazon." />
 <section id="industry" class="industry-landing" tabindex="-1" aria-labelledby="industry-heading">
-<div class="industry-heading"><h2 id="industry-heading">What I lead</h2><a href="#people-leadership">People leadership <span aria-hidden="true">↓</span></a></div>
+<div class="industry-heading"><h2 id="industry-heading">What I lead</h2><a href="#people-leadership">See how I develop teammates <span aria-hidden="true">↓</span></a></div>
 <div class="role-fit">
   <p class="eyebrow">Roles I’m looking for</p>
   <p>I’m interested in <strong>Applied ML Manager</strong> and <strong>Data Science Manager</strong> roles where I can develop a team and stay close to technical decisions.</p>
@@ -28,13 +28,13 @@ const independent = projects.filter(project=>project.workplace==='Independent ex
 <h2 id="industry-cases">Selected industry work</h2>
 {roles.map(role=><section class="section work-group"><p class="eyebrow">{role.hat}</p><h3>{role.workplace}</h3><p class="role-line">{role.roleTitle} · {role.tenure}</p><article class="work-row"><h4><a href={sitePath(`/work/${role.slug}/`)}>{role.name}</a></h4><p>{role.summary}</p></article></section>)}
 </section>
-<section class="section work-group"><h2>Independent exploration projects</h2><p class="role-line">My own projects, separate from Samsung and Amazon.</p>{independent.map(project=><article class="work-row"><p class="eyebrow">{project.hat}</p><h3><a href={sitePath(`/work/${project.slug}/`)}>{project.name}</a></h3><p>{project.summary}</p></article>)}</section>
-<SearchTerms/>
 <section id="people-leadership" class="section" tabindex="-1" aria-labelledby="leadership-heading"><h2 id="leadership-heading">People leadership</h2>
 <article class="coaching-example" aria-labelledby="coaching-example">
   <h3 id="coaching-example">Coaching a new analyst on executive reporting</h3>
   <p>I mentored an early-career analyst at Samsung for six months on how to put together reports for senior leadership. We worked on choosing what mattered, fitting more useful information into less space, and making the takeaway easy to understand. Over that period, the number of revision rounds after review went from about five on average to one or two.</p>
 </article><p style="margin-top:18px">I care about helping people grow into more confident, independent decision-makers.</p><p style="margin-top:18px">At work, that often means mentoring, teaching, and giving people enough context and ownership to make strong decisions without needing constant direction. Outside work, I volunteer my time to design learning paths and help professionals apply AI and data concepts to real problems.</p><p style="margin-top:18px">I also built and led an AI upskilling program for 25 professionals across data engineering, analytics, and product management.</p><p style="margin-top:18px">Teaching is part of how I lead, but it is also part of how I learn. Explaining an idea clearly usually forces me to understand it better myself.</p></section>
+<section class="section work-group"><h2>Independent exploration projects</h2><p class="role-line">My own projects, separate from Samsung and Amazon.</p>{independent.map(project=><article class="work-row"><p class="eyebrow">{project.hat}</p><h3><a href={sitePath(`/work/${project.slug}/`)}>{project.name}</a></h3><p>{project.summary}</p></article>)}</section>
+<SearchTerms/>
 </div>
 </Base>
 
