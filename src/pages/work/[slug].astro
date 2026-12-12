@@ -24,8 +24,18 @@ const {project:p}=Astro.props;
     </aside>
     <article class="case-reading">
       <h2>The problem</h2><p>{p.problem}</p>
-      <h2>What I did</h2><ul>{p.approach.map(item=><li>{item}</li>)}</ul>
-      <h2>Results</h2><p>{p.outcome}</p><aside class="notice">{p.boundary}</aside>
+      {p.decisions ? p.decisions.map((example: { title: string; body: string }) => (
+        <section>
+          <h2>{example.title}</h2>
+          <p>{example.body}</p>
+        </section>
+      )) : (
+        <>
+          <h2>What I did</h2><ul>{p.approach.map((item: string) => <li>{item}</li>)}</ul>
+          <h2>Results</h2><p>{p.outcome}</p>
+        </>
+      )}
+      <aside class="notice">{p.boundary}</aside>
       <p class="case-contact"><a href={`mailto:${profile.email}`}>Write to me</a></p>
     </article>
   </div>
@@ -44,7 +54,7 @@ const {project:p}=Astro.props;
 .case-context .role-facts dd { font-size:.91rem; }
 .case-reading { max-width:65ch; grid-column:1; border-top:1px solid var(--rule); padding-top:1.1rem; }
 .case-reading h2 { font:600 clamp(1.3rem,2.3vw,1.7rem)/1.2 Nunito,sans-serif; margin:1.1rem 0 .45rem; }
-.case-reading h2:first-child { margin-top:0; }
+.case-reading > h2:first-child { margin-top:0; }
 .case-reading li { margin-bottom:.35rem; line-height:1.48; }
 .case-reading .notice { margin-top:1.25rem; }
 .case-contact a { display:inline-flex; align-items:center; min-height:44px; margin-top:.8rem; color:var(--accent); }
