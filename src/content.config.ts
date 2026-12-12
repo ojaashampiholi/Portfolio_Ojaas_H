@@ -8,11 +8,12 @@ const writing = defineCollection({
     title: z.string().trim().min(1),
     seoTitle: z.string().trim().min(1).optional(),
     description: z.string().trim().min(1),
+    takeaway: z.string().trim().min(1).max(280).optional(),
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
     draft: z.boolean().default(true),
     tags: z.array(z.string()).default([]),
-    format: z.enum(['Experiment', 'Field note', 'Case study']).optional(),
+    format: z.enum(['Benchmark replay', 'Experiment', 'Field note', 'Case study']).optional(),
     next: z.object({
       label: z.string().trim().min(1),
       path: z.string().regex(/^\/(?:[a-z0-9-]+\/)*(?:#[a-z0-9-]+)?$/i),

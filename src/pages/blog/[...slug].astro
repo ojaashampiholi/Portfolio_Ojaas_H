@@ -41,6 +41,10 @@ const article = {
     </header>
   </div>
   <article class="reading blog-reading">
+    {data.takeaway&&<section class="blog-takeaway" aria-labelledby="takeaway-heading">
+      <h2 id="takeaway-heading">In brief</h2>
+      <p>{data.takeaway}</p>
+    </section>}
     {contents.length>2&&<nav aria-label="Article contents"><p class="eyebrow">In this article</p><ul>{contents.map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}
     <Content/>
     {data.next&&<aside class="blog-next" aria-label="Read next">
@@ -51,6 +55,9 @@ const article = {
 </Base>
 
 <style>
+.blog-takeaway { padding:.8rem 1rem; border-left:3px solid var(--accent); background:var(--wash); margin-bottom:1.25rem; }
+.blog-reading .blog-takeaway h2 { font-size:1.1rem; margin:0 0 .25rem; }
+.blog-reading .blog-takeaway p { margin:0; line-height:1.55; }
 .blog-next { border-top:1px solid var(--rule); margin-top:2rem; padding-top:.65rem; }
 .blog-reading .blog-next p { margin:0 0 .25rem; }
 .blog-next a { display:inline-flex; align-items:center; min-height:44px; }

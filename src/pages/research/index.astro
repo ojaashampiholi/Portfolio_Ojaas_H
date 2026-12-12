@@ -10,10 +10,11 @@ import {sitePath} from '../../data/paths';
     <PortfolioPageHeading title="Research" intro="When AI systems disagree, which answers should a person double-check?" />
 
     <section id="research-brief" class="research-block start-here" aria-labelledby="selected-heading">
-      <p class="eyebrow">Start here · Completed replay</p>
+      <p class="eyebrow">Start here · Benchmark replay</p>
       <h2 id="selected-heading">Can disagreement help catch mistakes?</h2>
       <p>On VariErr NLI, using disagreement flagged more benchmark errors for review than averaging the judges’ scores. The difference was inconclusive, and GPT-4 alone did better.</p>
-      <a class="text-link" href={sitePath(varierr.path)}>Read the VariErr experiment</a>
+      <p class="evidence-type">Rerun in Google Colab using archived scores. No new model calls.</p>
+      <a class="text-link" href={sitePath(varierr.path)}>Read the VariErr replay</a>
       <details>
         <summary>See the numbers and what I did</summary>
         <div class="detail-content">
@@ -26,8 +27,9 @@ import {sitePath} from '../../data/paths';
 
     <section id="research-direction" class="research-block" aria-labelledby="direction-heading">
       <h2 id="direction-heading">What I want to research</h2>
-      <p>I want to make evaluations by large language models (LLMs) more reliable. I’m interested in why judges change their verdicts on repeat runs, when disagreement reflects genuine ambiguity, and when agreement hides a mistake the judges share.</p>
-      <p>I’d start with individual answers and human votes. I want to test when to accept a verdict, check independent evidence, ask another model, or refer the case to a person. Under the same review budget, I’d measure what each approach misses, what it flags unnecessarily, and what it costs. Later, I’d study how errors carry forward in multi-step AI agents.</p>
+      <p><strong>Diagnose unreliable judgments.</strong> I want to make evaluations by large language models (LLMs) more reliable. I’m interested in why judges change their verdicts on repeat runs, when disagreement reflects genuine ambiguity, and when agreement hides a mistake the judges share.</p>
+      <p><strong>Decide when to escalate.</strong> I’d start with individual answers and human votes. I want to test when to accept a verdict, check independent evidence, ask another model, or refer the case to a person. Under the same review budget, I’d measure what each approach misses, what it flags unnecessarily, and what it costs. Later, I’d study how errors carry forward in multi-step AI agents.</p>
+      <a class="text-link" href="#proposed-study">See how I’d test this</a>
     </section>
 
     <section id="proposed-study" class="research-block" aria-labelledby="test-heading">
@@ -64,6 +66,7 @@ import {sitePath} from '../../data/paths';
   .research-block a { color:var(--accent); text-underline-offset:.15em; }
   .research-block > .text-link { display:inline-flex; align-items:center; min-height:44px; }
   .start-here { padding:clamp(.9rem,3vw,1.5rem); background:#eef0f7; border-top:3px solid var(--accent); margin-bottom:.9rem; }
+  .evidence-type { color:var(--muted); font-size:.91rem; }
   .start-here .eyebrow { margin-bottom:.35rem; }
   details { border-top:1px solid var(--rule); margin-top:.25rem; }
   summary { cursor:pointer; min-height:44px; padding:.65rem .15rem; color:var(--accent); font-weight:600; }

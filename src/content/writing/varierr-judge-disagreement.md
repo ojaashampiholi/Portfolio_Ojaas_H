@@ -6,7 +6,8 @@ updated: 2026-12-13T01:53:14+05:30
 published: 2026-12-13T01:18:19+05:30
 draft: false
 tags: [LLM evaluation, Annotation disagreement, Benchmark reproduction]
-format: Experiment
+format: Benchmark replay
+takeaway: "At the same review budget, judge disagreement left fewer benchmark errors unreviewed than averaging. The difference was inconclusive, and GPT-4 alone still did better."
 shareImage:
   src: ./varierr-review-chart.webp
   alt: "Errors left unreviewed at the same review budget: 46 for GPT-3.5, 36 for the mean, 29 for mean plus gap, and 27 for GPT-4."
@@ -15,7 +16,7 @@ next:
   path: /research/#proposed-study
 ---
 
-I wanted to know whether two AI judges disagreeing tells us something useful about which cases to send for review. On VariErr NLI, it helped compared with averaging on this split, but the improvement was uncertain and the stronger single judge still did better. I independently reran the analysis in Google Colab and matched the reference outputs. The run used archived model scores, so I did not call either judge.
+I wanted to know whether disagreement between two AI judges helps decide which cases to send for review. I independently reran the VariErr NLI analysis in Google Colab and matched the reference outputs. I used archived scores and did not call either judge.
 
 ## Why this benchmark
 
