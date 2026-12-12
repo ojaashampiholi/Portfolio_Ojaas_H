@@ -20,7 +20,7 @@ const industry = projects.filter(p => p.workplace !== "Independent exploration")
 <div class="portfolio-paths">
   <section id="industry" class="portfolio-path industry" aria-labelledby="industry-title" tabindex="-1">
     <h2 id="industry-title">Industry</h2>
-    <p class="path-intro">How I lead teams and deliver production ML.</p>
+    <p class="path-intro">I lead a team that helps Samsung decide which products to recommend to TV customers.</p>
     {industry.map(p => <article class="path-entry">
       <p class="path-label">{p.workplace}</p>
       <h3><a href={sitePath(`/work/${p.slug}/`)}>{p.name}</a></h3>
@@ -30,11 +30,11 @@ const industry = projects.filter(p => p.workplace !== "Independent exploration")
   </section>
   <section id="research" class="portfolio-path research" aria-labelledby="research-title" tabindex="-1">
     <h2 id="research-title">Research</h2>
-    <p class="path-intro">When can we trust AI evaluators, and when do we ask a human?</p>
+    <p class="path-intro">I study what to do when two AI systems disagree about an answer.</p>
     <article class="path-entry">
       <p class="path-label">Independent benchmark reproduction</p>
       <h3><a href={sitePath(varierr.path)}>{varierr.title}</a></h3>
-      <p>Adding judge disagreement left fewer errors than averaging on this split. The result was inconclusive, and GPT-4 alone did better.</p>
+      <p>I checked whether disagreements helped flag mistakes for human review. The result was inconclusive, and GPT-4 alone did better.</p>
     </article>
     <article class="path-entry">
       <p class="path-label">Work in progress</p>

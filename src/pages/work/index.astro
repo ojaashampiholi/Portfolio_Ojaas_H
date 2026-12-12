@@ -7,15 +7,19 @@ import {sitePath} from '../../data/paths';
 const roles = ['customer-intelligence','payments-ml'].map(slug=>projects.find(project=>project.slug===slug)!);
 const independent = projects.filter(project=>project.workplace==='Independent exploration');
 ---
-<Base title="Industry and applied ML work" description="Data science roadmap ownership, team leadership, and production ML at Samsung and Amazon.">
+<Base title="Applied ML leadership and industry case studies" description="Ojaas Hampiholi leads applied ML for Samsung TV customer engagement. See his work on product recommendations, audience segmentation, and Amazon payment ranking.">
 <div class="wrap">
 <PortfolioPageHeading title="Industry" intro="I lead applied ML for Samsung’s TV customer engagement, from choosing what to build to deciding when it’s ready to roll out. Previously, I worked on real-time payment ranking at Amazon." />
 <section id="industry" class="industry-landing" tabindex="-1" aria-labelledby="industry-heading">
 <div class="industry-heading"><h2 id="industry-heading">What I lead</h2><a href="#people-leadership">People leadership <span aria-hidden="true">↓</span></a></div>
+<div class="role-fit">
+  <p class="eyebrow">Roles I’m looking for</p>
+  <p>I’m interested in <strong>Applied ML Manager</strong> and <strong>Data Science Manager</strong> roles where I can develop a team and stay close to technical decisions.</p>
   <nav class="industry-actions" aria-label="Industry résumé and contact">
     <a href={sitePath('/resume.pdf')}>Industry résumé (PDF)</a>
-    <a href={`mailto:${profile.email}?subject=Applied%20ML%20leadership`}>Discuss an industry role</a>
+    <a href={`mailto:${profile.email}?subject=Applied%20ML%20leadership`}>Discuss a management role</a>
   </nav>
+</div>
 <ul class="leadership-scope">
   <li><strong>Roadmap:</strong> I own priorities for audience segmentation, recommendations, and production ML in Samsung’s TV customer engagement work.</li>
   <li><strong>Technical decisions:</strong> I led the move to learned recommendation ranking, decided how to rank products with little interaction history, and set rollout and monitoring criteria.</li>
@@ -32,7 +36,9 @@ const independent = projects.filter(project=>project.workplace==='Independent ex
 
 
 <style>
-.industry-actions { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: .8rem 0 0; }
+.role-fit { max-width: 70ch; margin: .35rem 0 1rem; padding: .9rem 1rem .25rem; background: var(--wash); border-left: 3px solid var(--accent); }
+.role-fit .eyebrow { margin-bottom: .25rem; color: var(--muted); }
+.industry-actions { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: .15rem 0 0; }
 .industry-actions a { display: inline-flex; min-height: 44px; align-items: center; color: var(--accent); }
 .leadership-scope { padding-left: 1.25rem; margin: .4rem 0 1.6rem; max-width: 70ch; }
 .leadership-scope li { margin-block: .55rem; }

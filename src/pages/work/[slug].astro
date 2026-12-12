@@ -5,14 +5,19 @@ import {profile, projects} from '../../data/profile';
 import {sitePath} from '../../data/paths';
 export function getStaticPaths(){return projects.map(project=>({params:{slug:project.slug},props:{project}}));}
 const {project:p}=Astro.props;
+type CaseDecision={title:string; id?:string; body?:string; steps?:{title:string;body:string}[]};
+const decisions:CaseDecision[]|undefined=p.decisions;
+const featured=decisions?.find(example=>example.steps);
+const industryCase=p.slug==='customer-intelligence'||p.slug==='payments-ml';
 ---
-<Base title={p.name} description={`${p.workplace}. ${p.roleTitle}. ${p.tenure}. ${p.summary}`}><div class="wrap">
+<Base title={p.seoTitle??p.name} description={p.seoDescription??`${p.workplace}. ${p.roleTitle}. ${p.tenure}. ${p.summary}`}><div class="wrap">
   <div class="case-grid">
     <header class="case-heading">
-      <a class="breadcrumb" href={sitePath('/work/')}>← All work</a>
+      <a class="breadcrumb" href={sitePath('/work/')}>{industryCase?'← Industry':'← All work'}</a>
       <p class="case-kicker">{p.hat}</p>
       <h1>{p.name}</h1>
       <p class="case-summary">{p.summary}</p>
+      {featured&&<a class="case-jump" href={`#${featured.id}`}>See why I changed the segmentation plan ↓</a>}
     </header>
     <aside class="case-context" aria-label="Project context">
       <dl class="role-facts">
@@ -24,10 +29,11 @@ const {project:p}=Astro.props;
     </aside>
     <article class="case-reading">
       <h2>The problem</h2><p>{p.problem}</p>
-      {p.decisions ? p.decisions.map((example: { title: string; body: string }) => (
-        <section>
+      {decisions ? decisions.map(example => (
+        <section id={example.id} class:list={{'decision-detail':!!example.steps}}>
           <h2>{example.title}</h2>
-          <p>{example.body}</p>
+          {example.body&&<p>{example.body}</p>}
+          {example.steps?.map(step=><div class="decision-step"><h3>{step.title}</h3><p>{step.body}</p></div>)}
         </section>
       )) : (
         <>
@@ -45,6 +51,11 @@ const {project:p}=Astro.props;
 .case-heading { grid-column:1; }
 .case-heading h1 { font-size:clamp(2.45rem,5.4vw,4.25rem); margin:.35rem 0 .7rem; line-height:1.04; }
 .case-kicker { font:400 .8rem/1.4 'Courier Prime',monospace; color:var(--accent); margin-top:1.25rem; }
+.case-jump { display:inline-flex; min-height:44px; align-items:center; color:var(--accent); margin-top:.25rem; }
+.decision-detail { scroll-margin-top:1rem; margin-top:1.3rem; padding:1rem; border-left:3px solid var(--accent); background:var(--wash); }
+.case-reading .decision-detail h2 { margin-top:0; }
+.decision-step { margin-top:.78rem; }
+.decision-step h3 { font:700 1rem/1.25 Nunito,sans-serif; margin-bottom:.2rem; }
 .case-summary { max-width:60ch; }
 .case-context { grid-column:2; grid-row:1 / span 2; margin-top:2.1rem; padding:.9rem 1rem; background:var(--wash); border-top:3px solid var(--accent); }
 .case-context .role-facts { display:block; margin:0 0 1rem; }
