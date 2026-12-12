@@ -14,7 +14,7 @@ export const evaluationEssay = {
 export const litlens = projects.find(project => project.slug === "litlens")!;
 
 export const varierr = {
-  path: "/research/varierr-judge-disagreement/",
+  path: "/blog/varierr-judge-disagreement/",
   title: "Can disagreement between LLM judges improve a review queue?",
   description: "A VariErr NLI replay and exploratory analysis: when two LLM judges disagree, does that help decide which annotation errors to review?",
 };

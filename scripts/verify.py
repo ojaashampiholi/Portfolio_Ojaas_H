@@ -13,7 +13,7 @@ class Page(HTMLParser):
   if tag=='title':self.in_title=True
   if tag=='a' and a.get('href'):self.links.append(a['href'])
   if tag=='link' and a.get('rel')=='canonical':self.canonical=a['href']
-  if tag=='meta':self.meta[a.get('name',a.get('property',''))]=a.get('content','')
+  if tag=='meta':self.meta[a.get('name',a.get('property',a.get('http-equiv','')))]=a.get('content','')
   if tag=='script':
    assert a.get('type')=='application/ld+json','Unexpected client script'
    self.script=True;self.buffer=''
@@ -38,7 +38,12 @@ for path,p in pages.items():
  assert p.h1==1,(path,'h1 count')
  assert p.canonical.startswith(origin+'/'),(path,'canonical')
  assert p.schemas and p.schemas[0]['@graph'][0]['name']=='Ojaas Hampiholi'
- expected='index, follow' if public and path.name!='404.html' else 'noindex, follow'
+ redirect=p.meta.get('refresh')
+ if redirect:
+  assert redirect.startswith('0;url='),(path,'malformed redirect',redirect)
+  destination=redirect[6:]
+  assert destination in p.links and p.canonical==origin+destination,(path,'redirect link/canonical mismatch')
+ expected='index, follow' if public and path.name!='404.html' and not redirect else 'noindex, follow'
  assert p.meta['robots']==expected,(path,'index policy')
  for link in p.links:
   u=urlparse(link)
@@ -54,18 +59,18 @@ for path,p in pages.items():
 rss=ET.parse(root/'rss.xml');sitemap=ET.parse(root/'sitemap.xml')
 assert 'first-post' not in (root/'rss.xml').read_text()+(root/'sitemap.xml').read_text()
 urls={x.text for x in sitemap.iter() if x.tag.endswith('loc')}
-assert len(urls)==len(pages)-1,(len(urls),len(pages))
+assert urls=={page.canonical for path,page in pages.items() if path.name!='404.html' and 'refresh' not in page.meta},(len(urls),len(pages))
 assert all(u.startswith(origin+'/') for u in urls)
 assert not any('/404' in u for u in urls)
 robots=(root/'robots.txt').read_text()
 assert ('Allow: /' in robots) if public else ('Disallow: /' in robots)
 if os.getenv('VERIFY_ARTICLE'):
- article=root/'writing/verification-fixture/index.html'
+ article=root/'blog/verification-fixture/index.html'
  assert article.exists()
  p=pages[article]
  blog=p.schemas[0]['@graph'][-1]
  assert blog['@type']=='BlogPosting' and blog['headline']=='Blog pipeline verification fixture'
  assert '2020-01-01' in blog['datePublished']
  assert any('verification-fixture' in e.text for e in rss.iter('link'))
- assert not (root/'writing/future-fixture/index.html').exists()
+ assert not (root/'blog/future-fixture/index.html').exists()
 print(f'PASS: {len(pages)} HTML pages; unique titles/descriptions; canonical URLs; schema JSON; internal links/fragments; no client JS; RSS/sitemap; draft filtering; {"public" if public else "preview"} crawler policy.')

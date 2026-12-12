@@ -14,7 +14,7 @@ Astro 7, TypeScript, native CSS, static HTML. Requires Node compatible with Astr
 
 ## Authoring
 
-Profile and project content: `src/data/profile.ts`. Add native Markdown posts under `src/content/writing/`. The collection validates title, description, publication date, optional update date, tags, and draft state. Posts default to drafts; both drafts and future-dated posts are excluded from pages, sitemap, and RSS. The first-post file is a hidden template, not an article attributed to Ojaas.
+Profile and project content: `src/data/profile.ts`. Add original portfolio blog posts as Markdown under `src/content/writing/`. Published posts appear at `/blog/<slug>/`, on the blog index and in RSS. Put an image alongside its Markdown file and link to it with a relative path. The collection validates title, description, publication date, optional update date, tags, and draft state. Posts default to drafts; both drafts and future-dated posts are excluded from pages, sitemap, and RSS. The first-post file is a hidden template, not an article attributed to Ojaas.
 
 ## Public writing and inferred themes
 
