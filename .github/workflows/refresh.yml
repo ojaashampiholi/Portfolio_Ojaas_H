@@ -5,6 +5,7 @@ on:
     # Sunday 23:59 Asia/Kolkata (18:29 UTC). GitHub schedules are UTC and can start a few minutes late.
     - cron: '29 18 * * 0'
   push:
+    branches: [master]
     paths:
       - 'public/resume.pdf'
       - 'content/resume.pdf'
@@ -14,8 +15,15 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: refresh-public-writing
+  cancel-in-progress: false
+
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/master'
+    outputs:
+      snapshot_sha: ${{ steps.commit.outputs.snapshot_sha }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,6 +39,7 @@ jobs:
             cp content/resume.pdf public/resume.pdf
           fi
       - name: Commit the refreshed snapshot
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -43,4 +52,17 @@ jobs:
           else
             git commit -m "Refresh public writing and résumé."
             git push
+            echo "snapshot_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           fi
+  publish:
+    if: needs.refresh.outputs.snapshot_sha != ''
+    needs: refresh
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    # A GITHUB_TOKEN push does not start the other workflow’s push trigger.
+    # Call the Pages workflow directly on the snapshot that was just committed.
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.refresh.outputs.snapshot_sha }}
