@@ -1,0 +1,17 @@
+---
+interface Props { title: string; intro: string }
+const { title, intro } = Astro.props;
+---
+<header class="portfolio-heading">
+  <h1>{title}</h1>
+  <p>{intro}</p>
+  <slot />
+</header>
+<style>
+  .portfolio-heading {
+    max-width: 45rem;
+    padding-block: clamp(1.5rem,4vw,3.3rem) clamp(1rem,3vw,2rem);
+  }
+  h1 { font-size: clamp(2.7rem,5.5vw,4.35rem); }
+  p { margin-top: .65rem; color: var(--muted); max-width: 64ch; }
+</style>
