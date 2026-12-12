@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import BeforeChart from '../../data/research/varierr-before-chart.md';
+import AfterChart from '../../data/research/varierr-after-chart.md';
+import { researchHref, varierr } from '../../data/portfolio-paths';
+import {sitePath, siteUrl} from '../../data/paths';
+
+const chart = '/images/research/varierr-review-chart.webp';
+const article = {
+  headline: varierr.title,
+  description: varierr.description,
+  datePublished: '2026-12-13T01:18:19+05:30',
+  inLanguage: 'en',
+  image: siteUrl(chart, Astro.site),
+};
+---
+<Base title={varierr.title} description={varierr.description} article={article}>
+  <div class="wrap">
+    <header class="page-head">
+      <a class="breadcrumb" href={researchHref}>← Research</a>
+      <p class="eyebrow">Research case study · VariErr NLI</p>
+      <h1>{varierr.title}</h1>
+      <div class="post-meta"><span>By <a href={sitePath('/about/')}>Ojaas Hampiholi</a></span></div>
+    </header>
+  </div>
+  <article class="reading">
+    <BeforeChart />
+    <figure>
+      <img src={sitePath(chart)} alt="Errors among 281 unreviewed labels: 46 for GPT-3.5 alone, 36 for the mean, 29 for mean plus gap, and 27 for GPT-4 alone." width="1150" height="646" decoding="async" />
+      <figcaption>Each rule sent 70 of 351 held-out labels to review. Fewer benchmark errors left unreviewed is better.</figcaption>
+    </figure>
+    <AfterChart />
+  </article>
+</Base>
+
+<style>
+  figure { margin: 1.75rem 0; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: .5rem; color: var(--muted); }
+</style>
