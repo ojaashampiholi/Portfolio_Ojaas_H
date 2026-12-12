@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PortfolioPageHeading from '../../components/PortfolioPageHeading.astro';
 import { evaluationEssay, litlens } from '../../data/portfolio-paths';
 import PublicWriting from '../../components/PublicWriting.astro';
 import {publishedPosts,formatDate} from '../../data/posts';
@@ -7,7 +8,7 @@ import {profile} from '../../data/profile';
 import {sitePath} from '../../data/paths';
 const posts=await publishedPosts();
 ---
-<Base kind="writing" title="AI engineering writing" description="Essays and notes on AI agents, incident reports, and production machine learning by Ojaas Hampiholi."><div class="wrap"><header class="page-head writing-head"><p class="eyebrow">Writing</p><h1>{profile.headline}</h1><p>{profile.intro}</p></header>
+<Base kind="writing" title="AI engineering writing" description="Essays and notes on AI agents, incident reports, and production machine learning by Ojaas Hampiholi."><div class="wrap"><PortfolioPageHeading title="Writing" intro={profile.intro} />
 <section id="research" class="research-landing" tabindex="-1" aria-labelledby="research-heading">
   <h2 id="research-heading">Research</h2>
   <div class="research-items">
@@ -19,8 +20,9 @@ const posts=await publishedPosts();
 
 
 <style>
-.research-landing { scroll-margin-top: 1.25rem; padding: 1rem clamp(.8rem,3vw,1.55rem) 1.4rem; margin: 0 0 2rem; border-top: 3px solid var(--accent); background: #eef0f7; }
+.research-landing { scroll-margin-top: 1.25rem; padding: 1rem clamp(.8rem,3vw,1.55rem) 1.4rem; margin: .15rem 0 2rem; border-top: 3px solid var(--accent); background: #eef0f7; }
 .research-landing > h2 { font-family: Nunito, sans-serif; margin-bottom: .6rem; }
+.research-items :global(h3 a) { text-decoration: underline; text-decoration-thickness:1px; text-underline-offset:3px; }
 .research-items { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
 .research-landing:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
 @media(max-width: 660px) { .research-items { grid-template-columns: 1fr; gap: .2rem; } }

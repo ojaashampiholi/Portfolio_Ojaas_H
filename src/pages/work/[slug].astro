@@ -1,9 +1,52 @@
 ---
 import Base from '../../layouts/Base.astro';
 import SystemSketch from '../../components/SystemSketch.astro';
-import {projects} from '../../data/profile';
+import {profile, projects} from '../../data/profile';
 import {sitePath} from '../../data/paths';
 export function getStaticPaths(){return projects.map(project=>({params:{slug:project.slug},props:{project}}));}
 const {project:p}=Astro.props;
 ---
-<Base title={p.name} description={`${p.workplace}. ${p.roleTitle}. ${p.tenure}. ${p.summary}`}><div class="wrap"><header class="page-head"><a class="breadcrumb" href={sitePath('/work/')}>← All work</a><p class="eyebrow" style="margin-top:36px">{p.hat}</p><h1>{p.name}</h1><dl class="role-facts"><div><dt>Workplace</dt><dd>{p.workplace}</dd></div><div><dt>Title</dt><dd>{p.roleTitle}</dd></div><div><dt>Tenure</dt><dd>{p.tenure}</dd></div></dl><p>{p.summary}</p><SystemSketch slug={p.slug}/></header></div><article class="reading"><h2>The problem</h2><p>{p.problem}</p><h2>What I did</h2><ul>{p.approach.map(item=><li>{item}</li>)}</ul><h2>Results</h2><p>{p.outcome}</p><aside class="notice">{p.boundary}</aside></article></Base>
+<Base title={p.name} description={`${p.workplace}. ${p.roleTitle}. ${p.tenure}. ${p.summary}`}><div class="wrap">
+  <div class="case-grid">
+    <header class="case-heading">
+      <a class="breadcrumb" href={sitePath('/work/')}>← All work</a>
+      <p class="case-kicker">{p.hat}</p>
+      <h1>{p.name}</h1>
+      <p class="case-summary">{p.summary}</p>
+    </header>
+    <aside class="case-context" aria-label="Project context">
+      <dl class="role-facts">
+        <div><dt>Workplace</dt><dd>{p.workplace}</dd></div>
+        <div><dt>Title</dt><dd>{p.roleTitle}</dd></div>
+        <div><dt>Tenure</dt><dd>{p.tenure}</dd></div>
+      </dl>
+      <SystemSketch slug={p.slug}/>
+    </aside>
+    <article class="case-reading">
+      <h2>The problem</h2><p>{p.problem}</p>
+      <h2>What I did</h2><ul>{p.approach.map(item=><li>{item}</li>)}</ul>
+      <h2>Results</h2><p>{p.outcome}</p><aside class="notice">{p.boundary}</aside>
+      <p class="case-contact"><a href={`mailto:${profile.email}`}>Write to me</a></p>
+    </article>
+  </div>
+</div></Base>
+<style>
+.case-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(14rem,26%); gap:1.6rem clamp(1.6rem,5vw,4rem); padding-block:clamp(1.5rem,4vw,3.8rem) 3rem; align-items:start; }
+.case-heading { grid-column:1; }
+.case-heading h1 { font-size:clamp(2.45rem,5.4vw,4.25rem); margin:.35rem 0 .7rem; line-height:1.04; }
+.case-kicker { font:400 .8rem/1.4 'Courier Prime',monospace; color:var(--accent); margin-top:1.25rem; }
+.case-summary { max-width:60ch; }
+.case-context { grid-column:2; grid-row:1 / span 2; margin-top:2.1rem; padding:.9rem 1rem; background:var(--wash); border-top:3px solid var(--accent); }
+.case-context .role-facts { display:block; margin:0 0 1rem; }
+.case-context .role-facts div { padding:.5rem 0; }
+.case-context .role-facts div:first-child { border-top:0; }
+.case-context .role-facts dt { margin-bottom:.2rem; }
+.case-context .role-facts dd { font-size:.91rem; }
+.case-reading { max-width:65ch; grid-column:1; border-top:1px solid var(--rule); padding-top:1.1rem; }
+.case-reading h2 { font:600 clamp(1.3rem,2.3vw,1.7rem)/1.2 Nunito,sans-serif; margin:1.1rem 0 .45rem; }
+.case-reading h2:first-child { margin-top:0; }
+.case-reading li { margin-bottom:.35rem; line-height:1.48; }
+.case-reading .notice { margin-top:1.25rem; }
+.case-contact a { display:inline-flex; align-items:center; min-height:44px; margin-top:.8rem; color:var(--accent); }
+@media(max-width:720px) { .case-grid { grid-template-columns:1fr; gap:1rem; } .case-context { grid-column:1; grid-row:auto; margin:0; } .case-context { display:grid; grid-template-columns:minmax(0,1fr) minmax(3rem,5rem); align-items:center; gap:.62rem; } .case-context .role-facts { margin:0; } .case-context :global(.sketch) { max-width:100%; width:100%; margin:0; } }
+</style>

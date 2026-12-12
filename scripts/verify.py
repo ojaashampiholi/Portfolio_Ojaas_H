@@ -30,6 +30,10 @@ assert len({p.meta['description'] for p in pages.values()})==len(pages)
 public=os.getenv('PUBLIC_INDEXABLE')=='true'
 origin=os.getenv('SITE_URL','http://localhost:4321').rstrip('/')
 base=os.getenv('BASE_PATH','/').rstrip('/')
+assert base+'/resume.pdf' in pages[root/'about/index.html'].links, 'About must render a résumé link'
+with (root/'resume.pdf').open('rb') as resume:
+ assert resume.read(5)==b'%PDF-', 'Expected a built résumé PDF at the linked path'
+
 for path,p in pages.items():
  assert p.h1==1,(path,'h1 count')
  assert p.canonical.startswith(origin+'/'),(path,'canonical')
