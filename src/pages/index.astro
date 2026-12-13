@@ -45,6 +45,7 @@ const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeUR
     </div>
   </section>
 </div>
+<p class="speaking-link"><a class="path-link" href={`${sitePath('/about/')}#contact-title`}>Invite me to speak</a><span> Panels, talks, and university sessions</span></p>
 <PublicWriting compact/>
 </div>
 </Base>
@@ -68,6 +69,7 @@ const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeUR
 .path-actions { display:flex; flex-wrap:wrap; gap:0 .85rem; align-items:center; margin-top:.5rem; }
 .path-link { color:var(--accent); display:inline-flex; align-items:center; min-height:44px; text-underline-offset:.16em; }
 .path-contact { font-weight:700; }
+.speaking-link { display:flex; align-items:center; flex-wrap:wrap; column-gap:.6rem; margin:-1.7rem 0 1.4rem; color:var(--muted); font-size:.92rem; }
 .path-jumps { display:none; }
 @media (max-width:660px) {
   .path-hero { margin-bottom:1.05rem; }
