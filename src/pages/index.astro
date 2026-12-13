@@ -2,17 +2,17 @@
 import Base from '../layouts/Base.astro';
 import { industryHref, researchHref, varierr } from '../data/portfolio-paths';
 import PublicWriting from '../components/PublicWriting.astro';
-import Contact from '../components/Contact.astro';
-import {profile, projects} from '../data/profile';
+import {profile} from '../data/profile';
 import {sitePath} from '../data/paths';
-const industry = projects.filter(p => p.workplace !== "Independent exploration");
+const samsungDecision = sitePath('/work/customer-intelligence/') + '#roadmap-prioritization';
+const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeURIComponent(subject)}`;
 ---
 <Base title={profile.headline} description={profile.intro}>
 <div class="wrap">
 <section class="hero path-hero">
   <p class="eyebrow">Data Scientist at Samsung · Previously Amazon</p>
-  <h1>{profile.headline}</h1>
-  <p class="intro">{profile.intro}</p>
+  <h1>I study when AI judgments can be trusted</h1>
+  <p class="intro">I lead applied ML for TV customer engagement at Samsung. My independent research asks when to act on an AI judgment, when to check the evidence, and when to ask a person.</p>
 </section>
 <nav class="path-jumps" aria-label="Explore the portfolio">
   <a href="#industry"><span>Industry <span aria-hidden="true">↓</span></span></a><a href="#research"><span>Research <span aria-hidden="true">↓</span></span></a>
@@ -20,32 +20,32 @@ const industry = projects.filter(p => p.workplace !== "Independent exploration")
 <div class="portfolio-paths">
   <section id="industry" class="portfolio-path industry" aria-labelledby="industry-title" tabindex="-1">
     <h2 id="industry-title">Industry</h2>
-    <p class="path-intro">I lead a team that helps Samsung decide which products to recommend to TV customers.</p>
-    {industry.map(p => <article class="path-entry">
-      <p class="path-label">{p.workplace}</p>
-      <h3><a href={sitePath(`/work/${p.slug}/`)}>{p.name}</a></h3>
-      <p>{p.slug==='payments-ml'?'I built a system that helped Amazon choose which payment option to show first at checkout.':p.summary}</p>
-    </article>)}
-    <a href={industryHref} class="path-link">Explore industry work</a>
+    <p class="path-intro">I set the roadmap, develop analysts and engineers, and decide when models are ready to roll out.</p>
+    <article class="path-entry">
+      <p class="path-label">Samsung · Roadmap decision</p>
+      <h3><a href={samsungDecision}>How I prioritized two off-roadmap requests</a></h3>
+      <p>I put modeling first while keeping ad hoc analysis in scope. The case also covers product ranking, deployment, and how I led the team’s work.</p>
+    </article>
+    <div class="path-actions">
+      <a class="path-link path-contact" href={contact('Applied ML leadership')}>Discuss a management role</a>
+      <a class="path-link" href={industryHref}>Explore industry work</a>
+    </div>
   </section>
   <section id="research" class="portfolio-path research" aria-labelledby="research-title" tabindex="-1">
     <h2 id="research-title">Research</h2>
-    <p class="path-intro">I study what to do when two AI systems disagree about an answer.</p>
+    <p class="path-intro">I study what disagreement can tell us about which AI judgments a person should check.</p>
     <article class="path-entry">
-      <p class="path-label">Independent benchmark reproduction</p>
-      <h3><a href={sitePath(varierr.path)}>{varierr.title}</a></h3>
-      <p>I checked whether disagreements helped flag mistakes for human review. The result was inconclusive, and GPT-4 alone did better.</p>
+      <p class="path-label">Independent benchmark replay</p>
+      <h3><a href={sitePath(varierr.path)}>Read the VariErr replay</a></h3>
+      <p>Adding disagreement flagged more errors than averaging on this split, but the difference was inconclusive and GPT-4 alone did better.</p>
     </article>
-    <article class="path-entry">
-      <p class="path-label">Proposed · Not run</p>
-      <h3><a href={`${researchHref}#proposed-study`}>When should an AI decision go to a human?</a></h3>
-      <p>I propose testing whether disagreements help choose which answers to review, without ignoring differences in human opinion.</p>
-    </article>
-    <a href={researchHref} class="path-link">Explore research</a>
+    <div class="path-actions">
+      <a class="path-link path-contact" href={contact('AI evaluation research')}>Discuss the study design</a>
+      <a class="path-link" href={researchHref}>Explore research</a>
+    </div>
   </section>
 </div>
 <PublicWriting compact/>
-<Contact/>
 </div>
 </Base>
 
@@ -57,16 +57,17 @@ const industry = projects.filter(p => p.workplace !== "Independent exploration")
 .path-hero .eyebrow { color: var(--muted); }
 .path-hero .intro { margin-top: .65rem; max-width: 62ch; }
 .portfolio-paths { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.75rem,2vw,1.55rem); margin: 0 0 2.6rem; align-items: stretch; }
-.portfolio-path { --path-fill: #eff3ef; background: var(--path-fill); border: 1px solid var(--rule); border-top: 3px solid var(--accent); padding: clamp(.78rem,2.8vw,1.65rem); display:grid; grid-template-rows:auto auto auto 1fr auto; min-width:0; scroll-margin-top:1rem; }
+.portfolio-path { --path-fill: #eff3ef; background: var(--path-fill); border: 1px solid var(--rule); border-top: 3px solid var(--accent); padding: clamp(.78rem,2.8vw,1.65rem); display:grid; grid-template-rows:auto auto 1fr auto; min-width:0; scroll-margin-top:1rem; }
 .research { --path-fill: #eef0f7; }
 .portfolio-path:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
 .portfolio-path h2 { font: 600 clamp(1.45rem,2.85vw,2.15rem)/1.1 Nunito,sans-serif; margin: 0 0 .78rem; }
-.path-entry + .path-entry { border-top: 1px solid var(--rule); margin-top:.8rem; padding-top:.8rem; }
 .path-label { color: var(--muted); text-transform:uppercase; letter-spacing:.06em; font: 400 .76rem/1.4 'Courier Prime',monospace; }
 .path-entry h3 { font: 600 clamp(1.08rem,1.7vw,1.36rem)/1.25 Nunito,sans-serif; margin:.25rem 0 .32rem; }
 .path-entry h3 a { text-decoration-thickness:1px; text-underline-offset:3px; }
 .path-entry > p:not(.path-label) { font-size:.92rem; line-height:1.5; color:var(--muted); }
-.path-link { color:var(--accent); display:inline-flex; align-items:center; gap:.3rem; justify-self:start; min-height:44px; margin: .35rem 0 -.3rem; }
+.path-actions { display:flex; flex-wrap:wrap; gap:0 .85rem; align-items:center; margin-top:.5rem; }
+.path-link { color:var(--accent); display:inline-flex; align-items:center; min-height:44px; text-underline-offset:.16em; }
+.path-contact { font-weight:700; }
 .path-jumps { display:none; }
 @media (max-width:660px) {
   .path-hero { margin-bottom:1.05rem; }
