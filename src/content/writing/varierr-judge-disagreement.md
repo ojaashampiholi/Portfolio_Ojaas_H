@@ -1,13 +1,22 @@
 ---
 title: "Can disagreement between LLM judges improve a review queue?"
-description: "Independent VariErr NLI replay: compare two archived LLM judges at a fixed 20% review budget, with exploratory analysis, exact methods, and limitations."
+seoTitle: "VariErr NLI reproduction: LLM judge disagreement"
+description: "Independent VariErr NLI reproduction: compare two archived LLM judges at a fixed 20% review budget, with exploratory analysis, exact methods, and limitations."
 updated: 2026-12-13T01:53:14+05:30
 published: 2026-12-13T01:18:19+05:30
 draft: false
 tags: [LLM evaluation, Annotation disagreement, Benchmark reproduction]
+format: Benchmark replay
+takeaway: "At the same review budget, judge disagreement left fewer benchmark errors unreviewed than averaging. The difference was inconclusive, and GPT-4 alone still did better."
+shareImage:
+  src: ./varierr-review-chart.webp
+  alt: "Errors left unreviewed at the same review budget: 46 for GPT-3.5, 36 for the mean, 29 for mean plus gap, and 27 for GPT-4."
+next:
+  label: Read the proposed follow-up on LLM judge disagreement
+  path: /research/#proposed-study
 ---
 
-I wanted to know whether two AI judges disagreeing tells us something useful about which cases to send for review. On VariErr NLI, it helped compared with averaging on this split, but the improvement was uncertain and the stronger single judge still did better. I independently reran the analysis in Google Colab and matched the reference outputs. The run used archived model scores, so I did not call either judge.
+I wanted to know whether disagreement between two AI judges helps decide which cases to send for review. I independently reran the VariErr NLI analysis in Google Colab and matched the reference outputs. I used archived scores and did not call either judge.
 
 ## Why this benchmark
 
@@ -60,7 +69,7 @@ These are the inputs and checks for the **archived-score** run. The links point 
 - **Ranking:** The files store negative average validity, so a higher score means higher review priority. Rank single judges directly. For the other two rules, fit a standard scaler and logistic regression (C=1) on development only, using either the mean score or the mean plus absolute gap. Review the 70 highest-risk held-out labels; break equal scores by the ascending SHA-256 hash of the legacy label key.
 - **Uncertainty:** Use 5,000 paired premise-group bootstrap samples (seed 7326), keeping the queues fixed. A successful replay leaves 46, 36, 29, and 27 errors unreviewed for the four rules, in the order shown above. No model calls are needed for those counts.
 
-This page documents how the replay works; it does not include a downloadable notebook. If you want to check the replay assumptions or help design a stronger comparison, see the [proposed follow-up on my Research page](../../research/#proposed-study).
+This page documents how the replay works; it does not include a downloadable notebook.
 
 ## Fresh model inference: in progress
 

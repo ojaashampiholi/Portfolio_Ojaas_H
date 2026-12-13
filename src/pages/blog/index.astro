@@ -1,13 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PortfolioPageHeading from '../../components/PortfolioPageHeading.astro';
-import {publishedPosts,formatDate} from '../../data/posts';
+import {publishedPosts,formatDate,readingMinutes} from '../../data/posts';
 import {sitePath} from '../../data/paths';
 
 const posts = await publishedPosts();
-const intro = 'Short notes and longer write-ups from my own experiments and projects: what I tried, what I measured, and what I learned.';
+const intro = 'Firsthand write-ups on AI evaluation and applied machine learning: what I tried, what the evidence showed, and what I’d do next.';
 ---
-<Base kind="blog" title="Portfolio blog" description="Original research notes, benchmark replays, and project write-ups by Ojaas Hampiholi.">
+<Base kind="blog" title="AI evaluation and applied ML blog" description="Ojaas Hampiholi’s firsthand writing on AI evaluation, benchmark replays, and applied machine learning projects.">
   <div class="wrap">
     <PortfolioPageHeading title="Portfolio blog" intro={intro}>
       <p><a class="text-link" href={sitePath('/rss.xml')}>Subscribe via RSS ↗</a></p>
@@ -16,12 +16,23 @@ const intro = 'Short notes and longer write-ups from my own experiments and proj
       <h2 id="posts-heading">Latest posts</h2>
       <ul class="article-list">
         {posts.map(post => <li>
-          <p class="eyebrow"><time datetime={post.data.published.toISOString()}>{formatDate(post.data.published)}</time></p>
+          <p class="eyebrow">
+            {post.data.format&&<>{post.data.format} · </>}
+            <time datetime={post.data.published.toISOString()}>{formatDate(post.data.published)}</time> · {readingMinutes(post.body)} min read
+          </p>
           <h3><a href={sitePath(`/blog/${post.id}/`)}>{post.data.title}</a></h3>
-          <p>{post.data.description}</p>
+          <p>{post.data.takeaway??post.data.description}</p>
         </li>)}
       </ul>
     </section>
-    <p><a class="text-link" href={sitePath('/writing/')}>Find my other writing ↗</a></p>
+    <nav class="blog-links" aria-label="Explore more writing and research">
+      <a class="text-link" href={sitePath('/research/')}>Research direction and current work</a>
+      <a class="text-link" href={sitePath('/writing/')}>My writing elsewhere</a>
+    </nav>
   </div>
 </Base>
+
+<style>
+.blog-links { display:flex; flex-wrap:wrap; gap:0 1rem; margin-top:1rem; }
+.blog-links a { min-height:44px; display:inline-flex; align-items:center; }
+</style>

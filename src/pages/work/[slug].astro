@@ -42,7 +42,14 @@ const industryCase=p.slug==='customer-intelligence'||p.slug==='payments-ml';
         </>
       )}
       <aside class="notice">{p.boundary}</aside>
-      <p class="case-contact"><a href={`mailto:${profile.email}`}>Write to me</a></p>
+      {industryCase? <section class="case-next" aria-labelledby="case-next-heading">
+        <h2 id="case-next-heading">Explore my industry work</h2>
+        <ul>
+          <li><a href={`${sitePath('/work/')}#industry`}>Leadership scope and target roles</a></li>
+          <li><a href={`${sitePath('/work/')}#people-leadership`}>People leadership and coaching example</a></li>
+          <li><a href={sitePath('/resume.pdf')}>Industry résumé (PDF)</a></li>
+        </ul>
+      </section> : <p class="case-contact"><a href={`mailto:${profile.email}`}>Write to me</a></p>}
     </article>
   </div>
 </div></Base>
@@ -68,6 +75,9 @@ const industryCase=p.slug==='customer-intelligence'||p.slug==='payments-ml';
 .case-reading > h2:first-child { margin-top:0; }
 .case-reading li { margin-bottom:.35rem; line-height:1.48; }
 .case-reading .notice { margin-top:1.25rem; }
+.case-next { margin-top:1.25rem; border-top:1px solid var(--rule); }
+.case-next ul { padding-left:1.25rem; }
+.case-next a { display:inline-flex; align-items:center; min-height:44px; color:var(--accent); }
 .case-contact a { display:inline-flex; align-items:center; min-height:44px; margin-top:.8rem; color:var(--accent); }
 @media(max-width:720px) { .case-grid { grid-template-columns:1fr; gap:1rem; } .case-context { grid-column:1; grid-row:auto; margin:0; } .case-context { display:grid; grid-template-columns:minmax(0,1fr) minmax(3rem,5rem); align-items:center; gap:.62rem; } .case-context .role-facts { margin:0; } .case-context :global(.sketch) { max-width:100%; width:100%; margin:0; } }
 </style>

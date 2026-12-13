@@ -7,71 +7,75 @@ import {sitePath} from '../../data/paths';
 ---
 <Base title="LLM judge disagreement and human review" description="Ojaas Hampiholi’s independent VariErr NLI reproduction and a proposed test of when AI judge disagreement should trigger human review.">
   <div class="wrap research-page">
-    <PortfolioPageHeading title="Research" intro="When two AI systems disagree about an answer, which cases are worth a closer look by a person?">
-      <nav class="research-jump" aria-label="Research quick links">
-        <a class="text-link" href={sitePath(varierr.path)}>Read the VariErr reproduction</a>
-        <a class="text-link" href="#proposed-study">Review the proposed study</a>
-      </nav>
-    </PortfolioPageHeading>
+    <PortfolioPageHeading title="Research" intro="When AI systems disagree, which answers should a person double-check?" />
 
-    <section class="research-block" aria-labelledby="agenda-heading">
-      <h2 id="agenda-heading">What I want to understand</h2>
-      <p>Two evaluators can disagree because one made a mistake or because the task permits more than one defensible answer. I want to tell those cases apart and use limited review time where it matters most. My focus is on reliable evaluation and escalation: when to trust an assessment, when to gather more evidence, and when to hand the decision to a person.</p>
+    <section id="research-brief" class="research-block start-here" aria-labelledby="selected-heading">
+      <p class="eyebrow">Start here · Benchmark replay</p>
+      <h2 id="selected-heading">Can disagreement help catch mistakes?</h2>
+      <p>On VariErr NLI, using disagreement flagged more benchmark errors for review than averaging the judges’ scores. The difference was inconclusive, and GPT-4 alone did better.</p>
+      <p class="evidence-type">Rerun in Google Colab using archived scores. No new model calls.</p>
+      <a class="text-link" href={sitePath(varierr.path)}>Read the VariErr replay</a>
+      <details>
+        <summary>See the numbers and what I did</summary>
+        <div class="detail-content">
+          <p>The VariErr authors released the annotations and saved model scores. I reran the analysis in Colab, matched the reference results, and examined error patterns by label.</p>
+          <p>Each rule sent <strong>70 of 351 held-out labels</strong> for review (about 20%). Among the <strong>281 left unreviewed</strong>, averaging left 36 benchmark errors, adding disagreement left 29, and GPT-4 alone left 27.</p>
+          <a class="text-link" href={`${sitePath(varierr.path)}#data-methods-and-reproduction`}>See the replay’s data and methods</a>
+        </div>
+      </details>
     </section>
 
-    <section id="research-brief" class="research-block" aria-labelledby="selected-heading">
-      <p class="eyebrow">Research brief · December 2026</p>
-      <h2 id="selected-heading">What the VariErr replay tells me</h2>
-      <dl class="brief-steps">
-        <div><dt>What the benchmark supplied</dt><dd>The VariErr authors published natural language inference annotations and validity scores from two historical GPT judges. The annotations distinguish mistakes from labels that can still be defended.</dd></div>
-        <div><dt>What I did</dt><dd>I reran the archived-score analysis in Colab, checked the reference outputs, and examined error patterns by label and how the judges’ scores differed. The replay compared four ways to choose cases for review.</dd></div>
-        <div><dt>What I learned</dt><dd>Each rule sent <strong>70 of 351 held-out labels</strong> for review, about 20%. Among the <strong>281 unreviewed labels</strong>, averaging left 36 benchmark errors; adding judge disagreement left 29; GPT-4 alone left 27. The improvement over averaging was inconclusive, and the stronger single judge did better.</dd></div>
-      </dl>
-      <a class="text-link" href={`${sitePath(varierr.path)}#data-methods-and-reproduction`}>See data, methods, and reproduction checks ↗</a>
-    </section>
-
-    <section id="current-work" class="research-block" aria-labelledby="current-heading">
-      <h2 id="current-heading">Current work</h2>
-      <p><strong>In progress:</strong> I started a separate OpenRouter pilot with open-weight models. It uses a different scoring prompt from the historical VariErr judges. I’m not reporting model comparisons from that pilot yet.</p>
+    <section id="research-direction" class="research-block" aria-labelledby="direction-heading">
+      <h2 id="direction-heading">What I want to research</h2>
+      <p><strong>Diagnose unreliable judgments.</strong> I want to make evaluations by large language models (LLMs) more reliable. I’m interested in why judges change their verdicts on repeat runs, when disagreement reflects genuine ambiguity, and when agreement hides a mistake the judges share.</p>
+      <p><strong>Decide when to escalate.</strong> I’d start with individual answers and human votes. I want to test when to accept a verdict, check independent evidence, ask another model, or refer the case to a person. Under the same review budget, I’d measure what each approach misses, what it flags unnecessarily, and what it costs. Later, I’d study how errors carry forward in multi-step AI agents.</p>
+      <a class="text-link" href="#proposed-study">See how I’d test this</a>
     </section>
 
     <section id="proposed-study" class="research-block" aria-labelledby="test-heading">
-      <p class="eyebrow">Proposed · Not run</p>
-      <h2 id="test-heading">A test on fresh data</h2>
-      <p>I’d use a benchmark that preserves individual human votes, a fixed rubric across several model families, and a fresh holdout kept separate from development. I’d compare three ways to use the same review budget: a strong single judge picked on development data, a panel score alone, and that same score plus disagreement. I’d report invalid outputs and coverage separately rather than count failures as ties.</p>
-      <p><strong>What would change my mind:</strong> I’d look for fewer mistakes left unreviewed on cases where humans agree, without systematically sending more minority-backed answers for review on split-vote cases. If the difference is uncertain, or if the stronger single judge does as well, I wouldn’t add the second judge on this evidence.</p>
-    </section>
-
-    <section class="research-block" aria-labelledby="related-heading">
-      <h2 id="related-heading">Related projects and writing</h2>
-      <ul class="related">
-        <li><a href={sitePath(`/work/${litlens.slug}/`)}>LitLens</a> · An independent tool I built for reading and organizing research, separate from my evaluation experiments.</li>
-        <li><a href={evaluationEssay.url}>{evaluationEssay.title}</a> · A Medium essay on production readiness, not a research result.</li>
-        <li><a href={sitePath('/blog/')}>Portfolio blog</a> · Dated write-ups from my own projects and experiments.</li>
-      </ul>
+      <h2 id="test-heading">Current pilot and proposed study</h2>
+      <p id="current-work"><strong>In progress:</strong> I’m trying newer models through OpenRouter. The prompt differs from the original benchmark, so I’m keeping this pilot separate and not reporting comparisons yet.</p>
+      <p><strong>Proposed, not run:</strong> Give several AI judges the same instructions and compare which answers they send for human review, with the same review limit for every method.</p>
+      <details>
+        <summary>Read the proposed study design</summary>
+        <div class="detail-content">
+          <p>I’d first check whether <a href="https://huggingface.co/datasets/nvidia/HelpSteer2#preferences-new---1-oct-2024">HelpSteer2-Preference’s individual votes</a> give me enough cases where people agree and disagree. With a separate test set and a fixed 20% review budget, I’d compare one strong judge picked on development data, a panel score alone, and the same panel score plus disagreement.</p>
+          <dl class="test-rules">
+            <div><dt>How I’d measure it</dt><dd>For each unreviewed pair, measure how often the selected answer disagrees with a randomly drawn recorded human vote. Report unanimous and split-vote cases separately. Call a case unanimous only when at least two valid votes agree on the same answer and no valid vote dissents or ties. Agreement is not proof of correctness.</dd></div>
+            <div><dt>Ties and failed calls</dt><dd>Keep explicit ties as valid votes, not failed answers. After a fixed retry limit, missing or unparseable judge replies get review priority and count against the same 20% budget. If failures alone exceed that budget, report that the method could not meet it. Report valid coverage separately.</dd></div>
+            <div><dt>What would justify another judge</dt><dd>My starting target is two fewer disagreements per 100 unreviewed pairs against the development-selected single judge, with paired uncertainty reported. I’d also compare against the panel without disagreement, watch whether more minority-backed preferences are sent to review, and report inference cost per 100 pairs and latency, including retries. I’d use the development pilot to fix the minimum worthwhile gain and acceptable cost and split-vote trade-offs before opening the holdout.</dd></div>
+          </dl>
+        </div>
+      </details>
     </section>
 
     <section class="research-block" aria-labelledby="contact-heading">
-      <h2 id="contact-heading">Discuss a research project</h2>
-      <p>I’m interested in doctoral research and collaborations on AI evaluation and human oversight. If you work in this area, I’d especially welcome feedback on what the proposed test should count as an error when human reviewers disagree.</p>
-      <a class="text-link" href={`mailto:${profile.email}?subject=AI%20evaluation%20research`}>Discuss the study design by email ↗</a>
+      <h2 id="contact-heading">Get in touch</h2>
+      <p>I’m interested in doctoral research and collaborations on AI evaluation. I’d welcome feedback on how to compare AI decisions with human votes when people disagree.</p>
+      <a class="text-link" href={`mailto:${profile.email}?subject=AI%20evaluation%20research`}>Discuss the study design by email</a>
+      <p class="related"><strong>Related:</strong> <a href={sitePath(`/work/${litlens.slug}/`)}>LitLens, my research-reading tool</a> · <a href={evaluationEssay.url}>My Medium essay on production readiness</a> · <a href={sitePath('/blog/')}>Portfolio blog</a></p>
     </section>
   </div>
 </Base>
 
 <style>
-  .research-jump { display:flex; flex-wrap:wrap; gap:0 .85rem; margin-top:.5rem; }
-  .research-jump a { display:inline-flex; align-items:center; min-height:44px; }
-  .brief-steps { display:grid; gap:.65rem; margin:1rem 0; }
-  .brief-steps > div { padding:.8rem 1rem; background:#eef0f7; border-left:3px solid var(--accent); min-width:0; }
-  .brief-steps dt { font-weight:700; }
-  .brief-steps dd { margin:.18rem 0 0; }
-  .research-page { padding-bottom: 1.5rem; }
-  .research-block { max-width: 72ch; padding: 1.4rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
-  .research-block h2 { font-family: Nunito, sans-serif; font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: .45rem; }
-  .research-block p + p { margin-top: .65rem; }
-  .research-block a { color: var(--accent); text-underline-offset: .15em; }
-  .related { padding-left: 1.2rem; }
-  .related li { margin-block: .55rem; }
-  @media (prefers-color-scheme: dark) { .brief-steps > div { background:#2a2d3d; } }
+  .research-page { padding-bottom:1.5rem; }
+  .research-block { max-width:72ch; padding:1.4rem 0; border-top:1px solid var(--rule); scroll-margin-top:1rem; }
+  .research-block h2 { font-family:Nunito,sans-serif; font-size:clamp(1.4rem,3vw,2rem); margin-bottom:.45rem; }
+  .research-block p + p { margin-top:.65rem; }
+  .research-block a { color:var(--accent); text-underline-offset:.15em; }
+  .research-block > .text-link { display:inline-flex; align-items:center; min-height:44px; }
+  .start-here { padding:clamp(.9rem,3vw,1.5rem); background:#eef0f7; border-top:3px solid var(--accent); margin-bottom:.9rem; }
+  .evidence-type { color:var(--muted); font-size:.91rem; }
+  .start-here .eyebrow { margin-bottom:.35rem; }
+  details { border-top:1px solid var(--rule); margin-top:.25rem; }
+  summary { cursor:pointer; min-height:44px; padding:.65rem .15rem; color:var(--accent); font-weight:600; }
+  summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .detail-content { padding:.15rem .2rem .65rem; }
+  .detail-content .text-link { display:inline-flex; align-items:center; min-height:44px; }
+  .test-rules { display:grid; gap:.65rem; margin:.85rem 0 0; }
+  .test-rules dt { font-weight:700; }
+  .test-rules dd { margin:.13rem 0 0; }
+  .related { margin-top:.65rem; }
+  @media (prefers-color-scheme:dark) { .start-here { background:#2a2d3d; } }
 </style>

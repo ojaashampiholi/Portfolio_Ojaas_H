@@ -34,6 +34,11 @@ export const projects = [
   problem:'Help CRM and Digital Marketing teams prioritize audiences and replace heuristic segmentation with ML-driven decisions.',
   decisions:[
     {
+      title:'How I prioritized two off-roadmap requests',
+      id:'roadmap-prioritization',
+      body:'Two leaders from different organizations brought me requests that served different goals. Neither request was on our roadmap. Our team handles both applied ML and ad hoc analysis, so I kept both in scope but gave them different priorities: the modeling work came first, and the analysis request was secondary.',
+    },
+    {
       title:'Product recommendations',
       body:'I led the move from product affinity scores to a model that ranked recommendations. I decided how to handle products with little interaction history and set the criteria for rolling out and monitoring the system. That meant owning the decisions before and after model training: what the model should rank, where the available data fell short, and what we needed to see before expanding its use.',
     },
