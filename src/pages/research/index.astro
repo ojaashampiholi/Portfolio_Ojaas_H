@@ -7,19 +7,19 @@ import {sitePath} from '../../data/paths';
 ---
 <Base title="LLM judge disagreement and human review" description="Ojaas Hampiholi’s independent VariErr NLI reproduction and a proposed test of when AI judge disagreement should trigger human review.">
   <div class="wrap research-page">
-    <PortfolioPageHeading title="Research" intro="When AI systems disagree, which answers should a person double-check?" />
+    <PortfolioPageHeading title="Research" intro="At a fixed human-review budget, can disagreement between AI judges help catch more mistakes than one strong judge?" />
 
     <section id="research-brief" class="research-block start-here" aria-labelledby="selected-heading">
-      <p class="eyebrow">Start here · Benchmark replay</p>
-      <h2 id="selected-heading">Can disagreement help catch mistakes?</h2>
-      <p>On VariErr NLI, using disagreement flagged more benchmark errors for review than averaging the judges’ scores. The difference was inconclusive, and GPT-4 alone did better.</p>
-      <p class="evidence-type">Rerun in Google Colab using archived scores. No new model calls.</p>
+      <p class="eyebrow">Completed · Archived-score replay</p>
+      <h2 id="selected-heading">What the VariErr replay found</h2>
+      <p>At about 20% review, averaging left <strong>36</strong> benchmark errors unchecked, adding disagreement left <strong>29</strong>, and GPT-4 alone left <strong>27</strong>. The difference against averaging was inconclusive.</p>
+      <p class="evidence-type">Independent replay using published annotations and archived judge scores. No new model calls.</p>
       <a class="text-link" href={sitePath(varierr.path)}>Read the VariErr replay</a>
       <details>
         <summary>See the numbers and what I did</summary>
         <div class="detail-content">
           <p>The VariErr authors released the annotations and saved model scores. I reran the analysis in Colab, matched the reference results, and examined error patterns by label.</p>
-          <p>Each rule sent <strong>70 of 351 held-out labels</strong> for review (about 20%). Among the <strong>281 left unreviewed</strong>, averaging left 36 benchmark errors, adding disagreement left 29, and GPT-4 alone left 27.</p>
+          <p>Each rule sent <strong>70 of 351 held-out labels</strong> for review, leaving 281 unchecked. The paired 95% interval for adding disagreement versus averaging alone was <strong>−5.24 to +0.25 percentage points</strong> in unchecked error rate. The results describe this benchmark and split.</p>
           <a class="text-link" href={`${sitePath(varierr.path)}#data-methods-and-reproduction`}>See the replay’s data and methods</a>
         </div>
       </details>
@@ -27,19 +27,17 @@ import {sitePath} from '../../data/paths';
 
     <section id="research-direction" class="research-block" aria-labelledby="direction-heading">
       <h2 id="direction-heading">What I want to research</h2>
-      <p><strong>Diagnose unreliable judgments.</strong> I want to make evaluations by large language models (LLMs) more reliable. I’m interested in why judges change their verdicts on repeat runs, when disagreement reflects genuine ambiguity, and when agreement hides a mistake the judges share.</p>
-      <p><strong>Decide when to escalate.</strong> I’d start with individual answers and human votes. I want to test when to accept a verdict, check independent evidence, ask another model, or refer the case to a person. Under the same review budget, I’d measure what each approach misses, what it flags unnecessarily, and what it costs. Later, I’d study how errors carry forward in multi-step AI agents.</p>
-      <a class="text-link" href="#proposed-study">See how I’d test this</a>
+      <p>I want to distinguish three cases: a judge changes its verdict on a rerun, people reasonably disagree, or several judges agree on the same mistake. I’d start with individual answers and human votes, then test when to check evidence, consult another model, or ask a person. Later, I’d study how errors carry forward in multi-step AI agents.</p>
     </section>
 
     <section id="proposed-study" class="research-block" aria-labelledby="test-heading">
-      <h2 id="test-heading">Current pilot and proposed study</h2>
-      <p id="current-work"><strong>In progress:</strong> I’m trying newer models through OpenRouter. The prompt differs from the original benchmark, so I’m keeping this pilot separate and not reporting comparisons yet.</p>
-      <p><strong>Proposed, not run:</strong> Give several AI judges the same instructions and compare which answers they send for human review, with the same review limit for every method.</p>
+      <p class="eyebrow">Proposed, not run</p>
+      <h2 id="test-heading">What I’d test next</h2>
+      <p>Under a fixed 20% review budget, I’d compare one strong judge, a panel score alone, and a panel score plus disagreement. For choices left unreviewed, I’d compare agreement with individual human votes, reporting unanimous and split-vote cases separately.</p>
       <details>
         <summary>Read the proposed study design</summary>
         <div class="detail-content">
-          <p>I’d first check whether <a href="https://huggingface.co/datasets/nvidia/HelpSteer2#preferences-new---1-oct-2024">HelpSteer2-Preference’s individual votes</a> give me enough cases where people agree and disagree. With a separate test set and a fixed 20% review budget, I’d compare one strong judge picked on development data, a panel score alone, and the same panel score plus disagreement.</p>
+          <p>I’d first check whether <a href="https://huggingface.co/datasets/nvidia/HelpSteer2#preferences-new---1-oct-2024">HelpSteer2-Preference’s individual votes</a> give me enough cases where people agree and disagree. I’d pick the single-judge baseline on development data and compare all three rules on a separate test set with the same review limit.</p>
           <dl class="test-rules">
             <div><dt>How I’d measure it</dt><dd>For each unreviewed pair, measure how often the selected answer disagrees with a randomly drawn recorded human vote. Report unanimous and split-vote cases separately. Call a case unanimous only when at least two valid votes agree on the same answer and no valid vote dissents or ties. Agreement is not proof of correctness.</dd></div>
             <div><dt>Ties and failed calls</dt><dd>Keep explicit ties as valid votes, not failed answers. After a fixed retry limit, missing or unparseable judge replies get review priority and count against the same 20% budget. If failures alone exceed that budget, report that the method could not meet it. Report valid coverage separately.</dd></div>
@@ -49,10 +47,16 @@ import {sitePath} from '../../data/paths';
       </details>
     </section>
 
+    <section id="current-work" class="research-block" aria-labelledby="pilot-heading">
+      <p class="eyebrow">In progress · Separate pilot</p>
+      <h2 id="pilot-heading">Trying newer judges</h2>
+      <p>I’m trying newer models through OpenRouter with a prompt that differs from the original VariErr benchmark. I’m not reporting cross-model comparisons from this pilot yet.</p>
+    </section>
+
     <section class="research-block" aria-labelledby="contact-heading">
       <h2 id="contact-heading">Get in touch</h2>
-      <p>I’m interested in doctoral research and collaborations on AI evaluation. I’d welcome feedback on how to compare AI decisions with human votes when people disagree.</p>
-      <a class="text-link" href={`mailto:${profile.email}?subject=AI%20evaluation%20research`}>Discuss the study design by email</a>
+      <p>I’m interested in PhD supervision and collaborations on AI evaluation and human review. I’d welcome feedback on how to compare AI decisions with human votes when people disagree.</p>
+      <a class="text-link" href={`mailto:${profile.email}?subject=AI%20evaluation%20research`}>Discuss PhD supervision or collaboration</a>
       <p class="related"><strong>Related:</strong> <a href={sitePath(`/work/${litlens.slug}/`)}>LitLens, my research-reading tool</a> · <a href={evaluationEssay.url}>My Medium essay on production readiness</a> · <a href={sitePath('/blog/')}>Portfolio blog</a></p>
     </section>
   </div>
