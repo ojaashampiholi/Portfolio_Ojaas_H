@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import PortfolioPageHeading from '../../components/PortfolioPageHeading.astro';
+import WritingRows from '../../components/WritingRows.astro';
+import { delayedTechnicalSources, technicalWriting, type WritingRow } from '../../data/technical-writing';
+import { sitePath } from '../../data/paths';
+
+const years = new Map<string, WritingRow[]>();
+for (const post of await technicalWriting()) {
+  const year = new Date(post.published).getUTCFullYear().toString();
+  if (!years.has(year)) years.set(year, []);
+  years.get(year)!.push(post);
+}
+---
+<Base kind="writing" title="Technical writing archive" description="Browse Ojaas Hampiholi’s technical essays and posts on AI evaluation and applied machine learning, listed by publication date.">
+  <div class="wrap">
+    <div class="archive">
+      <a class="archive-link" href={sitePath('/writing/')}>← Writing</a>
+      <PortfolioPageHeading title="Technical writing archive" intro="Posts from this portfolio, Medium, and LinkedIn, newest first." />
+      <nav aria-label="Source archives">
+        <a class="archive-link" href={sitePath('/blog/')}>Portfolio blog</a>
+        <a class="archive-link" href="https://ojaashampiholi.medium.com/">Medium profile</a>
+        <a class="archive-link" href="https://www.linkedin.com/in/ojaashampiholi/recent-activity/posts/">LinkedIn activity</a>
+      </nav>
+      {delayedTechnicalSources.length > 0 &&
+        <p class="source-note">The last refresh couldn’t check {delayedTechnicalSources.join(' and ')}. Previously fetched posts are still listed here.</p>}
+      {years.size === 0 && <p>No dated technical pieces are available yet.</p>}
+      {Array.from(years, ([year, posts]) => (
+        <section aria-labelledby={`year-${year}`}>
+          <h2 id={`year-${year}`}>{year}</h2>
+          <WritingRows posts={posts} />
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+.archive { max-width:52rem; }
+.archive > .archive-link { margin-top:.65rem; }
+.archive nav { display:flex; flex-wrap:wrap; gap:0 1rem; }
+.archive-link { display:inline-flex; min-height:44px; align-items:center; color:var(--accent); text-underline-offset:.15em; }
+.archive section { margin:1.5rem 0; }
+.archive h2 { font:650 1.65rem/1.2 Nunito,sans-serif; border-bottom:1px solid var(--rule); padding-bottom:.3rem; }
+.source-note { color:var(--muted); font-size:.9rem; margin:.4rem 0; }
+</style>
