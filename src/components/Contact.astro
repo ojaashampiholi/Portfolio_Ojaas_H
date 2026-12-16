@@ -1,12 +1,24 @@
 ---
 import {profile} from '../data/profile';
-const mailto=`mailto:${profile.email}?subject=${encodeURIComponent('A note')}`;
+import {sitePath} from '../data/paths';
+import {varierr} from '../data/portfolio-paths';
+const mailto=`mailto:${profile.email}?subject=${encodeURIComponent('Speaking invitation')}`;
 ---
 <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-  <p class="eyebrow">In conversation</p>
-  <h2 id="contact-title">Conferences, panels, talks, and university sessions.</h2>
-  <p>I enjoy conversations that begin with a technical question and gradually open up into something broader around how a system is actually built, where it fits into the real world, and what changes once people start using it.</p>
-  <p>For me, the most useful discussions around AI, agents, machine learning, deep learning, and data science sit somewhere between technical depth and practical reality. They should make the ideas clearer, leave people with something they can use, and ideally spark enough curiosity for them to keep questioning and exploring long after the conversation ends.</p>
-  <p>I’m especially drawn to discussions about how these systems can work with people rather than around them, and how we build technology that holds up not only in a demo, but in the messy environments where it is actually meant to help.</p>
-  <p>If you’re putting together a conference session, panel, university conversation, podcast, or workshop somewhere in that space, <a class="prose-cta" href={mailto}>I’d be curious to hear where you’re taking it.</a></p>
+  <p class="eyebrow">Speaking and teaching</p>
+  <h2 id="contact-title" tabindex="-1">Conferences, panels, talks, and university sessions.</h2>
+  <p>I welcome invitations for panels, technical talks, podcasts, and university workshops. I can speak from my work on production ML at Samsung and Amazon, my independent research on AI evaluation, and my experience teaching data science.</p>
+  <ul class="speaking-topics">
+    <li><strong>When to trust an AI judgment.</strong> How to handle disagreement between AI evaluators, compare against a strong baseline, and decide which cases need human review. <a href={sitePath(varierr.path)}>Read my VariErr benchmark replay</a>.</li>
+    <li><strong>Getting ML into production.</strong> What it takes to move from a ranking model to a system that can be rolled out and monitored. <a href={sitePath('/work/customer-intelligence/')}>See the Samsung case study</a> or <a href={sitePath('/work/payments-ml/')}>read about payment ranking at Amazon</a>.</li>
+    <li><strong>Teaching applied AI.</strong> I worked as a graduate teaching assistant at Indiana University and built and led an AI upskilling program for 25 professionals. <a href={`${sitePath('/work/')}#people-leadership`}>See my teaching and mentoring experience</a>.</li>
+  </ul>
+  <p><a class="prose-cta speaking-email" href={mailto}>Email me about a speaking invitation</a>. A date, audience, and format are enough to start.</p>
 </section>
+<style>
+  .speaking-topics { max-width:72ch; padding-left:1.25rem; margin-block:.8rem; }
+  .speaking-topics li + li { margin-top:.6rem; }
+  .speaking-topics a { color:var(--accent); text-underline-offset:.15em; }
+  .speaking-email { display:inline-flex; align-items:center; min-height:44px; }
+  #contact-title { scroll-margin-top:1rem; }
+</style>
