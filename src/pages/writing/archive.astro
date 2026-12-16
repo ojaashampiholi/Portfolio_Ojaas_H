@@ -28,7 +28,7 @@ for (const post of await technicalWriting()) {
       {Array.from(years, ([year, posts]) => (
         <section aria-labelledby={`year-${year}`}>
           <h2 id={`year-${year}`}>{year}</h2>
-          <WritingRows posts={posts} />
+          <WritingRows posts={posts} showFormat />
         </section>
       ))}
     </div>

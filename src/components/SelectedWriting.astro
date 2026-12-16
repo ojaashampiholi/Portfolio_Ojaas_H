@@ -13,9 +13,9 @@ const entries = compact ? featuredWriting.slice(1) : featuredWriting;
   <div class="selected-grid">
     {entries.map(entry => (
       <article>
-        <p class="eyebrow">{entry.label}</p>
+        <p class="eyebrow">{compact && 'label' in entry ? entry.label : entry.kind}</p>
         <h3><a href={entry.href}>{entry.title}</a></h3>
-        <p>{entry.summary}</p>
+        <p>{compact && 'compactSummary' in entry ? entry.compactSummary : entry.summary}</p>
       </article>
     ))}
   </div>
