@@ -1,0 +1,48 @@
+---
+import { sitePath } from '../data/paths';
+import { varierr } from '../data/portfolio-paths';
+const { compact = false } = Astro.props;
+const essay = {
+  label: 'Medium · Technical essay',
+  title: 'Why the Same Model Passes One Benchmark and Fails Another',
+  href: 'https://ojaashampiholi.medium.com/why-the-same-model-passes-one-benchmark-and-fails-another-abf8d6013056',
+  summary: 'Four studies show how the pass rule, baseline, audit context, or reference can change what a benchmark result means.'
+};
+const replay = {
+  label: 'Portfolio blog · Benchmark replay',
+  title: varierr.title,
+  href: sitePath(varierr.path),
+  summary: 'An archived-score replay that compares disagreement with a strong single judge under the same review budget.'
+};
+// The homepage research card already links to the replay.
+const entries = compact ? [essay] : [replay, essay];
+---
+<section class:list={['selected-writing', { compact }]} aria-labelledby="selected-writing-title">
+  <div class="selected-heading">
+    <h2 id="selected-writing-title">Selected technical writing</h2>
+    {compact && <a class="all-writing" href={sitePath('/writing/')}>All writing</a>}
+  </div>
+  <div class="selected-grid">
+    {entries.map(entry => (
+      <article>
+        <p class="eyebrow">{entry.label}</p>
+        <h3><a href={entry.href}>{entry.title}</a></h3>
+        <p>{entry.summary}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .selected-writing { margin: 0 0 1.4rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
+  .selected-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .15rem 1rem; margin-bottom: .65rem; }
+  .selected-heading h2 { font: 650 clamp(1.45rem, 2.5vw, 2rem)/1.25 Nunito, sans-serif; margin: 0; }
+  .selected-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  article { background: var(--wash); border: 1px solid var(--rule); padding: .9rem 1rem; min-width: 0; }
+  article h3 { font: 650 1.12rem/1.32 Nunito, sans-serif; margin: .25rem 0 .35rem; }
+  article p:not(.eyebrow) { color: var(--muted); font-size: .93rem; }
+  a { color: var(--accent); text-underline-offset: .15em; }
+  .all-writing { display: inline-flex; align-items: center; min-height: 44px; }
+  .compact .selected-grid { grid-template-columns: minmax(0, 1fr); max-width: 72ch; }
+  @media (max-width: 660px) { .selected-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

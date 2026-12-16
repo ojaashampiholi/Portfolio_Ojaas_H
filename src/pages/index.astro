@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { industryHref, researchHref, varierr } from '../data/portfolio-paths';
-import PublicWriting from '../components/PublicWriting.astro';
+import SelectedWriting from '../components/SelectedWriting.astro';
 import {profile} from '../data/profile';
 import {sitePath} from '../data/paths';
 const samsungDecision = sitePath('/work/customer-intelligence/') + '#retailer-segmentation';
@@ -46,7 +46,7 @@ const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeUR
   </section>
 </div>
 <p class="speaking-link"><a class="path-link" href={`${sitePath('/about/')}#contact-title`}>Invite me to speak</a><span> Panels, talks, and university sessions</span></p>
-<PublicWriting compact/>
+<SelectedWriting compact />
 </div>
 </Base>
 
