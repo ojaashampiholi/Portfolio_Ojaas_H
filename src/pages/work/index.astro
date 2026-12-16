@@ -11,7 +11,7 @@ const independent = projects.filter(project=>project.workplace==='Independent ex
 <div class="wrap">
 <PortfolioPageHeading title="Industry" intro="I lead applied ML for Samsung’s TV customer engagement, from choosing what to build to deciding when it’s ready to roll out. Previously, I worked on real-time payment ranking at Amazon." />
 <section id="industry" class="industry-landing" tabindex="-1" aria-labelledby="industry-heading">
-<div class="industry-heading"><h2 id="industry-heading">What I lead</h2><a href="#people-leadership">See how I develop teammates <span aria-hidden="true">↓</span></a></div>
+<div class="industry-heading"><h2 id="industry-heading">Team leadership and delivery</h2></div>
 <div class="role-fit">
   <p class="eyebrow">Roles I’m looking for</p>
   <p>I’m interested in <strong>Applied ML Manager</strong> and <strong>Data Science Manager</strong> roles where I can develop a team and stay close to technical decisions.</p>
@@ -21,18 +21,20 @@ const independent = projects.filter(project=>project.workplace==='Independent ex
   </nav>
 </div>
 <ul class="leadership-scope">
-  <li><strong>Roadmap:</strong> I own priorities for audience segmentation, recommendations, and production ML in Samsung’s TV customer engagement work. <a href={`${sitePath('/work/customer-intelligence/')}#roadmap-prioritization`}>See a roadmap trade-off</a>.</li>
-  <li><strong>Technical decisions:</strong> I led the move to learned recommendation ranking, decided how to rank products with little interaction history, and set rollout and monitoring criteria.</li>
-  <li><strong>Team delivery and development:</strong> I give analysts and engineers feedback and technical reviews. On support automation, teammates owned individual pieces; I owned development and deployment end to end, and reported progress to leadership.</li>
+  <li><strong>What I own:</strong> The applied ML roadmap for Samsung TV customer engagement. I led the move to learned recommendation ranking, chose how to handle products with little interaction history, and set rollout and monitoring criteria.</li>
+  <li><strong>What teammates own:</strong> On support automation, teammates owned individual components. I was accountable for how those pieces worked together, for delivery from development through deployment, and for reporting progress to leadership.</li>
+  <li><strong>How I develop the team:</strong> I coach analysts and engineers through regular feedback and technical reviews. The example below shows what that looked like for one analyst.</li>
 </ul>
-<h2 id="industry-cases">Selected industry work</h2>
-{roles.map(role=><section class="section work-group"><p class="eyebrow">{role.hat}</p><h3>{role.workplace}</h3><p class="role-line">{role.roleTitle} · {role.tenure}</p><article class="work-row"><h4><a href={sitePath(`/work/${role.slug}/`)}>{role.name}</a></h4><p>{role.summary}</p></article></section>)}
 </section>
 <section id="people-leadership" class="section" tabindex="-1" aria-labelledby="leadership-heading"><h2 id="leadership-heading">People leadership</h2>
 <article class="coaching-example" aria-labelledby="coaching-example">
   <h3 id="coaching-example">Coaching a new analyst on executive reporting</h3>
   <p>I mentored an early-career analyst at Samsung for six months on how to put together reports for senior leadership. We worked on choosing what mattered, fitting more useful information into less space, and making the takeaway easy to understand. Over that period, the number of revision rounds after review went from about five on average to one or two.</p>
 </article><p style="margin-top:18px">I care about helping people grow into more confident, independent decision-makers.</p><p style="margin-top:18px">At work, that often means mentoring, teaching, and giving people enough context and ownership to make strong decisions without needing constant direction. Outside work, I volunteer my time to design learning paths and help professionals apply AI and data concepts to real problems.</p><p style="margin-top:18px">I also built and led an AI upskilling program for 25 professionals across data engineering, analytics, and product management.</p><p style="margin-top:18px">Teaching is part of how I lead, but it is also part of how I learn. Explaining an idea clearly usually forces me to understand it better myself.</p></section>
+<section class="section industry-cases" aria-labelledby="industry-cases">
+<h2 id="industry-cases">Selected industry work</h2>
+{roles.map(role=><section class="section work-group"><p class="eyebrow">{role.hat}</p><h3>{role.workplace}</h3><p class="role-line">{role.roleTitle} · {role.tenure}</p><article class="work-row"><h4><a href={sitePath(`/work/${role.slug}/`)}>{role.slug === 'customer-intelligence' ? 'Samsung TV recommendations and audience segmentation' : 'Amazon checkout payment ranking'}</a></h4><p>{role.summary}</p></article></section>)}
+</section>
 <section class="section work-group"><h2>Independent exploration projects</h2><p class="role-line">My own projects, separate from Samsung and Amazon.</p>{independent.map(project=><article class="work-row"><p class="eyebrow">{project.hat}</p><h3><a href={sitePath(`/work/${project.slug}/`)}>{project.name}</a></h3><p>{project.summary}</p></article>)}</section>
 <SearchTerms/>
 </div>
@@ -49,13 +51,12 @@ const independent = projects.filter(project=>project.workplace==='Independent ex
 .industry-landing { scroll-margin-top: 1.25rem; padding-top: 1.1rem; }
 .industry-heading { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap: .25rem 1rem; padding: .5rem 0 .45rem; border-top: 3px solid var(--accent); }
 .industry-heading h2 { font-family: Nunito, sans-serif; }
-.industry-heading a { display:inline-flex; align-items:center; gap:.23rem; min-height:44px; color:var(--accent); }
 .coaching-example { max-width:70ch; margin:.75rem 0 1rem; padding:.9rem 1rem; background:var(--wash); border-left:3px solid var(--accent); }
 .coaching-example h3 { font-family:Nunito,sans-serif; margin-bottom:.35rem; }
 #people-leadership { scroll-margin-top:1.2rem; }
 #people-leadership:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
-.industry-landing :global(.work-group:first-of-type) { margin-top: .1rem; padding-top: .85rem; }
-.industry-landing h3 { font-size:clamp(1.6rem,3vw,2.2rem); margin:.55rem 0 .4rem; }
-.industry-landing h4 { font-size:1.45rem; line-height:1.3; margin:.45rem 0 .55rem; }
+.industry-cases > .work-group:first-of-type { margin-top: .1rem; padding-top: .85rem; }
+.industry-cases h3 { font-size:clamp(1.6rem,3vw,2.2rem); margin:.55rem 0 .4rem; }
+.industry-cases h4 { font-size:1.45rem; line-height:1.3; margin:.45rem 0 .55rem; }
 .industry-landing:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
 </style>
