@@ -3,7 +3,7 @@ import { expertiseTerms } from '../data/search-terms';
 import { sitePath } from '../data/paths';
 ---
 <section class="section" id="expertise" aria-labelledby="expertise-title">
-  <div class="section-heading"><div><p class="eyebrow">Find the work</p><h2 id="expertise-title">The systems, in the words people search.</h2></div></div>
-  <p class="section-description">Each phrase links to the project it matches. These are search phrases, not a list of private interests.</p>
+  <div class="section-heading"><div><h2 id="expertise-title">Technical areas</h2></div></div>
+  <p class="section-description">Explore the projects by topic.</p>
   <ul class="search-terms">{expertiseTerms.map(term => <li><a href={sitePath(term.href)}>{term.query}</a></li>)}</ul>
 </section>

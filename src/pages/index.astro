@@ -12,7 +12,7 @@ const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeUR
 <section class="hero path-hero">
   <p class="eyebrow">Data Scientist at Samsung · Previously Amazon</p>
   <h1>I study when AI judgments can be trusted</h1>
-  <p class="intro">I lead applied ML for Samsung TV customer engagement. Previously, I built payment ranking at Amazon.</p>
+  <p class="intro">At Samsung, I lead machine learning work that helps decide which products to recommend to TV customers. At Amazon, I built models that rank payment options at checkout.</p>
 </section>
 <nav class="path-jumps" aria-label="Explore the portfolio">
   <a href="#industry"><span>Industry <span aria-hidden="true">↓</span></span></a><a href="#research"><span>Research <span aria-hidden="true">↓</span></span></a>
@@ -20,15 +20,15 @@ const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeUR
 <div class="portfolio-paths">
   <section id="industry" class="portfolio-path industry" aria-labelledby="industry-title" tabindex="-1">
     <h2 id="industry-title">Industry</h2>
-    <p class="path-intro">I’m interested in Applied ML Manager and Data Science Manager roles where I can develop a team and stay close to technical decisions.</p>
+    <p class="path-intro">I own the applied ML roadmap for Samsung TV customer engagement and coach analysts and engineers. I’m looking for Applied ML Manager or Data Science Manager roles.</p>
     <article class="path-entry">
       <p class="path-label">Samsung · Customer segmentation</p>
       <h3><a href={samsungDecision}>Why I changed the retailer segmentation plan</a></h3>
-      <p>A simpler baseline beat my first design. I changed the approach, and the revised customer groups outperformed both alternatives in historical and live tests.</p>
+      <p>A simpler approach beat my first design. I changed the approach, and the revised customer groups outperformed both alternatives in historical and live tests.</p>
     </article>
     <div class="path-actions">
-      <a class="path-link path-contact" href={contact('Applied ML leadership')}>Discuss a management role</a>
-      <a class="path-link" href={industryHref}>Explore industry work</a>
+      <a class="path-link path-explore" href={industryHref}>Leadership scope and résumé</a>
+      <a class="path-link" href={contact('Industry: Applied ML or Data Science management role')}>Discuss a management role</a>
     </div>
   </section>
   <section id="research" class="portfolio-path research" aria-labelledby="research-title" tabindex="-1">
@@ -36,12 +36,12 @@ const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeUR
     <p class="path-intro">When should an AI judgment go to a person for review? My independent research focuses on decisions under a limited review budget.</p>
     <article class="path-entry">
       <p class="path-label">Independent benchmark replay</p>
-      <h3><a href={sitePath(varierr.path)}>Read the VariErr replay</a></h3>
+      <h3><a href={sitePath(varierr.path)}>See the benchmark replay (VariErr)</a></h3>
       <p>At the same review budget, adding disagreement left fewer benchmark errors unchecked than averaging. The difference was inconclusive, and GPT-4 alone did better.</p>
     </article>
     <div class="path-actions">
-      <a class="path-link path-contact" href={contact('AI evaluation research')}>Discuss the study design</a>
-      <a class="path-link" href={researchHref}>Explore research</a>
+      <a class="path-link path-explore" href={researchHref}>Research question and methods</a>
+      <a class="path-link" href={contact('Research: PhD supervision or AI evaluation collaboration')}>Discuss research</a>
     </div>
   </section>
 </div>
@@ -68,7 +68,7 @@ const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeUR
 .path-entry > p:not(.path-label) { font-size:.92rem; line-height:1.5; color:var(--muted); }
 .path-actions { display:flex; flex-wrap:wrap; gap:0 .85rem; align-items:center; margin-top:.5rem; }
 .path-link { color:var(--accent); display:inline-flex; align-items:center; min-height:44px; text-underline-offset:.16em; }
-.path-contact { font-weight:700; }
+.path-explore { font-weight:700; }
 .speaking-link { display:flex; align-items:center; flex-wrap:wrap; column-gap:.6rem; margin:-1.7rem 0 1.4rem; color:var(--muted); font-size:.92rem; }
 .path-jumps { display:none; }
 @media (max-width:660px) {
