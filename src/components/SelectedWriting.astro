@@ -1,25 +1,13 @@
 ---
 import { sitePath } from '../data/paths';
-import { varierr } from '../data/portfolio-paths';
+import { featuredWriting } from '../data/technical-writing';
 const { compact = false } = Astro.props;
-const essay = {
-  label: 'Medium · Technical essay',
-  title: 'Why the Same Model Passes One Benchmark and Fails Another',
-  href: 'https://ojaashampiholi.medium.com/why-the-same-model-passes-one-benchmark-and-fails-another-abf8d6013056',
-  summary: 'Four studies show how the pass rule, baseline, audit context, or reference can change what a benchmark result means.'
-};
-const replay = {
-  label: 'Portfolio blog · Benchmark replay',
-  title: varierr.title,
-  href: sitePath(varierr.path),
-  summary: 'An archived-score replay that compares disagreement with a strong single judge under the same review budget.'
-};
 // The homepage research card already links to the replay.
-const entries = compact ? [essay] : [replay, essay];
+const entries = compact ? featuredWriting.slice(1) : featuredWriting;
 ---
 <section class:list={['selected-writing', { compact }]} aria-labelledby="selected-writing-title">
   <div class="selected-heading">
-    <h2 id="selected-writing-title">Selected technical writing</h2>
+    <h2 id="selected-writing-title">{compact ? 'Selected technical writing' : 'Start here'}</h2>
     {compact && <a class="all-writing" href={sitePath('/writing/')}>All writing</a>}
   </div>
   <div class="selected-grid">
