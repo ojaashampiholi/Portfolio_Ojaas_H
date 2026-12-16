@@ -13,10 +13,13 @@ import json, re, time, xml.etree.ElementTree as ET
 
 OUT=Path(__file__).resolve().parents[1]/'src/data/public-writing.json'
 POSTS=Path(__file__).resolve().parents[1]/'src/data/linkedin-posts.txt'
+SUBSTACK_ORIGIN='https://ojaashampiholi.substack.com'
+SUBSTACK_ARCHIVE=SUBSTACK_ORIGIN+'/api/v1/archive?sort=new&offset=0&limit=12'
+SUBSTACK_BACKUP=OUT.parent/'substack-backup.json'
 PROFILE='https://www.linkedin.com/in/ojaashampiholi/recent-activity/posts/'
 LINKEDIN='https://www.linkedin.com/posts/ojaashampiholi_ai-writes-the-design-doc-ai-writes-the-activity-7492304953819013120-HbmL'
 BROWSER='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36'
-SOURCES=[('LinkedIn',LINKEDIN),('Medium','https://medium.com/feed/@ojaashampiholi'),('Substack','https://ojaashampiholi.substack.com/feed'),('Cosmic Notebook','https://ojaashampiholi.github.io/the-cosmic-notebook/archives/')]
+SOURCES=[('LinkedIn',LINKEDIN),('Medium','https://medium.com/feed/@ojaashampiholi'),('Substack',SUBSTACK_ORIGIN+'/feed'),('Cosmic Notebook','https://ojaashampiholi.github.io/the-cosmic-notebook/archives/')]
 class Plain(HTMLParser):
  def __init__(self):super().__init__();self.parts=[];self.skip=0
  def handle_starttag(self,t,a):
@@ -69,6 +72,50 @@ def extract(name,body,url):
    entries.append({'title':plain(title[1]),'url':clean_url(urljoin(url,unescape(link[1]))),'published':date(when[1]).isoformat(),'source':name,'excerpt':plain(summary[1])[:280] if summary else '', 'tags':json.loads(unescape(tags[1])) if tags else []})
  if not entries:raise ValueError('No dated articles parsed; preserving last successful snapshot')
  return entries
+def substack_post_url(link):
+ url=urlparse(urljoin(SUBSTACK_ORIGIN,link))
+ if (url.scheme,url.netloc)!=('https','ojaashampiholi.substack.com') or not re.fullmatch(r'/p/[a-zA-Z0-9_-]+/?',url.path):
+  raise ValueError('Expected a post link on the public Substack')
+ return SUBSTACK_ORIGIN+url.path.rstrip('/')
+
+def substack_archive_entries(body):
+ """Read only public archive metadata, not the article bodies."""
+ posts=json.loads(body)
+ if not isinstance(posts,list):
+  raise ValueError('Unexpected Substack archive response')
+ entries=[]
+ for post in posts:
+  if not isinstance(post,dict):continue
+  title,link,when,subtitle=(post.get(k) for k in ('title','canonical_url','post_date','subtitle'))
+  if not all(isinstance(value,str) and value for value in (title,link,when)):continue
+  try:
+   row={'title':plain(title),'url':substack_post_url(link),'published':date(when).isoformat(),
+        'source':'Substack','excerpt':plain(subtitle)[:280] if isinstance(subtitle,str) else '', 'tags':[]}
+   if row['title']:entries.append(row)
+  except (ValueError,TypeError,OverflowError):
+   continue
+ if not entries:raise ValueError('No dated Substack archive posts parsed')
+ return entries
+
+def fetch_substack(feed):
+ try:
+  return extract('Substack',fetch(feed),feed),None,'rss'
+ except Exception as rss_error:
+  try:
+   return substack_archive_entries(fetch(SUBSTACK_ARCHIVE)),None,'archive'
+  except Exception as archive_error:
+   return [],f'RSS: {rss_error}; archive: {archive_error}','backup'
+
+def merge_substack(previous,verified,incoming):
+ """Later sources take precedence; old entries survive a limited archive window."""
+ merged={}
+ for entries in (previous,verified,incoming):
+  for entry in entries:
+   try:url=substack_post_url(entry['url'])
+   except (KeyError,TypeError,ValueError):continue
+   merged[url]={**entry,'source':'Substack','url':url}
+ return list(merged.values())
+
 RULES=[
  ('AI writes code','LinkedIn',r'AI writes|software engineer'),
  ('AI incident reporting framework','Medium',r'incident|evidence from explanation'),
@@ -131,8 +178,10 @@ def linkedin_targets(html=None):
 def main():
  now=datetime.now(timezone.utc)
  previous=json.loads(OUT.read_text()) if OUT.exists() else {'entries':[],'sources':[]}
+ verified_substack=json.loads(SUBSTACK_BACKUP.read_text()) if SUBSTACK_BACKUP.exists() else []
  def run(pair):
   name,url=pair
+  if name=='Substack':return (name,*fetch_substack(url))
   try:
    if name=='LinkedIn':
     items=[];errors=[];seen=set()
@@ -144,21 +193,24 @@ def main():
       for item in extract(name,fetch(link,browser=True),link):
        if item['url'] not in seen:seen.add(item['url']);items.append(item)
      except Exception as e:errors.append(str(e))
-    if items:return name,items,None
-    return name,[],'; '.join(errors) or 'No LinkedIn posts'
+    if items:return name,items,None,None
+    return name,[],'; '.join(errors) or 'No LinkedIn posts',None
    body=fetch(url)
    if name=='Cosmic Notebook':body+=fetch('https://ojaashampiholi.github.io/the-cosmic-notebook/')
-   return name,extract(name,body,url),None
-  except Exception as e:return name,[],str(e)
+   return name,extract(name,body,url),None,None
+  except Exception as e:return name,[],str(e),None
  entries=[];statuses=[]
  with ThreadPoolExecutor(max_workers=3) as pool:
-  for name,items,error in pool.map(run,SOURCES):
+  for name,items,error,via in pool.map(run,SOURCES):
    old=next((s for s in previous['sources'] if s['name']==name),{})
-   if error:items=[e for e in previous['entries'] if e['source']==name]
+   if name=='Substack':
+    old_items=[e for e in previous['entries'] if e['source']==name] if via!='rss' else []
+    items=merge_substack(old_items,verified_substack,items)
+   elif error:items=[e for e in previous['entries'] if e['source']==name]
    elif name=='LinkedIn':
     seen={e['url'] for e in items}
     items=items+[e for e in previous['entries'] if e['source']=='LinkedIn' and e['url'] not in seen]
-   statuses.append({'name':name,'status':'cached' if error and items else 'unavailable' if error else 'fresh','lastSuccess':old.get('lastSuccess') if error else now.isoformat(),'error':error})
+   statuses.append({'name':name,'status':'cached' if error and items else 'unavailable' if error else 'fresh','lastSuccess':old.get('lastSuccess') if error else now.isoformat(),'error':error,**({'via':via} if via else {})})
    entries.extend(e for e in items if date(e['published'])<=now)
  unique={(e['source'],e['url']):e for e in entries}
  entries=sorted(unique.values(),key=lambda e:e['published'],reverse=True)

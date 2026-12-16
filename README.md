@@ -20,7 +20,7 @@ For new posts, start with one reader question and an accurate title and descript
 
 ## Public writing and inferred themes
 
-`npm run refresh:writing` fetches Medium RSS, Substack RSS, and Cosmic Notebook's homepage plus archive. The same refresh runs before each build. Development refresh is explicit; visitors do not trigger scraping. No recurring scheduler has been configured.
+`npm run refresh:writing` updates the public writing snapshot. GitHub Actions runs it weekly; the Pages build publishes the committed snapshot. Substack tries RSS first, then the publication's public archive data. If both fail, it keeps the last snapshot and merges any verified public stories listed in `src/data/substack-backup.json`. Only add an entry after checking its title, date and canonical link on the public archive; the backup does not mark a blocked source as fresh.
 
 The importer stores plain-text metadata and brief public excerpts in `src/data/public-writing.json`; no remote HTML executes. URLs are restricted to the supplied publication hosts. Tracking parameters are removed, repeated titles are deduplicated, future dates are excluded, and network failures retain the source's last successful snapshot with a visible stale-data notice.
 

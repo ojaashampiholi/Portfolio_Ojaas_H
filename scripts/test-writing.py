@@ -37,3 +37,60 @@ stories=[post('Substack',f'Story {i}',i,'https://ojaashampiholi.substack.com/'+s
 chosen,window=m.choose(stories,'Substack',4,None,now)
 assert window is None and len(chosen)==4 and chosen[0]['title']=='Story 0'
 print('PASS: LinkedIn and Medium use 180 days, then 365 days, to reach four posts. Other catalogs keep their own count.')
+
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from urllib.error import HTTPError
+
+feed=dict(m.SOURCES)['Substack']
+archive_post={'title':'A new <em>story</em>', 'subtitle':'Public summary',
+              'canonical_url':'https://ojaashampiholi.substack.com/p/new?utm_source=archive',
+              'post_date':'2026-09-25T09:00:00Z'}
+archive=json.dumps([archive_post,{**archive_post,'canonical_url':'https://elsewhere.org/p/no'},
+                    {**archive_post,'canonical_url':'/archive'},
+                    {**archive_post,'post_date':'invalid'}])
+archive_rows=m.substack_archive_entries(archive)
+assert len(archive_rows)==1 and archive_rows[0]['title']=='A new story'
+assert archive_rows[0]['url']=='https://ojaashampiholi.substack.com/p/new'
+try:m.substack_archive_entries('<html>Service unavailable</html>');raise AssertionError('HTML parsed as archive')
+except ValueError:pass
+
+def denied(url):
+ return HTTPError(url,403,'Forbidden',None,None)
+
+rss='<rss><channel><item><title>RSS story</title><link>https://ojaashampiholi.substack.com/p/rss</link><pubDate>Fri, 25 Sep 2026 09:00:00 GMT</pubDate></item></channel></rss>'
+with patch.object(m,'fetch',return_value=rss) as mocked:
+ entries,error,via=m.fetch_substack(feed)
+ assert via=='rss' and not error and entries[0]['title']=='RSS story'
+ mocked.assert_called_once_with(feed)
+with patch.object(m,'fetch',side_effect=[denied(feed),archive]) as mocked:
+ entries,error,via=m.fetch_substack(feed)
+ assert via=='archive' and not error and entries==archive_rows
+ assert [c.args[0] for c in mocked.call_args_list]==[feed,m.SUBSTACK_ARCHIVE]
+with patch.object(m,'fetch',side_effect=[denied(feed),'{broken']) as mocked:
+ entries,error,via=m.fetch_substack(feed)
+ assert via=='backup' and not entries and '403' in error and 'archive:' in error
+
+existing={**archive_rows[0],'title':'Old title','url':archive_rows[0]['url']+'/'}
+verified={'title':'Verified public story','excerpt':'','tags':[],'source':'Substack',
+          'url':'https://ojaashampiholi.substack.com/p/verified','published':'2026-09-24'}
+assert m.merge_substack([existing],[verified],archive_rows)==[archive_rows[0],verified]
+assert len(m.merge_substack([existing],[verified],[]))==2
+
+# Run the real refresh entry point with a denied feed and denied archive.
+with TemporaryDirectory() as tmp:
+ out=Path(tmp)/'public-writing.json'
+ backup=Path(tmp)/'substack-backup.json'
+ out.write_text(json.dumps({'entries':[existing], 'sources':[{'name':'Substack','lastSuccess':'2026-09-25T09:00:00Z'}]}))
+ backup.write_text(json.dumps([verified]))
+ with patch.multiple(m,OUT=out,SUBSTACK_BACKUP=backup,SOURCES=[('Substack',feed)]), \
+      patch.object(m,'fetch',side_effect=[denied(feed),denied(m.SUBSTACK_ARCHIVE)]), redirect_stdout(StringIO()):
+  m.main()
+ d=json.loads(out.read_text())
+ assert d['sources'][0]['status']=='cached' and d['sources'][0]['via']=='backup'
+ assert d['sources'][0]['lastSuccess']=='2026-09-25T09:00:00Z'
+ assert {e['title'] for e in d['shown']['Substack']['entries']}=={'Old title','Verified public story'}
+print('PASS: Substack RSS-first, archive parsing and host/date filtering, deduplication, and cached-card recovery on dual failure.')
