@@ -1,20 +1,50 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PortfolioPageHeading from '../../components/PortfolioPageHeading.astro';
-import {researchHref} from '../../data/portfolio-paths';
 import SelectedWriting from '../../components/SelectedWriting.astro';
-import PublicWriting from '../../components/PublicWriting.astro';
-import {sitePath} from '../../data/paths';
+import WritingRows from '../../components/WritingRows.astro';
+import { technicalWriting } from '../../data/technical-writing';
+import { cosmicNotebookUrl } from '../../data/profile';
+import { researchHref } from '../../data/portfolio-paths';
+import { sitePath } from '../../data/paths';
+
+const recent = (await technicalWriting({ excludeFeatured: true })).slice(0, 4);
 ---
-<Base kind="writing" title="Writing elsewhere" description="Ojaas Hampiholi’s essays and posts from Medium and LinkedIn, fiction on Substack, and astronomy from The Cosmic Notebook.">
+<Base kind="writing" title="Writing on AI evaluation and applied ML" description="Start with Ojaas Hampiholi’s writing on AI evaluation and applied machine learning. Browse recent technical posts, fiction on Substack, and astronomy notes.">
   <div class="wrap">
-    <PortfolioPageHeading title="Writing" intro="Start with two selected pieces on AI evaluation. The archive below brings together my essays, short posts, fiction, and astronomy from other sites." />
-    <SelectedWriting />
-    <p id="research" class="writing-crosslinks"><a class="text-link" href={researchHref}>Research agenda and selected evidence ↗</a> · <a class="text-link" href={sitePath('/blog/')}>Original posts on the portfolio blog ↗</a></p>
-    <PublicWriting/>
+    <PortfolioPageHeading title="Writing" intro="What I’ve learned from evaluating AI and building ML systems." />
+    <div class="reading-guide">
+      <nav class="writing-jumps" aria-label="Browse writing">
+        <a href={sitePath('/blog/')}>Portfolio blog</a>
+        <a href="#professional">Recent</a>
+        <a href="#other-writing">Fiction &amp; astronomy</a>
+      </nav>
+      <SelectedWriting />
+      <section id="professional" class="guide-section" aria-labelledby="latest-writing">
+        <h2 id="latest-writing">Recent technical writing</h2>
+        {recent.length ? <WritingRows posts={recent} /> : <p>No recent pieces to list yet.</p>}
+        <a class="guide-link" href={sitePath('/writing/archive/')}>Browse technical writing</a>
+      </section>
+      <section id="other-writing" class="guide-section" aria-labelledby="other-writing-title">
+        <h2 id="other-writing-title">Other writing</h2>
+        <ul class="other-writing">
+          <li id="fiction"><a class="guide-link" href="https://ojaashampiholi.substack.com/archive">Fiction on Substack</a></li>
+          <li id="cosmic"><a class="guide-link" href={cosmicNotebookUrl}>Astronomy in The Cosmic Notebook</a></li>
+        </ul>
+      </section>
+      <p id="research" class="related"><a class="guide-link" href={researchHref}>See my research direction and current work</a></p>
+    </div>
   </div>
 </Base>
 
 <style>
-  .writing-crosslinks { margin: 0 0 1.5rem; scroll-margin-top: 1rem; }
+.reading-guide { max-width:52rem; }
+.writing-jumps { display:flex; flex-wrap:wrap; gap:0 .7rem; margin:-.25rem 0 .85rem; }
+.writing-jumps a,.guide-link { display:inline-flex; min-height:44px; align-items:center; color:var(--accent); text-underline-offset:.15em; }
+.guide-section { border-top:1px solid var(--rule); margin-top:1.15rem; padding-top:.9rem; }
+.guide-section h2 { font:650 clamp(1.45rem,2.5vw,2rem)/1.25 Nunito,sans-serif; margin:0 0 .25rem; }
+#professional > .guide-link { margin-top:.25rem; font-weight:650; }
+.other-writing { list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:0 1.3rem; }
+.related { margin:.8rem 0 0; }
+#professional,#other-writing,#research,#fiction,#cosmic { scroll-margin-top:1rem; }
 </style>

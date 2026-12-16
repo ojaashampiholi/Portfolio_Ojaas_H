@@ -1,0 +1,22 @@
+---
+import type { WritingRow } from '../data/technical-writing';
+import { formatDate } from '../data/posts';
+interface Props { posts: WritingRow[]; showFormat?: boolean }
+const { posts, showFormat = false } = Astro.props;
+---
+<ul class="writing-rows">
+  {posts.map(post => (
+    <li>
+      <a href={post.href}>{post.title}</a>
+      <p>{showFormat && <><strong class="writing-format">{post.format}</strong> <span aria-hidden="true">·</span> </>}{post.source} <span aria-hidden="true">·</span> <time datetime={post.published}>{formatDate(new Date(post.published))}</time></p>
+    </li>
+  ))}
+</ul>
+<style>
+.writing-rows { list-style:none; padding:0; margin:0; }
+.writing-rows li { padding:.5rem 0 .65rem; border-bottom:1px solid var(--rule); }
+.writing-rows a { display:flex; width:fit-content; align-items:center; min-height:44px; color:var(--accent); font-weight:650; line-height:1.32; text-underline-offset:.15em; overflow-wrap:anywhere; }
+.writing-rows p { margin:0; color:var(--muted); font-size:.9rem; }
+.writing-format { font-weight:650; }
+.writing-rows span { padding-inline:.15rem; }
+</style>

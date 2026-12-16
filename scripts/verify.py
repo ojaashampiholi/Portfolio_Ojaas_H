@@ -37,7 +37,10 @@ industry=pages[root/'work/index.html']
 assert base+'/resume.pdf' in industry.links and 'industry-cases' in industry.ids, 'Industry must retain its résumé and cases'
 research=pages[root/'research/index.html']
 assert base+'/blog/varierr-judge-disagreement/' in research.links and 'current-work' in research.ids, 'Research must link to its flagship evidence and current work'
-assert 'research' in pages[root/'writing/index.html'].ids, 'Keep the old Writing research anchor working'
+writing=pages[root/'writing/index.html']
+assert {'research','professional','fiction','cosmic'} <= writing.ids, 'Keep existing Writing anchors working'
+assert base+'/writing/archive/' in writing.links and base+'/blog/' in writing.links, 'Writing must point to the archive and original posts'
+assert base+'/writing/' in pages[root/'writing/archive/index.html'].links, 'The technical archive must link back to Writing'
 with (root/'resume.pdf').open('rb') as resume:
  assert resume.read(5)==b'%PDF-', 'Expected a built résumé PDF at the linked path'
 
