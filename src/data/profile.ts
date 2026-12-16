@@ -49,6 +49,7 @@ export const projects = [
     {
       title:'Why I changed the retailer segmentation plan',
       id:'retailer-segmentation',
+      summary:'I own the applied ML roadmap for Samsung TV customer engagement. When a simpler baseline beat my first design for retailer audiences, I regrouped customers based on what they did. Those groups beat both earlier approaches on historical data and in live tests.',
       steps:[
         {title:'What I tried',body:'I proposed a different way to group customers for each retailer, so the marketing team could decide which audiences to reach.'},
         {title:'What changed my mind',body:'A simpler baseline performed better than my first design. I used what customers actually did to define a third set of groups, then tested it against both earlier approaches.'},

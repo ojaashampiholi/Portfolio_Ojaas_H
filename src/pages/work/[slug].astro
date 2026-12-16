@@ -5,7 +5,7 @@ import {profile, projects} from '../../data/profile';
 import {sitePath} from '../../data/paths';
 export function getStaticPaths(){return projects.map(project=>({params:{slug:project.slug},props:{project}}));}
 const {project:p}=Astro.props;
-type CaseDecision={title:string; id?:string; body?:string; steps?:{title:string;body:string}[]};
+type CaseDecision={title:string; id?:string; summary?:string; body?:string; steps?:{title:string;body:string}[]};
 const decisions:CaseDecision[]|undefined=p.decisions;
 const featured=decisions?.find(example=>example.steps);
 const industryCase=p.slug==='customer-intelligence'||p.slug==='payments-ml';
@@ -32,6 +32,7 @@ const industryCase=p.slug==='customer-intelligence'||p.slug==='payments-ml';
       {decisions ? decisions.map(example => (
         <section id={example.id} class:list={{'decision-detail':!!example.steps}}>
           <h2>{example.title}</h2>
+          {example.summary&&<p class="decision-summary">{example.summary}</p>}
           {example.body&&<p>{example.body}</p>}
           {example.steps?.map(step=><div class="decision-step"><h3>{step.title}</h3><p>{step.body}</p></div>)}
         </section>
@@ -61,6 +62,7 @@ const industryCase=p.slug==='customer-intelligence'||p.slug==='payments-ml';
 .case-jump { display:inline-flex; min-height:44px; align-items:center; color:var(--accent); margin-top:.25rem; }
 .decision-detail { scroll-margin-top:1rem; margin-top:1.3rem; padding:1rem; border-left:3px solid var(--accent); background:var(--wash); }
 .case-reading .decision-detail h2 { margin-top:0; }
+.decision-summary { padding-bottom:.8rem; border-bottom:1px solid var(--rule); }
 .decision-step { margin-top:.78rem; }
 .decision-step h3 { font:700 1rem/1.25 Nunito,sans-serif; margin-bottom:.2rem; }
 .case-summary { max-width:60ch; }

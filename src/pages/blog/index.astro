@@ -5,7 +5,7 @@ import {publishedPosts,formatDate,readingMinutes} from '../../data/posts';
 import {sitePath} from '../../data/paths';
 
 const posts = await publishedPosts();
-const intro = 'Firsthand write-ups on AI evaluation and applied machine learning: what I tried, what the evidence showed, and what I’d do next.';
+const intro = 'Original posts published here on AI evaluation and applied machine learning: what I tried, what the evidence showed, and what I’d do next.';
 ---
 <Base kind="blog" title="AI evaluation and applied ML blog" description="Ojaas Hampiholi’s firsthand writing on AI evaluation, benchmark replays, and applied machine learning projects.">
   <div class="wrap">
@@ -27,7 +27,7 @@ const intro = 'Firsthand write-ups on AI evaluation and applied machine learning
     </section>
     <nav class="blog-links" aria-label="Explore more writing and research">
       <a class="text-link" href={sitePath('/research/')}>Research direction and current work</a>
-      <a class="text-link" href={sitePath('/writing/')}>My writing elsewhere</a>
+      <a class="text-link" href={sitePath('/writing/')}>Selected reading and writing archive</a>
     </nav>
   </div>
 </Base>
