@@ -1,34 +1,137 @@
 {
-  "refreshed": "2026-12-14T08:06:24.765215+00:00",
+  "refreshed": "2026-12-20T21:50:20.900938+00:00",
   "windowDays": 90,
-  "windowStart": "2026-09-15",
+  "windowStart": "2026-09-21",
   "sources": [
     {
       "name": "LinkedIn",
       "status": "fresh",
-      "lastSuccess": "2026-12-14T08:06:24.765215+00:00",
+      "lastSuccess": "2026-12-20T21:50:20.900938+00:00",
       "error": null
     },
     {
       "name": "Medium",
       "status": "fresh",
-      "lastSuccess": "2026-12-14T08:06:24.765215+00:00",
+      "lastSuccess": "2026-12-20T21:50:20.900938+00:00",
       "error": null
     },
     {
       "name": "Substack",
       "status": "cached",
       "lastSuccess": "2026-10-09T14:46:01.932066+00:00",
-      "error": "HTTP Error 403: Forbidden"
+      "error": "RSS: HTTP Error 403: Forbidden; archive: HTTP Error 403: Forbidden",
+      "via": "backup"
     },
     {
       "name": "Cosmic Notebook",
       "status": "fresh",
-      "lastSuccess": "2026-12-14T08:06:24.765215+00:00",
+      "lastSuccess": "2026-12-20T21:50:20.900938+00:00",
       "error": null
     }
   ],
   "entries": [
+    {
+      "title": "Bennu carried a missing piece of life's energy chemistry",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-20_solar-system_bennu-polyphosphates/",
+      "published": "2026-12-20T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "Samples returned from asteroid Bennu contain soluble chains of phosphate, including triphosphate, a component of the molecule that powers every known cell. The finding shows that useful energy chemistry can form without biology in wet asteroid material.",
+      "tags": [
+        "Solar System & Planetary Science",
+        "Astrobiology & Habitability"
+      ]
+    },
+    {
+      "title": "A white dwarf and brown dwarf were likely born as a pair",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-19_stars_v3101-cyg-brown-dwarf-origin/",
+      "published": "2026-12-19T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "V3101 Cyg is a compact binary where a brown dwarf feeds matter to a white dwarf every 77 minutes. Hubble measurements and evolutionary models indicate that the companion was probably born substellar, rather than being stripped down from an ordinary star.",
+      "tags": [
+        "Stars & Stellar Evolution"
+      ]
+    },
+    {
+      "title": "A galaxy kept the chemistry of the first stars alive",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-18_cosmology_ump-dla-1-pristine-galaxy/",
+      "published": "2026-12-18T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "Astronomers found a galaxy whose neutral gas contains only about one eleven-thousandth of the Sun's carbon abundance. Its chemistry falls below a cooling threshold linked to ordinary low-mass star formation, preserving evidence of a time when the cosmos made stars differently.",
+      "tags": [
+        "Cosmology & Early Universe",
+        "Galaxies & Galactic Evolution"
+      ]
+    },
+    {
+      "title": "Why Higher Guidance Makes AI Images Look Worse",
+      "url": "https://ojaashampiholi.medium.com/why-higher-guidance-makes-ai-images-look-worse-6665fc89993d",
+      "published": "2026-12-17T15:41:01+00:00",
+      "source": "Medium",
+      "excerpt": "",
+      "tags": [
+        "generative-ai",
+        "image-generation",
+        "llm",
+        "ai",
+        "machine-learning"
+      ]
+    },
+    {
+      "title": "A spacecraft saw Earth's ocean glint as if it were an exoplanet",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-17_astrobiology_earth-ocean-glint/",
+      "published": "2026-12-17T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "NASA's OSIRIS-APEX spacecraft observed Earth from millions of kilometres away, reducing our planet to the kind of unresolved light future telescopes will receive from rocky exoplanets. At crescent-like viewing angles, Earth's infrared spectrum brightened in a pattern supported by",
+      "tags": [
+        "Astrobiology & Habitability",
+        "Exoplanets"
+      ]
+    },
+    {
+      "title": "TESS finds a star crossed by 76 exocomets",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-16_planet-formation_tess-transiting-exocomets/",
+      "published": "2026-12-16T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "A search of TESS observations has identified two new systems where dusty comet tails pass in front of their stars. One star produced 76 distinct transit signals in 106 days of observations, the highest event rate yet reported for a transiting-exocomet system.",
+      "tags": [
+        "Planet Formation"
+      ]
+    },
+    {
+      "title": "A hot-dust clock links quasar activity to disappearing galactic dust",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-15_galaxies_quasar-hot-dust-clock/",
+      "published": "2026-12-15T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "Astronomers arranged thousands of luminous quasars by the relative amount of hot dust around their central black holes. Along that statistical sequence, host galaxies formed fewer stars and became much less obscured than ordinary galaxies with comparable star formation, pointing ",
+      "tags": [
+        "Galaxies & Galactic Evolution"
+      ]
+    },
+    {
+      "title": "Why the Same Model Passes One Benchmark and Fails Another",
+      "url": "https://ojaashampiholi.medium.com/why-the-same-model-passes-one-benchmark-and-fails-another-abf8d6013056",
+      "published": "2026-12-14T14:31:01+00:00",
+      "source": "Medium",
+      "excerpt": "",
+      "tags": [
+        "benchmarking",
+        "evaluation",
+        "artificial-intelligence",
+        "large-language-models",
+        "machine-learning"
+      ]
+    },
+    {
+      "title": "Venus's spin may have cut short any habitable era",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-14_solar-system_venus-spin-climate-habitability/",
+      "published": "2026-12-14T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "A coupled spin-climate model finds that a temperate atmosphere on Venus would have accelerated the planet's rotation, weakened its protective cloud cover, and triggered a runaway greenhouse. Across 50,000 simulations, habitable intervals compatible with Venus's present spin laste",
+      "tags": [
+        "Solar System & Planetary Science",
+        "Astrobiology & Habitability"
+      ]
+    },
     {
       "title": "A red giant's 302-day mystery is not an orbiting companion",
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-13_stars_red-giant-long-secondary-period/",
@@ -1016,7 +1119,7 @@
     {
       "title": "OpenAI may have just moved past the chatbot era.",
       "url": "https://www.linkedin.com/posts/ojaashampiholi_openai-may-have-just-moved-past-the-chatbot-activity-7510784503486017536-LeIC",
-      "published": "2026-09-29T19:36:09.258000+00:00",
+      "published": "2026-09-29T19:36:09.242000+00:00",
       "source": "LinkedIn",
       "excerpt": "OpenAI may have just moved past the chatbot era. DevDay brought Dots: always-on agents that keep working, alongside ChatGPT Space and GPT-6.1 Sol. But the interesting shift isn’t another smarter model, it’s AI moving from “answer me” to “keep going.”",
       "tags": []
@@ -1568,33 +1671,6 @@
         "finance-forecasting",
         "data-science"
       ]
-    },
-    {
-      "title": "Simplifying Software Debugging: A Closer Look at Probabilistic Delta Debugging",
-      "url": "https://ojaashampiholi.medium.com/simplifying-software-debugging-a-closer-look-at-probabilistic-delta-debugging-2bc25fed458e",
-      "published": "2024-08-12T17:52:41+00:00",
-      "source": "Medium",
-      "excerpt": "",
-      "tags": [
-        "artificial-intelligence",
-        "code-debugging",
-        "software-development",
-        "machine-learning",
-        "bayesian-statistics"
-      ]
-    },
-    {
-      "title": "Unleashing the Power of Raspberry Pi: Building Your Own Home Server",
-      "url": "https://ojaashampiholi.medium.com/unleashing-the-power-of-raspberry-pi-building-your-own-home-server-86d717f00213",
-      "published": "2024-05-20T03:52:04+00:00",
-      "source": "Medium",
-      "excerpt": "",
-      "tags": [
-        "open-source",
-        "home-server",
-        "iot",
-        "raspberry-pi"
-      ]
     }
   ],
   "shown": {
@@ -1641,6 +1717,34 @@
       "windowDays": 180,
       "entries": [
         {
+          "title": "Why Higher Guidance Makes AI Images Look Worse",
+          "url": "https://ojaashampiholi.medium.com/why-higher-guidance-makes-ai-images-look-worse-6665fc89993d",
+          "published": "2026-12-17T15:41:01+00:00",
+          "source": "Medium",
+          "excerpt": "",
+          "tags": [
+            "generative-ai",
+            "image-generation",
+            "llm",
+            "ai",
+            "machine-learning"
+          ]
+        },
+        {
+          "title": "Why the Same Model Passes One Benchmark and Fails Another",
+          "url": "https://ojaashampiholi.medium.com/why-the-same-model-passes-one-benchmark-and-fails-another-abf8d6013056",
+          "published": "2026-12-14T14:31:01+00:00",
+          "source": "Medium",
+          "excerpt": "",
+          "tags": [
+            "benchmarking",
+            "evaluation",
+            "artificial-intelligence",
+            "large-language-models",
+            "machine-learning"
+          ]
+        },
+        {
           "title": "Flat Oceans: Trained Neural Networks Hide Vast Regions Where Nothing Changes",
           "url": "https://ojaashampiholi.medium.com/flat-oceans-trained-neural-networks-hide-vast-regions-where-nothing-changes-54bd913da5e2",
           "published": "2026-12-01T23:36:01+00:00",
@@ -1665,33 +1769,6 @@
             "ai-agent",
             "machine-learning",
             "data-science"
-          ]
-        },
-        {
-          "title": "How to Evaluate a Real-Time Voice AI System Beyond Latency",
-          "url": "https://ojaashampiholi.medium.com/how-to-evaluate-a-real-time-voice-ai-system-beyond-latency-c80aebb435b2",
-          "published": "2026-10-09T13:41:01+00:00",
-          "source": "Medium",
-          "excerpt": "A practical five-layer scorecard for measuring whether a voice agent is fast, conversational, reliable, and actually completes the job.",
-          "tags": [
-            "ai-engineering",
-            "voice-ai",
-            "genai",
-            "machine-learning"
-          ]
-        },
-        {
-          "title": "AI Incident Reports Need to Separate Evidence From Explanation",
-          "url": "https://ojaashampiholi.medium.com/ai-incident-reports-need-to-separate-evidence-from-explanation-f14c9632d286",
-          "published": "2026-09-22T13:11:01+00:00",
-          "source": "Medium",
-          "excerpt": "A practical operating model for documenting AI incidents without turning incomplete evidence into a confident story.",
-          "tags": [
-            "ai-safety",
-            "ai-governance",
-            "ai-incidents",
-            "ai-agent",
-            "genai"
           ]
         }
       ]
@@ -1739,44 +1816,46 @@
       "windowDays": null,
       "entries": [
         {
-          "title": "A red giant's 302-day mystery is not an orbiting companion",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-13_stars_red-giant-long-secondary-period/",
-          "published": "2026-12-13T00:00:00+00:00",
+          "title": "Bennu carried a missing piece of life's energy chemistry",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-20_solar-system_bennu-polyphosphates/",
+          "published": "2026-12-20T00:00:00+00:00",
           "source": "Cosmic Notebook",
-          "excerpt": "The red giant HD 56159 dims and brightens every 302 days, yet Gaia data reveal its known companion takes 858.8 days to orbit. A million simulated versions of a second, 302-day companion were all dynamically unstable, ruling out the usual companion explanation for this star while ",
+          "excerpt": "Samples returned from asteroid Bennu contain soluble chains of phosphate, including triphosphate, a component of the molecule that powers every known cell. The finding shows that useful energy chemistry can form without biology in wet asteroid material.",
+          "tags": [
+            "Solar System & Planetary Science",
+            "Astrobiology & Habitability"
+          ]
+        },
+        {
+          "title": "A white dwarf and brown dwarf were likely born as a pair",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-19_stars_v3101-cyg-brown-dwarf-origin/",
+          "published": "2026-12-19T00:00:00+00:00",
+          "source": "Cosmic Notebook",
+          "excerpt": "V3101 Cyg is a compact binary where a brown dwarf feeds matter to a white dwarf every 77 minutes. Hubble measurements and evolutionary models indicate that the companion was probably born substellar, rather than being stripped down from an ordinary star.",
           "tags": [
             "Stars & Stellar Evolution"
           ]
         },
         {
-          "title": "A solar loop brightens after its footpoints begin to swirl",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-12_sun-space-weather_braided-coronal-loop/",
-          "published": "2026-12-12T00:00:00+00:00",
+          "title": "A galaxy kept the chemistry of the first stars alive",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-18_cosmology_ump-dla-1-pristine-galaxy/",
+          "published": "2026-12-18T00:00:00+00:00",
           "source": "Cosmic Notebook",
-          "excerpt": "Three brightenings in a solar coronal loop followed increases in swirling motion and magnetic-energy flow at the loop's footpoint by two to four minutes. The timing and apparent unwinding of hot strands support magnetic braiding as one way the Sun heats its corona, although the s",
+          "excerpt": "Astronomers found a galaxy whose neutral gas contains only about one eleven-thousandth of the Sun's carbon abundance. Its chemistry falls below a cooling threshold linked to ordinary low-mass star formation, preserving evidence of a time when the cosmos made stars differently.",
           "tags": [
-            "Sun & Space Weather"
+            "Cosmology & Early Universe",
+            "Galaxies & Galactic Evolution"
           ]
         },
         {
-          "title": "JWST catches three possible newborn moons",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-11_exoplanets_storm-58-candidate-exomoons/",
-          "published": "2026-12-11T00:00:00+00:00",
+          "title": "A spacecraft saw Earth's ocean glint as if it were an exoplanet",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-17_astrobiology_earth-ocean-glint/",
+          "published": "2026-12-17T00:00:00+00:00",
           "source": "Cosmic Notebook",
-          "excerpt": "JWST recorded four brief dimmings from STORM 58, a young object about eight times Jupiter's mass in the Orion Nebula Cluster. The researchers favor three transiting moons, but orbiting dust clumps remain a viable explanation.",
+          "excerpt": "NASA's OSIRIS-APEX spacecraft observed Earth from millions of kilometres away, reducing our planet to the kind of unresolved light future telescopes will receive from rocky exoplanets. At crescent-like viewing angles, Earth's infrared spectrum brightened in a pattern supported by",
           "tags": [
-            "Exoplanets",
-            "Planet Formation"
-          ]
-        },
-        {
-          "title": "A cosmic lens reveals a tight black hole pair",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-10_black-holes_tight-dual-agn/",
-          "published": "2026-12-10T00:00:00+00:00",
-          "source": "Cosmic Notebook",
-          "excerpt": "A natural gravitational lens let astronomers distinguish two active supermassive black holes only about 570 light-years apart in the young universe. Deep X-ray spectra closed off an earlier alternative in which one source was merely a bright knot in a jet.",
-          "tags": [
-            "Black Holes"
+            "Astrobiology & Habitability",
+            "Exoplanets"
           ]
         }
       ]
@@ -1822,7 +1901,7 @@
     {
       "label": "planet formation in protoplanetary disks",
       "source": "Cosmic Notebook",
-      "count": 13,
+      "count": 12,
       "basis": "Google autocomplete phrase matched to a public title, excerpt, or topic tag",
       "evidence": [
         {
@@ -1836,23 +1915,18 @@
           "published": "2026-11-04T00:00:00+00:00"
         },
         {
-          "title": "The youngest known planet is still forming in its disk",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-18_exoplanets_elias-2-24-b-youngest-planet/",
-          "published": "2026-09-18T00:00:00+00:00"
+          "title": "JWST finds glassy ice in a young planetary system",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-18_planet-formation_beta-pictoris-dirty-ice/",
+          "published": "2026-11-18T00:00:00+00:00"
         }
       ]
     },
     {
       "label": "black hole jets explained",
       "source": "Cosmic Notebook",
-      "count": 7,
+      "count": 6,
       "basis": "Google autocomplete phrase matched to a public title, excerpt, or topic tag",
       "evidence": [
-        {
-          "title": "Black holes big and small may launch jets by the same rule",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-21_black-holes_universal-jet-rule/",
-          "published": "2026-09-21T00:00:00+00:00"
-        },
         {
           "title": "A cosmic lens reveals a tight black hole pair",
           "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-10_black-holes_tight-dual-agn/",
@@ -1862,24 +1936,24 @@
           "title": "Webb finds warm dust around a quiet black hole binary",
           "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-01_black-holes_warm-circumbinary-dust/",
           "published": "2026-10-01T00:00:00+00:00"
+        },
+        {
+          "title": "Molecular clouds may preserve a hidden microquasar's jet tracks",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-27_black-holes_hess-j1023-jet-fossils/",
+          "published": "2026-11-27T00:00:00+00:00"
         }
       ]
     },
     {
       "label": "short stories about deception",
       "source": "Substack",
-      "count": 2,
+      "count": 1,
       "basis": "Google autocomplete phrase matched to a public title, excerpt, or topic tag",
       "evidence": [
         {
           "title": "The Seating Plan",
           "url": "https://ojaashampiholi.substack.com/p/the-seating-plan",
           "published": "2026-09-25T22:43:10+00:00"
-        },
-        {
-          "title": "Declared Value",
-          "url": "https://ojaashampiholi.substack.com/p/declared-value",
-          "published": "2026-09-15T12:17:42+00:00"
         }
       ]
     }
