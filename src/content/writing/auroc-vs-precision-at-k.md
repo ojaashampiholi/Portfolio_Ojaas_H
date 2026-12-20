@@ -41,7 +41,9 @@ The question I’d put at the top of a model review isn’t “Which score went 
 <details>
 <summary>Reproduce the 10-alert example (Python, no dependencies)</summary>
 <p>Each list runs from highest to lowest score. A 1 marks a real issue; a 0 marks a false alarm. There are no score ties.</p>
-<pre><code>rankings = {
+
+```python
+rankings = {
     "A": [0, 0, 1, 1, 1, 0, 0, 0, 0, 0],
     "B": [1, 1, 0, 0, 0, 0, 0, 0, 0, 1],
 }
@@ -53,9 +55,11 @@ for model, labels in rankings.items():
             for j, other in enumerate(labels):
                 if other == 0:
                     pairs += 1
-                    correct += i &lt; j
+                    correct += i < j
     print(model, "AUROC:", round(correct / pairs, 3))
     for k in (2, 5):
         hits = sum(labels[:k])
-        print(f"  top {k}: {hits} issues, precision {hits}/{k}")</code></pre>
+        print(f"  top {k}: {hits} issues, precision {hits}/{k}")
+```
+
 </details>
