@@ -18,3 +18,8 @@ export const varierr = {
   title: "Can disagreement between LLM judges improve a review queue?",
   description: "A VariErr NLI replay and exploratory analysis: when two LLM judges disagree, does that help decide which annotation errors to review?",
 };
+
+export const reviewQueue = {
+  path: "/blog/auroc-vs-precision-at-k/",
+  title: "The Best Model on Paper Can Build the Wrong Review Queue",
+};

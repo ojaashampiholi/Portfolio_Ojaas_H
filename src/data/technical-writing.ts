@@ -1,23 +1,20 @@
 import snapshot from './public-writing.json';
 import { sitePath } from './paths';
 import { publishedPosts } from './posts';
-import { varierr } from './portfolio-paths';
+import { reviewQueue, varierr } from './portfolio-paths';
+import { archivedPicks } from './writing-picks';
 
 export const featuredWriting = [
   {
-    kind: 'Research result',
-    title: varierr.title,
-    href: sitePath(varierr.path),
-    summary: 'Can two AI graders’ disagreement tell us what to review? In this replay, using it left fewer errors unchecked than averaging, but the gain was inconclusive and GPT‑4 alone did better.'
+    kind: 'Worked example',
+    path: reviewQueue.path,
+    summary: 'With ten alerts and room to investigate only two, a model with a better overall score can put the wrong cases first.',
   },
   {
-    kind: 'Practical essay',
-    label: 'Medium · Technical essay',
-    compactSummary: 'Four studies show how the pass rule, baseline, audit context, or reference can change what a benchmark result means.',
-    title: 'Why the Same Model Passes One Benchmark and Fails Another',
-    href: 'https://ojaashampiholi.medium.com/why-the-same-model-passes-one-benchmark-and-fails-another-abf8d6013056',
-    summary: 'Before treating a passing benchmark as a reason to ship, check what it measured, what it compared against, and what evidence it left out.'
-  }
+    kind: 'Benchmark reproduction',
+    path: varierr.path,
+    summary: 'Two AI graders disagree. Does that tell us what to review? The replay found a promising signal, but the stronger grader alone did better.',
+  },
 ] as const;
 
 export type WritingRow = { title: string; href: string; published: string; source: string; format: string };
@@ -49,15 +46,16 @@ export async function technicalWriting({ excludeFeatured = false } = {}): Promis
   const external = snapshot.entries
     .filter(entry => externalSources.has(entry.source) && Number.isFinite(Date.parse(entry.published)) && Date.parse(entry.published) <= Date.now())
     .map(entry => ({ title: entry.title, href: entry.url, published: entry.published, source: entry.source, format: entry.source === 'Medium' ? 'Essay' : 'Short post' }));
-  const seen = new Set(excludeFeatured ? featuredWriting.map(post => articleKey(post.href)) : []);
-  return [...local, ...external]
-    .sort((a, b) => Date.parse(b.published) - Date.parse(a.published) || a.title.localeCompare(b.title, 'en'))
-    .filter(post => {
-      const key = articleKey(post.href);
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
+  // Preserve curated URLs and labels when the same article is also in a feed.
+  const featured = new Set(excludeFeatured ? featuredWriting.map(post => articleKey(sitePath(post.path))) : []);
+  const unique = new Map<string, WritingRow>();
+  const now = Date.now();
+  for (const post of [...local, ...archivedPicks, ...external]) {
+    const key = articleKey(post.href);
+    const date = Date.parse(post.published);
+    if (Number.isFinite(date) && date <= now && !featured.has(key) && !unique.has(key)) unique.set(key, post);
+  }
+  return [...unique.values()].sort((a, b) => Date.parse(b.published) - Date.parse(a.published) || a.title.localeCompare(b.title, 'en'));
 }
 
 export const delayedTechnicalSources = snapshot.sources
