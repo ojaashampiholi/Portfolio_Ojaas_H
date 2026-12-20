@@ -38,7 +38,7 @@ const industryCase=p.slug==='customer-intelligence'||p.slug==='payments-ml';
         </section>
       )) : (
         <>
-          <h2>What I did</h2><ul>{p.approach.map((item: string) => <li>{item}</li>)}</ul>
+          {p.approach?.length ? <><h2>What I did</h2><ul>{p.approach.map(item => <li>{item}</li>)}</ul></> : null}
           <h2>Results</h2><p>{p.outcome}</p>
         </>
       )}

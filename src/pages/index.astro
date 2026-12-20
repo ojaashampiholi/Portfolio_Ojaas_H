@@ -12,10 +12,10 @@ const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeUR
 <section class="hero path-hero">
   <p class="eyebrow">Data Scientist at Samsung · Previously Amazon</p>
   <h1>I study when AI judgments can be trusted</h1>
-  <p class="intro">At Samsung, I lead machine learning work that helps decide which products to recommend to TV customers. At Amazon, I built models that rank payment options at checkout.</p>
+  <p class="intro">At Samsung, I lead applied ML work and coach analysts and engineers. We help decide what to recommend to TV customers. At Amazon, I built models that rank payment options at checkout.</p>
 </section>
 <nav class="path-jumps" aria-label="Explore the portfolio">
-  <a href="#industry"><span>Industry <span aria-hidden="true">↓</span></span></a><a href="#research"><span>Research <span aria-hidden="true">↓</span></span></a>
+  <a href="#industry">Industry <span aria-hidden="true">↓</span></a><a href="#research">Research <span aria-hidden="true">↓</span></a>
 </nav>
 <div class="portfolio-paths">
   <section id="industry" class="portfolio-path industry" aria-labelledby="industry-title" tabindex="-1">
@@ -23,8 +23,8 @@ const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeUR
     <p class="path-intro">I own the applied ML roadmap for Samsung TV customer engagement and coach analysts and engineers. I’m looking for Applied ML Manager or Data Science Manager roles.</p>
     <article class="path-entry">
       <p class="path-label">Samsung · Customer segmentation</p>
-      <h3><a href={samsungDecision}>Why I changed the retailer segmentation plan</a></h3>
-      <p>A simpler approach beat my first design. I changed the approach, and the revised customer groups outperformed both alternatives in historical and live tests.</p>
+      <h3><a href={samsungDecision}>When the simpler approach beat my first design</a></h3>
+      <p>I changed how we grouped customers after a simpler baseline won. The new groups beat both earlier approaches in historical and live tests.</p>
     </article>
     <div class="path-actions">
       <a class="path-link path-explore" href={industryHref}>Leadership scope and résumé</a>
@@ -33,11 +33,11 @@ const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeUR
   </section>
   <section id="research" class="portfolio-path research" aria-labelledby="research-title" tabindex="-1">
     <h2 id="research-title">Research</h2>
-    <p class="path-intro">When should an AI judgment go to a person for review? My independent research focuses on decisions under a limited review budget.</p>
+    <p class="path-intro">When should a person double-check an AI decision? I study which cases to send for review when there isn’t time to check them all.</p>
     <article class="path-entry">
       <p class="path-label">Independent benchmark replay</p>
-      <h3><a href={sitePath(varierr.path)}>See the benchmark replay (VariErr)</a></h3>
-      <p>At the same review budget, adding disagreement left fewer benchmark errors unchecked than averaging. The difference was inconclusive, and GPT-4 alone did better.</p>
+      <h3><a href={sitePath(varierr.path)}>Does disagreement help find more mistakes?</a></h3>
+      <p>In the VariErr benchmark, looking at disagreement missed fewer errors than averaging two judges. The difference was inconclusive, and GPT-4 alone missed fewer still.</p>
     </article>
     <div class="path-actions">
       <a class="path-link path-explore" href={researchHref}>Research question and methods</a>
@@ -45,7 +45,7 @@ const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeUR
     </div>
   </section>
 </div>
-<p class="speaking-link"><a class="path-link" href={`${sitePath('/about/')}#contact-title`}>Invite me to speak</a><span> Panels, talks, and university sessions</span></p>
+<p class="speaking-link"><a class="path-link" href={`${sitePath('/about/')}#contact-title`}>Speaking topics and invitations</a><span> Panels, talks, and university sessions</span></p>
 <SelectedWriting compact />
 </div>
 </Base>
@@ -75,7 +75,7 @@ const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeUR
   .path-hero { margin-bottom:1.05rem; }
   .portfolio-paths { grid-template-columns: 1fr; }
   .path-jumps { display:grid; grid-template-columns:1fr 1fr; gap:.55rem; margin:0 0 .95rem; }
-  .path-jumps a { display:grid; place-items:center; min-height:44px; border:1px solid var(--accent); color:var(--accent); font-weight:600; }
+  .path-jumps a { display:flex; align-items:center; justify-content:center; gap:.3rem; min-height:44px; border:1px solid var(--accent); color:var(--accent); font-weight:600; }
 }
 @media (prefers-color-scheme:dark) {
   .industry { --path-fill:#26312d; }

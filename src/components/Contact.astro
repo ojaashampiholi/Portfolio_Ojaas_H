@@ -6,13 +6,17 @@ const mailto=`mailto:${profile.email}?subject=${encodeURIComponent('Speaking inv
 ---
 <section class="section contact-section" id="contact" aria-labelledby="contact-title">
   <p class="eyebrow">Speaking and teaching</p>
-  <h2 id="contact-title" tabindex="-1">Conferences, panels, talks, and university sessions.</h2>
+  <h2 id="contact-title" tabindex="-1">Speaking topics and invitations</h2>
   <p>I welcome invitations for panels, technical talks, podcasts, and university workshops. I can speak from my work on production ML at Samsung and Amazon, my independent research on AI evaluation, and my experience teaching data science.</p>
   <ul class="speaking-topics">
     <li><strong>You can review one in five AI judgments. Which ones?</strong> A technical talk or university workshop on choosing what to review, comparing against one strong judge, and spotting when agreement hides a mistake. <a href={sitePath(varierr.path)}>See the VariErr replay behind the topic</a>.</li>
     <li><strong>The simple baseline won. What do you ship next?</strong> A talk or panel topic on changing an ML roadmap when the evidence goes against your first idea, using retailer segmentation and production ranking as examples. <a href={sitePath('/work/customer-intelligence/') + '#retailer-segmentation'}>See the Samsung segmentation decision</a>.</li>
   </ul>
   <p>I’ve taught data visualization as a graduate teaching assistant and built and led an AI upskilling program for 25 professionals. <a href={sitePath('/work/') + '#people-leadership'}>See my teaching and mentoring experience</a>.</p>
+  <details class="speaker-bio">
+    <summary>Short speaker bio for event programs</summary>
+    <p>Ojaas Hampiholi leads applied machine learning work for TV customer engagement at Samsung and previously built payment ranking models at Amazon. His independent research asks when AI judgments need human review. He has taught data visualization and led an AI upskilling program for 25 professionals.</p>
+  </details>
   <p><a class="prose-cta speaking-email" href={mailto}>Email me about a speaking invitation</a>. A date, audience, and format are enough to start.</p>
 </section>
 <style>
@@ -20,5 +24,8 @@ const mailto=`mailto:${profile.email}?subject=${encodeURIComponent('Speaking inv
   .speaking-topics li + li { margin-top:.6rem; }
   .speaking-topics a { color:var(--accent); text-underline-offset:.15em; }
   .speaking-email { display:inline-flex; align-items:center; min-height:44px; }
+  .speaker-bio { max-width:72ch; margin-block:.6rem; border-top:1px solid var(--rule); }
+  .speaker-bio summary { cursor:pointer; min-height:44px; padding:.65rem 0; color:var(--accent); font-weight:600; }
+  .speaker-bio p { margin:0 0 .7rem; }
   #contact-title { scroll-margin-top:1rem; }
 </style>
