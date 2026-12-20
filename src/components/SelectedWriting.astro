@@ -1,9 +1,20 @@
 ---
 import { sitePath } from '../data/paths';
-import { featuredWriting } from '../data/technical-writing';
-const { compact = false } = Astro.props;
-// The homepage research card already links to the replay.
-const entries = compact ? featuredWriting.slice(1) : featuredWriting;
+import { benchmarkEssay } from '../data/writing-picks';
+import { featuredWriting, type WritingRow } from '../data/technical-writing';
+interface Props { compact?: boolean; writing?: WritingRow[] }
+const { compact = false, writing = [] } = Astro.props;
+// Preserve the existing homepage essay; the Writing page shows the two native samples.
+const entries = compact ? [{
+  ...benchmarkEssay,
+  label: 'Medium · Technical essay',
+  summary: 'Four studies show how the pass rule, baseline, audit context, or reference can change what a benchmark result means.',
+  newest: false,
+}] : featuredWriting.flatMap(pick => {
+  const href = sitePath(pick.path);
+  const row = writing.find(post => post.source === 'Portfolio blog' && post.href === href);
+  return row ? [{ ...row, label: pick.kind, summary: pick.summary, newest: writing[0]?.href === row.href }] : [];
+});
 ---
 <section class:list={['selected-writing', { compact }]} aria-labelledby="selected-writing-title">
   <div class="selected-heading">
@@ -13,9 +24,9 @@ const entries = compact ? featuredWriting.slice(1) : featuredWriting;
   <div class="selected-grid">
     {entries.map(entry => (
       <article>
-        <p class="eyebrow">{compact && 'label' in entry ? entry.label : entry.kind}</p>
+        <p class="eyebrow">{entry.label}{entry.newest && <> · Latest</>}</p>
         <h3><a href={entry.href}>{entry.title}</a></h3>
-        <p>{compact && 'compactSummary' in entry ? entry.compactSummary : entry.summary}</p>
+        <p>{entry.summary}</p>
       </article>
     ))}
   </div>

@@ -7,6 +7,9 @@ published: 2026-12-20T23:42:08+05:30
 draft: false
 tags: [ML evaluation, AUROC, Precision at K, Ranking]
 format: Field note
+next:
+  label: See how I evaluated customer segmentation at Samsung
+  path: /work/customer-intelligence/#retailer-segmentation
 ---
 
 Suppose a support team can investigate only two alerts before the end of a shift. Ten come in. Three point to real problems, but the team doesn’t know which ones yet. The model has one job: put the alerts most worth investigating at the top.

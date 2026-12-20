@@ -74,3 +74,5 @@ This page documents how the replay works; it does not include a downloadable not
 ## Fresh model inference: in progress
 
 I started running fresh inference with a few open-weight models available through OpenRouter. Some attempts were rate-limited or returned unusable outputs. The pilot uses a joint scoring prompt, which differs from the paper’s sequential scoring prompt, so a direct comparison would mix prompt and model effects. These runs are separate from the archived-score replay above. I’ll share the results once the experiment is complete.
+
+For a broader look at how evaluation design changes results, see [Why the Same Model Passes One Benchmark and Fails Another](https://ojaashampiholi.medium.com/why-the-same-model-passes-one-benchmark-and-fails-another-abf8d6013056).

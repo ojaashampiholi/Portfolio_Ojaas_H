@@ -3,33 +3,45 @@ import Base from '../../layouts/Base.astro';
 import PortfolioPageHeading from '../../components/PortfolioPageHeading.astro';
 import SelectedWriting from '../../components/SelectedWriting.astro';
 import WritingRows from '../../components/WritingRows.astro';
-import { technicalWriting } from '../../data/technical-writing';
+import { featuredWriting, technicalWriting } from '../../data/technical-writing';
+import { beyondTech } from '../../data/writing-picks';
 import { cosmicNotebookUrl } from '../../data/profile';
 import { researchHref } from '../../data/portfolio-paths';
 import { sitePath } from '../../data/paths';
 
-const recent = (await technicalWriting({ excludeFeatured: true })).slice(0, 4);
+const writing = await technicalWriting();
+const featuredPaths = new Set(featuredWriting.map(pick => sitePath(pick.path)));
+const latestIsFeatured = writing[0] && featuredPaths.has(writing[0].href);
+const recent = writing.filter(post => !featuredPaths.has(post.href)).slice(0, 3);
 ---
 <Base kind="writing" title="Writing on AI evaluation and applied ML" description="Start with Ojaas Hampiholi’s writing on AI evaluation and applied machine learning. Browse recent technical posts, fiction on Substack, and astronomy notes.">
   <div class="wrap">
-    <PortfolioPageHeading title="Writing" intro="What I’ve learned from evaluating AI and building ML systems." />
+    <PortfolioPageHeading title="Writing" intro="I write about when to trust an AI judgment and how to make better decisions with machine learning." />
     <div class="reading-guide">
       <nav class="writing-jumps" aria-label="Browse writing">
         <a href={sitePath('/blog/')}>Portfolio blog</a>
         <a href="#professional">Recent</a>
-        <a href="#other-writing">Fiction &amp; astronomy</a>
+        <a href="#other-writing">Beyond tech</a>
       </nav>
-      <SelectedWriting />
+      <SelectedWriting writing={writing} />
       <section id="professional" class="guide-section" aria-labelledby="latest-writing">
-        <h2 id="latest-writing">Recent technical writing</h2>
-        {recent.length ? <WritingRows posts={recent} /> : <p>No recent pieces to list yet.</p>}
-        <a class="guide-link" href={sitePath('/writing/archive/')}>Browse technical writing</a>
+        <h2 id="latest-writing">{latestIsFeatured ? 'More recent technical writing' : 'Latest technical writing'}</h2>
+        {recent.length ? <WritingRows posts={recent} showFormat /> : <p>No recent pieces to list yet.</p>}
+        <a class="guide-link" href={sitePath('/writing/archive/')}>Browse all technical writing</a>
       </section>
       <section id="other-writing" class="guide-section" aria-labelledby="other-writing-title">
-        <h2 id="other-writing-title">Other writing</h2>
+        <h2 id="other-writing-title">Beyond tech</h2>
         <ul class="other-writing">
-          <li id="fiction"><a class="guide-link" href="https://ojaashampiholi.substack.com/archive">Fiction on Substack</a></li>
-          <li id="cosmic"><a class="guide-link" href={cosmicNotebookUrl}>Astronomy in The Cosmic Notebook</a></li>
+          <li id="fiction">
+            <p class="eyebrow">Fiction · Substack</p>
+            <a class="pick-title" href={beyondTech.fiction.href}>{beyondTech.fiction.title}</a>
+            <a class="guide-link" href="https://ojaashampiholi.substack.com/archive">Browse fiction on Substack</a>
+          </li>
+          <li id="cosmic">
+            <p class="eyebrow">Astronomy · The Cosmic Notebook</p>
+            <a class="pick-title" href={beyondTech.astronomy.href}>{beyondTech.astronomy.title}</a>
+            <a class="guide-link" href={cosmicNotebookUrl}>Browse astronomy notes</a>
+          </li>
         </ul>
       </section>
       <p id="research" class="related"><a class="guide-link" href={researchHref}>See my research direction and current work</a></p>
@@ -44,7 +56,11 @@ const recent = (await technicalWriting({ excludeFeatured: true })).slice(0, 4);
 .guide-section { border-top:1px solid var(--rule); margin-top:1.15rem; padding-top:.9rem; }
 .guide-section h2 { font:650 clamp(1.45rem,2.5vw,2rem)/1.25 Nunito,sans-serif; margin:0 0 .25rem; }
 #professional > .guide-link { margin-top:.25rem; font-weight:650; }
-.other-writing { list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:0 1.3rem; }
+.other-writing { list-style:none; padding:0; margin:.65rem 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem 1.25rem; }
+.other-writing li { display:grid; justify-items:start; align-content:start; border-bottom:1px solid var(--rule); }
+.other-writing .eyebrow { margin:0; }
+.pick-title { color:var(--accent); font-weight:650; display:inline-flex; align-items:center; min-height:44px; line-height:1.32; text-underline-offset:.15em; overflow-wrap:anywhere; }
+@media(max-width:660px) { .other-writing { grid-template-columns:minmax(0,1fr); } }
 .related { margin:.8rem 0 0; }
 #professional,#other-writing,#research,#fiction,#cosmic { scroll-margin-top:1rem; }
 </style>
