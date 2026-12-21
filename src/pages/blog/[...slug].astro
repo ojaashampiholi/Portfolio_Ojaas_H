@@ -26,8 +26,8 @@ const article = {
 };
 ---
 <Base title={data.seoTitle??data.title} description={data.description} article={article} shareImage={shareImage}>
-  <div class="wrap">
-    <header class="page-head">
+  <div class="wrap article-shell">
+    <header class="page-head article-heading">
       <a class="breadcrumb" href={sitePath('/blog/')}>← Portfolio blog</a>
       <h1>{data.title}</h1>
       <p>{data.description}</p>
@@ -39,7 +39,6 @@ const article = {
         <span>{readingMinutes(post.body)} min read</span>
       </div>
     </header>
-  </div>
   <article class="reading blog-reading">
     {data.takeaway&&<section class="blog-takeaway" aria-labelledby="takeaway-heading">
       <h2 id="takeaway-heading">In brief</h2>
@@ -52,9 +51,18 @@ const article = {
       <a href={sitePath(data.next.path)}>{data.next.label}</a>
     </aside>}
   </article>
+  </div>
 </Base>
 
 <style>
+.article-shell { max-width:calc(74ch + 96px); }
+.article-heading { padding-bottom:1.1rem; }
+.article-heading h1 { overflow-wrap:anywhere; font-size:clamp(2.1rem,5vw,3.9rem); }
+.blog-reading { margin:0; padding-inline:0; max-width:100%; }
+.blog-reading :global(pre) { max-width:100%; }
+.blog-reading :global(.replay-results) { table-layout:fixed; }
+@media (max-width:600px) { .article-heading { padding-block:1.15rem .7rem; } .article-heading h1 { font-size:clamp(1.85rem,8.7vw,2.55rem); } .blog-reading { padding-bottom:2rem; } .blog-reading :global(.replay-results th),.blog-reading :global(.replay-results td) { font-size:.76rem; padding:.35rem .23rem; } }
+
 .blog-takeaway { padding:.8rem 1rem; border-left:3px solid var(--accent); background:var(--wash); margin-bottom:1.25rem; }
 .blog-reading .blog-takeaway h2 { font-size:1.1rem; margin:0 0 .25rem; }
 .blog-reading .blog-takeaway p { margin:0; line-height:1.55; }

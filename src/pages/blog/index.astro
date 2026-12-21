@@ -33,6 +33,11 @@ const intro = 'Original posts published here on AI evaluation and applied machin
 </Base>
 
 <style>
+.article-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:.85rem; }
+.article-list li { padding:1rem; border:1px solid var(--rule); border-top:3px solid var(--accent); border-radius:6px; }
+.article-list h3 { font-size:clamp(1.15rem,2vw,1.45rem); overflow-wrap:anywhere; }
+@media(max-width:680px) { .article-list { grid-template-columns:1fr; gap:.65rem; } }
+
 .blog-links { display:flex; flex-wrap:wrap; gap:0 1rem; margin-top:1rem; }
 .blog-links a { min-height:44px; display:inline-flex; align-items:center; }
 </style>

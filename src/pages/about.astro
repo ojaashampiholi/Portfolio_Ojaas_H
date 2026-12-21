@@ -16,7 +16,7 @@ import {sitePath} from '../data/paths';
   </nav>
 </PortfolioPageHeading>
 <section class="section"><div class="section-heading"><h2>Experience</h2></div><div class="timeline"><div class="date">JAN 2023 — PRESENT</div><div><h3>Samsung Electronics America</h3><p><strong>Data Scientist, Customer Intelligence</strong></p><p>I own the data science roadmap for Samsung’s TV customer engagement work. I lead a team across audience segmentation, product recommendations, and production ML, and help analysts and engineers develop through regular feedback and technical reviews.</p></div></div><div class="timeline"><div class="date">JUN 2021 — JAN 2023</div><div><h3>Amazon</h3><p><strong>Software Development Engineer, Payments ML</strong></p><p>Payment ranking, ML observability, and data compliance workflows. Mentored engineers contributing to ML systems.</p></div></div><div class="timeline"><div class="date">2020 — 2021</div><div><h3>Teaching and applied data science</h3><p>Graduate teaching assistant at Indiana University Bloomington, including graduate-level Data Visualization. Data science internship at TechPoint on regional COVID-19 forecasting.</p></div></div></section>
-<section class="section"><h2>Education</h2><h3 style="margin-top:22px">MS, Data Science</h3><p>Indiana University Bloomington · 2019–2021</p><h3 style="margin-top:28px">BE, Electronics and Telecommunications</h3><p>University of Mumbai · 2015–2019</p></section>
+<section class="section"><h2>Education</h2><div class="education-grid"><article><h3>MS, Data Science</h3><p>Indiana University Bloomington · 2019–2021</p></article><article><h3>BE, Electronics and Telecommunications</h3><p>University of Mumbai · 2015–2019</p></article></div></section>
 <section class="section"><h2>Outside the job</h2><p style="margin-top:18px">Raspberry Pi projects, football, pickleball, and poetry in English and Hindi.</p></section>
 <Elsewhere/>
 <Contact/>
@@ -25,6 +25,12 @@ import {sitePath} from '../data/paths';
 
 
 <style>
+.education-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:.8rem; }
+.education-grid article { min-width:0; padding:.9rem; background:var(--wash); border:1px solid var(--rule); border-radius:6px; }
+.education-grid h3 { font-size:1.22rem; margin-bottom:.25rem; overflow-wrap:anywhere; }
+.timeline p { max-width:72ch; }
+@media(max-width:680px) { .education-grid { grid-template-columns:1fr; gap:.6rem; } }
+
 .about-links { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:.85rem; }
 .about-links a { color:var(--accent); display:inline-flex; align-items:center; padding:.45rem .78rem; min-height:44px; border:1px solid var(--accent); }
 </style>
