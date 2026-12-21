@@ -1,35 +1,52 @@
-# Ojaas portfolio — local trial
+# Ojaas Hampiholi · Portfolio
 
-Astro 7, TypeScript, native CSS, static HTML. Requires Node compatible with Astro 7 and Python 3. No client framework or database.
+[Live portfolio](https://ojaashampiholi.github.io/Portfolio_Ojaas_H/) · [Industry](https://ojaashampiholi.github.io/Portfolio_Ojaas_H/work/#industry) · [Research](https://ojaashampiholi.github.io/Portfolio_Ojaas_H/research/) · [Writing](https://ojaashampiholi.github.io/Portfolio_Ojaas_H/writing/)
 
-## Run
+An Astro site for Ojaas’s applied ML leadership, independent research on AI evaluation, and writing. It builds to static HTML with TypeScript and CSS, with no client framework or database.
 
-- `npm install`
-- `npm run dev` — local preview at http://localhost:4321
-- `npm run check`
-- `npm run build` — refresh public writing, then generate static output
-- `npm run verify` — validate generated HTML, links, schema, feeds, and index policy
-- `python3 scripts/test-writing.py` — date boundaries and safe importer behavior
-- `python3 scripts/test-publishing.py` — temporary published/future post fixtures, then restore clean trial build
+## Local development
 
-## Authoring
+Use Node.js 22.12+ (the Pages workflow uses Node 22) and Python 3.
 
-Profile and project content: `src/data/profile.ts`. Add original portfolio blog posts as Markdown under `src/content/writing/`. Published posts appear at `/blog/<slug>/`, on the blog index and in RSS. Put an image alongside its Markdown file and link to it with a relative path. The collection validates title, description, publication date, optional update date, tags, and draft state. Posts default to drafts; both drafts and future-dated posts are excluded from pages, sitemap, and RSS. The first-post file is a hidden template, not an article attributed to Ojaas.
+```sh
+npm ci
+npm run dev
+```
 
-For new posts, start with one reader question and an accurate title and description. Use `seoTitle` only when a concise search title is helpful; the template adds Ojaas Hampiholi to the page title and handles the byline. Optional `format` is Benchmark replay, Experiment, Field note, or Case study. Add an optional `takeaway` (up to 280 characters) for a plain-English finding or conclusion on the post and its Blog card. Preserve uncertainty and limitations in the takeaway. Add `updated` only for a substantive revision. Use `shareImage: { src: ./figure.webp, alt: "Description of the figure" }` for a relevant share preview, and `next: { label: "Read the related study", path: /research/#proposed-study }` for one useful internal next step. Keep drafts and unpublished materials out of public links.
+The development server opens at `http://localhost:4321`. To check the static build without changing the committed writing snapshot:
 
-## Public writing and inferred themes
+```sh
+npm run check
+npx astro build
+npm run verify
+```
 
-`npm run refresh:writing` updates the public writing snapshot. GitHub Actions runs it weekly; the Pages build publishes the committed snapshot. Substack tries RSS first, then the publication's public archive data. If both fail, it keeps the last snapshot and merges any verified public stories listed in `src/data/substack-backup.json`. Only add an entry after checking its title, date and canonical link on the public archive; the backup does not mark a blocked source as fresh.
+`npm run build` runs the public-writing importer first through its `prebuild` hook; use `npx astro build` for a build from the existing snapshot. The HTML verifier checks internal links and anchors, metadata, schema, RSS, sitemap, and indexing rules. For importer or publishing changes, also run `python3 scripts/test-writing.py` and `python3 scripts/test-publishing.py`.
 
-The importer stores plain-text metadata and brief public excerpts in `src/data/public-writing.json`; no remote HTML executes. URLs are restricted to the supplied publication hosts. Tracking parameters are removed, repeated titles are deduplicated, future dates are excluded, and network failures retain the source's last successful snapshot with a visible stale-data notice.
+## Where to edit
 
-Current interests are a **rule-based inference prototype**, not an LLM service. Six transparent topic rules use titles, excerpts, source tags and known publication context over a rolling 60-day window. Each result links to evidence. The Substack fiction theme describes the publication; fictional events are not treated as biographical facts or personal beliefs. Topic rules can be expanded as the writing changes. Feed/archive availability bounds coverage; public availability is not proof of search-engine indexing.
+| Change | Source |
+| --- | --- |
+| Homepage and Industry/Research entry points | [Homepage](src/pages/index.astro), [path data](src/data/portfolio-paths.ts) |
+| Profile, professional evidence and case studies | [Profile data](src/data/profile.ts), [content sources](docs/CONTENT-SOURCES.md) |
+| Technical writing picks and the full archive | [Writing picks](src/data/writing-picks.ts), [Writing page](src/pages/writing/index.astro), [archive](src/pages/writing/archive.astro) |
+| Original portfolio posts and their images | [Writing collection](src/content/writing/) |
+| Global styles and layout | [Styles](src/styles/global.css), [base layout](src/layouts/Base.astro) |
 
-The homepage shows one latest article from each source; the writing hub shows three per source so daily astronomy notes do not displace technical work. Original-platform links remain external; the native RSS feed contains only original native posts.
+## Publishing a post
 
-## Public launch
+Add Markdown under `src/content/writing/` with an accurate `title`, `description`, and `published` date. Posts default to drafts: set `draft: false` only when the piece is approved. Drafts and future-dated posts are excluded from the built pages, sitemap, and native RSS. A future timestamp is a build-time filter, not a deployment scheduler. Because the repository is public, keep embargoed drafts out of Git until they can be public.
 
-This trial has not been deployed. It defaults to noindex and robots Disallow. Choose the final domain, then set `SITE_URL=https://your-domain` and `PUBLIC_INDEXABLE=true` when building. Public mode requires an explicit HTTPS origin. Serve `dist/` through a static host with directory-index support and a real 404 response using `404.html`. Test deployed headers, status codes, crawl access and performance before launch. Metadata and readable HTML support discovery; search or AI-answer inclusion cannot be guaranteed.
+Original posts appear at `/blog/<slug>/`. Use the author byline provided by the template; add an optional `seoTitle` only when it makes the search title clearer. Use `format` for Benchmark replay, Experiment, Field note, or Case study; `takeaway` for a plain-language finding with its limitations; and `updated` only for substantive changes. Keep article images alongside the Markdown. Optional `shareImage` needs meaningful alt text; `next` can point to one relevant internal page. See the [content schema](src/content.config.ts) for the exact fields.
 
-Raw résumé/profile PDFs and phone numbers are not included in public assets. Source-derived professional claims are tracked in ../docs/CONTENT-SOURCES.md.
+## External writing
+
+The homepage keeps a selected technical essay. The Writing page features native articles and points to a technical archive, with fiction and astronomy kept separate. External pieces link to their original platform; the site’s RSS feed includes only native posts.
+
+`npm run refresh:writing` updates the committed [public-writing snapshot](src/data/public-writing.json). The [refresh workflow](.github/workflows/refresh.yml) is scheduled for Sundays at 11:59 p.m. IST (18:29 UTC) and can also be run manually. If a source fails, the importer retains its last successful snapshot rather than dropping its entries. Substack tries RSS, then public archive data; [verified backup entries](src/data/substack-backup.json) can be merged without marking the source fresh.
+
+## Deployment and indexing
+
+[GitHub Pages](.github/workflows/deploy.yml) builds and verifies the committed snapshot on pushes to `master`. The refresh workflow calls the same deployment workflow when it commits a changed snapshot or résumé. Production uses `SITE_URL=https://ojaashampiholi.github.io`, `BASE_PATH=/Portfolio_Ojaas_H`, and `PUBLIC_INDEXABLE=true`. Preview builds are non-indexable by default. Production indexing requires an explicit HTTPS origin; crawl eligibility does not guarantee search placement.
+
+For background and implementation decisions, see [architecture](docs/ARCHITECTURE.md) and [search discovery](docs/SEARCH-DISCOVERY.md). The approved résumé is public; don’t put private source PDFs or other personal material in this repository.
