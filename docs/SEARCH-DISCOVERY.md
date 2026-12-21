@@ -14,7 +14,7 @@ Sitemap: <https://ojaashampiholi.github.io/Portfolio_Ojaas_H/sitemap.xml>
 - The live homepage returned HTTP 200 with `index, follow` and a self-referencing canonical. The [project sitemap](https://ojaashampiholi.github.io/Portfolio_Ojaas_H/sitemap.xml) returned HTTP 200 and contained 13 URLs.
 - The host-wide `/robots.txt` returned HTTP 404. The generated project-path `/Portfolio_Ojaas_H/robots.txt` returned 200, but is **not host-wide crawler policy**. Google checks robots rules at the [root of the host](https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt) and treats a missing root file as no robots restrictions. Submit the project sitemap directly through Search Console rather than relying on the project-path robots file for discovery.
 - The portfolio did not appear in the name-search results sampled. This does not establish index exclusion. Google-selected canonical, indexing reason, branded visibility and feature reporting remain unverified without the Search Console property.
-- The homepage has a named, task-specific description and a crawlable link to the native review-queue article in this proposed change. Preserve article canonicals and honest result caveats. The live homepage did not have an Open Graph image; a branded share image could improve link previews, but is not an indexing fix.
+- The live homepage has a named, task-specific description and a crawlable link to the native review-queue article. Preserve article canonicals and honest result caveats. The live homepage did not have an Open Graph image; a branded share image could improve link previews, but is not an indexing fix.
 
 ### Discovery priorities
 
@@ -38,3 +38,11 @@ Sitemap: <https://ojaashampiholi.github.io/Portfolio_Ojaas_H/sitemap.xml>
 - LinkedIn Featured and Medium author bio: check the signed-in profile before editing. Prefer one site link and retain the existing author identity. Do not infer a link is absent just because the public profile cannot be read.
 - The planned classifier-vs-ranker LinkedIn post has a natural destination: [the runnable queue example](https://ojaashampiholi.github.io/Portfolio_Ojaas_H/blog/auroc-vs-precision-at-k/). Keep the portfolio article canonical; don't republish the full article on another channel as part of this change.
 - Use one portfolio article a week as the baseline; publish up to three only when each adds distinct, verified work. Track publication and referral activity separately from branded search. Search Console does not measure social referrals.
+
+## Portfolio editorial cadence
+
+- Plan **one original portfolio post each week**. A second or third is optional when it answers a different reader question and has distinct evidence; do not publish filler to meet a count.
+- Alternate between **applied ML field notes** (a decision, a worked example, or an operational trade-off) and **research notes** (a reproduction, a proposed test, or an evidence update). Say which of those a post is. Keep Industry and Research represented over consecutive weeks.
+- For each post, use a descriptive title and a short answer at the top. State the evidence, the comparison or setup that makes it interpretable, and the main limitation. Link to at least one relevant portfolio case, study, or companion article when the relationship is useful to a reader.
+- Use social posts as selective distribution: share one useful finding with a link to the original; do not merely post announcements or duplicate complete articles on multiple platforms. Track search impressions and clicks separately from referred visits; missing access or data is **unknown**, not zero.
+- Keep unpublished copy out of this public repository. Confirm publication approval and the date before making the draft public, then verify the live URL, author, canonical, RSS, and sitemap after deployment. The external writing refresh imports material already published elsewhere; it does not publish native blog posts.
