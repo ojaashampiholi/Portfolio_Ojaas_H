@@ -23,7 +23,10 @@ class Page(HTMLParser):
  def handle_endtag(self,tag):
   if tag=='script' and self.script:self.schemas.append(json.loads(self.buffer));self.script=False
   if tag=='title':self.in_title=False
-pages={p:Page(p.read_text()) for p in root.rglob('*.html')}
+verification_name='googleb7c7cbc57b645daa.html'
+verification_file=root/verification_name
+assert verification_file.read_bytes()==(Path('public')/verification_name).read_bytes(), 'Google verification file must be published unchanged'
+pages={p:Page(p.read_text()) for p in root.rglob('*.html') if p!=verification_file}
 assert len(pages)>=9
 assert len({p.title for p in pages.values()})==len(pages)
 assert len({p.meta['description'] for p in pages.values()})==len(pages)
@@ -32,6 +35,9 @@ origin=os.getenv('SITE_URL','http://localhost:4321').rstrip('/')
 base=os.getenv('BASE_PATH','/').rstrip('/')
 assert base+'/resume.pdf' in pages[root/'about/index.html'].links, 'About must render a résumé link'
 home=pages[root/'index.html']
+verify_tag='google-site-verification'
+assert bool(home.meta.get(verify_tag))==public, 'Google verification tag must be present only on the public homepage'
+assert all(verify_tag not in p.meta for p in pages.values() if p is not home)
 assert base+'/work/#industry' in home.links and base+'/research/' in home.links, 'Homepage must link to both paths'
 industry=pages[root/'work/index.html']
 assert base+'/resume.pdf' in industry.links and 'industry-cases' in industry.ids, 'Industry must retain its résumé and cases'
