@@ -7,7 +7,7 @@ published: 2026-12-13T01:18:19+05:30
 draft: false
 tags: [LLM evaluation, Annotation disagreement, Benchmark reproduction]
 format: Benchmark replay
-takeaway: "At the same review budget, judge disagreement left fewer benchmark errors unreviewed than averaging. The difference was inconclusive, and GPT-4 alone still did better."
+takeaway: "At a 20% review budget, adding judge disagreement left 29 benchmark errors unreviewed, versus 36 for averaging and 27 for GPT-4 alone. The improvement over averaging was inconclusive. This archived-score replay did not test how many mistakes a human reviewer would fix."
 shareImage:
   src: ./varierr-review-chart.webp
   alt: "Errors left unreviewed at the same review budget: 46 for GPT-3.5, 36 for the mean, 29 for mean plus gap, and 27 for GPT-4."

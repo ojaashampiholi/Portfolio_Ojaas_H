@@ -2,7 +2,7 @@
 title: "The Best Model on Paper Can Build the Wrong Review Queue"
 seoTitle: "AUROC vs. Precision at K for ML Review Queues"
 description: "A 10-alert example shows why the model with higher AUROC can be worse at the top of a review queue, and how to evaluate it at the team’s actual capacity."
-takeaway: "When a team can review only two cases, a better overall ranking can still put the wrong cases first."
+takeaway: "Use precision at K when a team can act on only its first K alerts, and AUROC to assess ranking across the whole list. In this worked example, Model B puts two real issues in the first two slots and Model A puts none. That does not tell us whether reviewers resolve those issues."
 published: 2026-12-20T23:42:08+05:30
 draft: false
 tags: [ML evaluation, AUROC, Precision at K, Ranking]
