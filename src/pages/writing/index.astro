@@ -50,7 +50,7 @@ const recent = writing.filter(post => !featuredPaths.has(post.href)).slice(0, 3)
 </Base>
 
 <style>
-.reading-guide { max-width:52rem; }
+.reading-guide { min-width:0; }
 .writing-jumps { display:flex; flex-wrap:wrap; gap:0 .7rem; margin:-.25rem 0 .85rem; }
 .writing-jumps a,.guide-link { display:inline-flex; min-height:44px; align-items:center; color:var(--accent); text-underline-offset:.15em; }
 .guide-section { border-top:1px solid var(--rule); margin-top:1.15rem; padding-top:.9rem; }

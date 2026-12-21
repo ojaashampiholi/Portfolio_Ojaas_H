@@ -13,5 +13,6 @@ const { title, intro } = Astro.props;
     padding-block: clamp(1.5rem,4vw,3.3rem) clamp(1rem,3vw,2rem);
   }
   h1 { font-size: clamp(2.7rem,5.5vw,4.35rem); }
+  @media (max-width:600px) { .portfolio-heading { padding-block:1.15rem .85rem; } h1 { font-size:clamp(2.2rem,9.8vw,2.8rem); overflow-wrap:anywhere; } }
   p { margin-top: .65rem; color: var(--muted); max-width: 64ch; }
 </style>

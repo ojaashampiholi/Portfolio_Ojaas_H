@@ -13,6 +13,7 @@ const independent = projects.filter(project=>project.workplace==='Independent ex
 <PortfolioPageHeading title="Industry" intro="I lead applied ML for Samsung’s TV customer engagement, from choosing what to build to deciding when it’s ready to roll out. Previously, I worked on real-time payment ranking at Amazon." />
 <section id="industry" class="industry-landing" tabindex="-1" aria-labelledby="industry-heading">
 <div class="industry-heading"><h2 id="industry-heading">Team leadership and delivery</h2></div>
+<div class="leadership-grid">
 <div class="role-fit">
   <p class="eyebrow">Roles I’m looking for</p>
   <p>I’m interested in <strong>Applied ML Manager</strong> and <strong>Data Science Manager</strong> roles where I can develop a team and stay close to technical decisions.</p>
@@ -26,6 +27,7 @@ const independent = projects.filter(project=>project.workplace==='Independent ex
   <li><strong>What teammates own:</strong> On support automation, teammates owned individual components. I was accountable for how those pieces worked together, for delivery from development through deployment, and for reporting progress to leadership.</li>
   <li><strong>How I develop the team:</strong> I coach analysts and engineers through regular feedback and technical reviews. The example below shows what that looked like for one analyst.</li>
 </ul>
+</div>
 </section>
 <section id="people-leadership" class="section" tabindex="-1" aria-labelledby="leadership-heading"><h2 id="leadership-heading">People leadership</h2>
 <article class="coaching-example" aria-labelledby="coaching-example">
@@ -35,15 +37,25 @@ const independent = projects.filter(project=>project.workplace==='Independent ex
 <section class="section industry-cases" aria-labelledby="industry-cases">
 <h2 id="industry-cases">Selected industry work</h2>
 <p>For a worked example of choosing a ranking metric at a fixed review capacity, read <a href={sitePath(reviewQueue.path)}>{reviewQueue.title}</a>.</p>
+<div class="case-tiles">
 {roles.map(role=><section class="section work-group"><p class="eyebrow">{role.hat}</p><h3>{role.workplace}</h3><p class="role-line">{role.roleTitle} · {role.tenure}</p><article class="work-row"><h4><a href={sitePath(`/work/${role.slug}/`)}>{role.slug === 'customer-intelligence' ? 'Samsung TV recommendations and audience segmentation' : 'Amazon checkout payment ranking'}</a></h4><p>{role.summary}</p></article></section>)}
+</div>
 </section>
-<section class="section work-group"><h2>Independent exploration projects</h2><p class="role-line">My own projects, separate from Samsung and Amazon.</p>{independent.map(project=><article class="work-row"><p class="eyebrow">{project.hat}</p><h3><a href={sitePath(`/work/${project.slug}/`)}>{project.name}</a></h3><p>{project.summary}</p></article>)}</section>
+<section class="section work-group"><h2>Independent exploration projects</h2><p class="role-line">My own projects, separate from Samsung and Amazon.</p><div class="case-tiles">{independent.map(project=><article class="work-row"><p class="eyebrow">{project.hat}</p><h3><a href={sitePath(`/work/${project.slug}/`)}>{project.name}</a></h3><p>{project.summary}</p></article>)}</div></section>
 <SearchTerms/>
 </div>
 </Base>
 
 
 <style>
+.leadership-grid { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); align-items:start; gap:clamp(.7rem,2.5vw,1.6rem); margin-top:.4rem; }
+.leadership-grid .role-fit,.leadership-grid .leadership-scope { margin-top:0; }
+.case-tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:.75rem; }
+.case-tiles > .section,.case-tiles > .work-row { min-width:0; padding:1rem; border:1px solid var(--rule); border-radius:6px; }
+.case-tiles .work-row { padding-bottom:0; }
+#people-leadership > p { max-width:70ch; }
+@media (max-width:700px) { .leadership-grid,.case-tiles { grid-template-columns:1fr; gap:.6rem; } }
+
 .role-fit { max-width: 70ch; margin: .35rem 0 1rem; padding: .9rem 1rem .25rem; background: var(--wash); border-left: 3px solid var(--accent); }
 .role-fit .eyebrow { margin-bottom: .25rem; color: var(--muted); }
 .industry-actions { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: .15rem 0 0; }

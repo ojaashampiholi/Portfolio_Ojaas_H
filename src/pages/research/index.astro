@@ -12,8 +12,20 @@ import {sitePath} from '../../data/paths';
     <section id="research-brief" class="research-block start-here" aria-labelledby="selected-heading">
       <p class="eyebrow">Completed · Archived-score replay</p>
       <h2 id="selected-heading">What the VariErr replay found</h2>
-      <p>At the same review budget (about 20%), each rule left <strong>281 labels unchecked</strong>. Of those, averaging left <strong>36</strong> benchmark errors, adding disagreement left <strong>29</strong>, and GPT-4 alone left <strong>27</strong>. The difference against averaging was inconclusive.</p>
-      <p class="evidence-type">Independent replay using published annotations and archived judge scores. No new model calls.</p>
+      <div class="replay-summary">
+        <div>
+          <p>At the same review budget (about 20%), each rule left <strong>281 labels unchecked</strong>. Adding disagreement left fewer benchmark errors than averaging, but that difference was inconclusive. GPT-4 alone left the fewest of these three.</p>
+          <p class="evidence-type">Independent replay using published annotations and archived judge scores. No new model calls.</p>
+        </div>
+        <aside class="replay-counts" aria-label="Benchmark errors left unreviewed by rule">
+          <p class="eyebrow">Errors left unreviewed</p>
+          <dl>
+            <div><dt>Mean score</dt><dd>36</dd></div>
+            <div><dt>Mean + disagreement</dt><dd>29</dd></div>
+            <div><dt>GPT-4 alone</dt><dd>27</dd></div>
+          </dl>
+        </aside>
+      </div>
       <nav class="research-links" aria-label="Replay and follow-up study">
         <a class="text-link" href={sitePath(varierr.path)}>Read the VariErr replay</a>
         <a class="text-link" href={`${sitePath(varierr.path)}#data-methods-and-reproduction`}>See the replay’s data and methods</a>
@@ -28,6 +40,7 @@ import {sitePath} from '../../data/paths';
       </details>
     </section>
 
+    <div class="research-pair">
     <section id="research-direction" class="research-block" aria-labelledby="direction-heading">
       <h2 id="direction-heading">What I want to research</h2>
       <p>I want to distinguish three cases: a judge changes its verdict on a rerun, people reasonably disagree, or several judges agree on the same mistake. I’d start with individual answers and human votes, then test when to check evidence, consult another model, or ask a person. Later, I’d study how errors carry forward in multi-step AI agents.</p>
@@ -55,6 +68,8 @@ import {sitePath} from '../../data/paths';
       </details>
     </section>
 
+    </div>
+    <div class="research-pair">
     <section id="current-work" class="research-block" aria-labelledby="pilot-heading">
       <p class="eyebrow">In progress · Separate pilot</p>
       <h2 id="pilot-heading">Trying newer judges</h2>
@@ -67,17 +82,28 @@ import {sitePath} from '../../data/paths';
       <a class="text-link" href={`mailto:${profile.email}?subject=AI%20evaluation%20research`}>Discuss PhD supervision or collaboration</a>
       <p class="related"><strong>Related:</strong> <a href={sitePath(`/work/${litlens.slug}/`)}>LitLens, my research-reading tool</a> · <a href={evaluationEssay.url}>My Medium essay on production readiness</a> · <a href={sitePath('/blog/')}>Portfolio blog</a></p>
     </section>
+    </div>
   </div>
 </Base>
 
 <style>
   .research-page { padding-bottom:1.5rem; }
-  .research-block { max-width:72ch; padding:1.4rem 0; border-top:1px solid var(--rule); scroll-margin-top:1rem; }
+  .research-block { min-width:0; padding:1.25rem 0; border-top:1px solid var(--rule); scroll-margin-top:1rem; }
   .research-block h2 { font-family:Nunito,sans-serif; font-size:clamp(1.4rem,3vw,2rem); margin-bottom:.45rem; }
   .research-block p + p { margin-top:.65rem; }
   .research-block a { color:var(--accent); text-underline-offset:.15em; }
   .research-block > .text-link { display:inline-flex; align-items:center; min-height:44px; }
   .start-here { padding:clamp(.9rem,3vw,1.5rem); background:#eef0f7; border-top:3px solid var(--accent); margin-bottom:.9rem; }
+  .research-pair { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:clamp(1rem,3vw,2rem); }
+  .start-here .detail-content { max-width:76ch; }
+  .replay-summary { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:clamp(.65rem,2vw,1.4rem); }
+  .replay-counts { min-width:0; background:var(--paper); padding:.65rem .8rem; border:1px solid var(--rule); border-radius:5px; }
+  .replay-counts dl { margin:.2rem 0 0; }
+  .replay-counts dl div { display:flex; align-items:baseline; justify-content:space-between; gap:.55rem; padding:.18rem 0; }
+  .replay-counts dl div+div { border-top:1px solid var(--rule); }
+  .replay-counts dd { margin:0; font-weight:700; font-variant-numeric:tabular-nums; }
+  @media (max-width:700px) { .replay-summary { grid-template-columns:1fr; } }
+  @media (max-width:700px) { .research-pair { grid-template-columns:1fr; gap:0; } .research-block { padding-block:.9rem; } }
   .evidence-type { color:var(--muted); font-size:.91rem; }
   .start-here .eyebrow { margin-bottom:.35rem; }
   .research-links { display:flex; flex-wrap:wrap; gap:0 1rem; }

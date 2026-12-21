@@ -55,7 +55,7 @@ const industryCase=p.slug==='customer-intelligence'||p.slug==='payments-ml';
   </div>
 </div></Base>
 <style>
-.case-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(14rem,26%); gap:1.6rem clamp(1.6rem,5vw,4rem); padding-block:clamp(1.5rem,4vw,3.8rem) 3rem; align-items:start; }
+.case-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(14rem,30%); gap:1.35rem clamp(1.1rem,3vw,2.2rem); padding-block:clamp(1.5rem,4vw,3.8rem) 3rem; align-items:start; }
 .case-heading { grid-column:1; }
 .case-heading h1 { font-size:clamp(2.45rem,5.4vw,4.25rem); margin:.35rem 0 .7rem; line-height:1.04; }
 .case-kicker { font:400 .8rem/1.4 'Courier Prime',monospace; color:var(--accent); margin-top:1.25rem; }
@@ -72,7 +72,7 @@ const industryCase=p.slug==='customer-intelligence'||p.slug==='payments-ml';
 .case-context .role-facts div:first-child { border-top:0; }
 .case-context .role-facts dt { margin-bottom:.2rem; }
 .case-context .role-facts dd { font-size:.91rem; }
-.case-reading { max-width:65ch; grid-column:1; border-top:1px solid var(--rule); padding-top:1.1rem; }
+.case-reading { max-width:75ch; min-width:0; grid-column:1; border-top:1px solid var(--rule); padding-top:1.1rem; }
 .case-reading h2 { font:600 clamp(1.3rem,2.3vw,1.7rem)/1.2 Nunito,sans-serif; margin:1.1rem 0 .45rem; }
 .case-reading > h2:first-child { margin-top:0; }
 .case-reading li { margin-bottom:.35rem; line-height:1.48; }
@@ -81,5 +81,5 @@ const industryCase=p.slug==='customer-intelligence'||p.slug==='payments-ml';
 .case-next ul { padding-left:1.25rem; }
 .case-next a { display:inline-flex; align-items:center; min-height:44px; color:var(--accent); }
 .case-contact a { display:inline-flex; align-items:center; min-height:44px; margin-top:.8rem; color:var(--accent); }
-@media(max-width:720px) { .case-grid { grid-template-columns:1fr; gap:1rem; } .case-context { grid-column:1; grid-row:auto; margin:0; } .case-context { display:grid; grid-template-columns:minmax(0,1fr) minmax(3rem,5rem); align-items:center; gap:.62rem; } .case-context .role-facts { margin:0; } .case-context :global(.sketch) { max-width:100%; width:100%; margin:0; } }
+@media(max-width:720px) { .case-grid { grid-template-columns:1fr; gap:1rem; padding-block:1.15rem 1.6rem; } .case-heading h1 { font-size:clamp(2.1rem,9vw,3rem); overflow-wrap:anywhere; } .case-context { grid-column:1; grid-row:auto; margin:0; } .case-context { display:grid; grid-template-columns:minmax(0,1fr) minmax(3rem,5rem); align-items:center; gap:.62rem; } .case-context .role-facts { margin:0; } .case-context :global(.sketch) { max-width:100%; width:100%; margin:0; } }
 </style>
