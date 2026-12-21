@@ -2,83 +2,112 @@
 import Base from '../layouts/Base.astro';
 import { industryHref, researchHref, varierr } from '../data/portfolio-paths';
 import SelectedWriting from '../components/SelectedWriting.astro';
-import {profile} from '../data/profile';
-import {sitePath} from '../data/paths';
+import { profile } from '../data/profile';
+import { sitePath } from '../data/paths';
 const samsungDecision = sitePath('/work/customer-intelligence/') + '#retailer-segmentation';
 const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeURIComponent(subject)}`;
 ---
 <Base title={profile.headline} description={profile.intro}>
-<div class="wrap">
-<section class="hero path-hero">
-  <p class="eyebrow">Data Scientist at Samsung · Previously Amazon</p>
-  <h1>I study when AI judgments can be trusted</h1>
-  <p class="intro">At Samsung, I lead applied ML work and coach analysts and engineers. We help decide what to recommend to TV customers. At Amazon, I built models that rank payment options at checkout.</p>
-</section>
-<nav class="path-jumps" aria-label="Explore the portfolio">
-  <a href="#industry">Industry <span aria-hidden="true">↓</span></a><a href="#research">Research <span aria-hidden="true">↓</span></a>
-</nav>
-<div class="portfolio-paths">
-  <section id="industry" class="portfolio-path industry" aria-labelledby="industry-title" tabindex="-1">
-    <h2 id="industry-title">Industry</h2>
-    <p class="path-intro">I own the applied ML roadmap for Samsung TV customer engagement and coach analysts and engineers. I’m looking for Applied ML Manager or Data Science Manager roles.</p>
-    <article class="path-entry">
-      <p class="path-label">Samsung · Customer segmentation</p>
-      <h3><a href={samsungDecision}>When the simpler approach beat my first design</a></h3>
-      <p>I changed how we grouped customers after a simpler baseline won. The new groups beat both earlier approaches in historical and live tests.</p>
-    </article>
-    <div class="path-actions">
-      <a class="path-link path-explore" href={industryHref}>Leadership scope and résumé</a>
-      <a class="path-link" href={contact('Industry: Applied ML or Data Science management role')}>Discuss a management role</a>
+  <div class="wrap portfolio-home">
+    <section class="path-hero" aria-labelledby="home-title">
+      <p class="home-kicker">Data Scientist at Samsung · Previously Amazon</p>
+      <h1 id="home-title">I study when AI judgments can be trusted.</h1>
+      <p class="home-intro">I lead applied machine learning work for Samsung TV. In my independent research, I study when AI judgments need a second look.</p>
+    </section>
+
+    <nav class="path-jumps" aria-label="Jump to a portfolio path">
+      <a href="#industry">Industry <span aria-hidden="true">↓</span></a>
+      <a href="#research">Research <span aria-hidden="true">↓</span></a>
+    </nav>
+
+    <div class="portfolio-paths">
+      <section id="industry" class="portfolio-path" aria-labelledby="industry-title" tabindex="-1">
+        <div class="path-heading">
+          <p class="home-kicker">Industry</p>
+          <h2 id="industry-title">Lead applied ML teams</h2>
+        </div>
+        <div class="path-summary">
+          <p>I own the Samsung TV customer engagement ML roadmap and coach analysts and engineers. I’m targeting Applied ML Manager and Data Science Manager roles.</p>
+          <a class="path-primary" href={industryHref}>Leadership scope and résumé <span aria-hidden="true">↗</span></a>
+        </div>
+        <article class="path-entry">
+          <p class="home-kicker">Samsung · Delivery example</p>
+          <h3><a href={samsungDecision}>When the simpler approach beat my first design</a></h3>
+          <p>I changed how we grouped customers. The new groups beat both earlier approaches in historical and live tests.</p>
+        </article>
+        <a class="path-contact" href={contact('Industry: Applied ML or Data Science management role')}>Discuss a management role</a>
+      </section>
+
+      <section id="research" class="portfolio-path" aria-labelledby="research-title" tabindex="-1">
+        <div class="path-heading">
+          <p class="home-kicker">Research</p>
+          <h2 id="research-title">Know when to double-check AI</h2>
+        </div>
+        <div class="path-summary">
+          <p>When review time is limited, which AI decisions should a person check? I study how evaluator disagreement can help make that call.</p>
+          <a class="path-primary" href={researchHref}>Research question and methods <span aria-hidden="true">↗</span></a>
+        </div>
+        <article class="path-entry">
+          <p class="home-kicker">VariErr · Independent benchmark replay</p>
+          <h3><a href={sitePath(varierr.path)}>Does disagreement help find more mistakes?</a></h3>
+          <p>Using disagreement to prioritize review left fewer errors than averaging two judges, but the result was inconclusive. GPT-4 alone left fewer still.</p>
+        </article>
+        <a class="path-contact" href={contact('Research: PhD supervision or AI evaluation collaboration')}>Discuss research</a>
+      </section>
     </div>
-  </section>
-  <section id="research" class="portfolio-path research" aria-labelledby="research-title" tabindex="-1">
-    <h2 id="research-title">Research</h2>
-    <p class="path-intro">When should a person double-check an AI decision? I study which cases to send for review when there isn’t time to check them all.</p>
-    <article class="path-entry">
-      <p class="path-label">Independent benchmark replay</p>
-      <h3><a href={sitePath(varierr.path)}>Does disagreement help find more mistakes?</a></h3>
-      <p>In the VariErr benchmark, looking at disagreement missed fewer errors than averaging two judges. The difference was inconclusive, and GPT-4 alone missed fewer still.</p>
-    </article>
-    <div class="path-actions">
-      <a class="path-link path-explore" href={researchHref}>Research question and methods</a>
-      <a class="path-link" href={contact('Research: PhD supervision or AI evaluation collaboration')}>Discuss research</a>
-    </div>
-  </section>
-</div>
-<p class="speaking-link"><a class="path-link" href={`${sitePath('/about/')}#contact-title`}>Speaking topics and invitations</a><span> Panels, talks, and university sessions</span></p>
-<SelectedWriting compact />
-</div>
+
+    <p class="speaking-link"><a href={`${sitePath('/about/')}#contact-title`}>Speaking topics and invitations</a><span>Panels, talks, and university sessions</span></p>
+    <SelectedWriting compact />
+  </div>
 </Base>
 
-
 <style>
-.path-hero { max-width: 48rem; padding: clamp(1.8rem,4.8vw,4.25rem) 0 0; margin-bottom: clamp(1.4rem,3vw,2.35rem); }
-.path-hero h1 { font-size: clamp(2.4rem,5.8vw,4.55rem); line-height: 1.04; }
-.path-intro { margin: -.38rem 0 1rem; color: var(--muted); }
-.path-hero .eyebrow { color: var(--muted); }
-.path-hero .intro { margin-top: .65rem; max-width: 62ch; }
-.portfolio-paths { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.75rem,2vw,1.55rem); margin: 0 0 2.6rem; align-items: stretch; }
-.portfolio-path { --path-fill: #eff3ef; background: var(--path-fill); border: 1px solid var(--rule); border-top: 3px solid var(--accent); padding: clamp(.78rem,2.8vw,1.65rem); display:grid; grid-template-rows:auto auto 1fr auto; min-width:0; scroll-margin-top:1rem; }
-.research { --path-fill: #eef0f7; }
-.portfolio-path:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
-.portfolio-path h2 { font: 600 clamp(1.45rem,2.85vw,2.15rem)/1.1 Nunito,sans-serif; margin: 0 0 .78rem; }
-.path-label { color: var(--muted); text-transform:uppercase; letter-spacing:.06em; font: 400 .76rem/1.4 'Courier Prime',monospace; }
-.path-entry h3 { font: 600 clamp(1.08rem,1.7vw,1.36rem)/1.25 Nunito,sans-serif; margin:.25rem 0 .32rem; }
-.path-entry h3 a { text-decoration-thickness:1px; text-underline-offset:3px; }
-.path-entry > p:not(.path-label) { font-size:.92rem; line-height:1.5; color:var(--muted); }
-.path-actions { display:flex; flex-wrap:wrap; gap:0 .85rem; align-items:center; margin-top:.5rem; }
-.path-link { color:var(--accent); display:inline-flex; align-items:center; min-height:44px; text-underline-offset:.16em; }
-.path-explore { font-weight:700; }
-.speaking-link { display:flex; align-items:center; flex-wrap:wrap; column-gap:.6rem; margin:-1.7rem 0 1.4rem; color:var(--muted); font-size:.92rem; }
-.path-jumps { display:none; }
-@media (max-width:660px) {
-  .path-hero { margin-bottom:1.05rem; }
-  .portfolio-paths { grid-template-columns: 1fr; }
-  .path-jumps { display:grid; grid-template-columns:1fr 1fr; gap:.55rem; margin:0 0 .95rem; }
-  .path-jumps a { display:flex; align-items:center; justify-content:center; gap:.3rem; min-height:44px; border:1px solid var(--accent); color:var(--accent); font-weight:600; }
-}
-@media (prefers-color-scheme:dark) {
-  .industry { --path-fill:#26312d; }
-  .research { --path-fill:#2a2d3d; }
-}
+  .portfolio-home {
+    --home-ink: #182722;
+    --home-muted: #4a5b53;
+    --home-line: #cad1c7;
+    --home-teal: #174c45;
+    --home-panel: #fdfcf8;
+    max-width: 1192px;
+  }
+  :global(html:has(.portfolio-home)) { background: #f8f6ef; }
+  .path-hero { padding: clamp(1.45rem, 3.5vw, 2.55rem) 0 clamp(1rem, 2.5vw, 1.72rem); }
+  .home-kicker { color: var(--home-teal); font: 700 .71rem/1.45 "Source Sans 3", Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+  .path-hero h1 {
+    color: var(--home-ink); font: 500 clamp(2.35rem, 5.3vw, 4.12rem)/.99 Georgia, serif;
+    letter-spacing: -.048em; max-width: 22ch; margin: .68rem 0 .78rem;
+  }
+  .home-intro { color: var(--home-muted); font-size: 1rem; line-height: 1.47; max-width: 67ch; }
+  .portfolio-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.05rem; }
+  .portfolio-path {
+    display: grid; grid-row: span 4; grid-template-rows: subgrid; gap: .35rem; min-width: 0;
+    border: 1px solid var(--home-line); border-top: 3px solid var(--home-teal); border-radius: 6px;
+    padding: clamp(.9rem, 2vw, 1.43rem); background: var(--home-panel); color: var(--home-ink); scroll-margin-top: 1rem;
+  }
+  .portfolio-path:focus-visible, .path-jumps a:focus-visible { outline: 3px solid var(--home-teal); outline-offset: 4px; }
+  .path-heading h2 { font: 500 clamp(1.55rem, 2.5vw, 1.95rem)/1.08 Georgia, serif; letter-spacing: -.035em; margin-top: .45rem; }
+  .path-summary { display: flex; flex-direction: column; }
+  .path-summary > p, .path-entry > p:last-child { color: var(--home-muted); font-size: .96rem; line-height: 1.48; }
+  .path-primary, .path-contact, .speaking-link a { color: var(--home-teal); text-underline-offset: .19em; }
+  .path-primary { display: flex; align-items: center; gap: .45em; min-height: 44px; width: fit-content; max-width: 100%; margin-top: auto; padding: .38rem 0; font-weight: 700; }
+  .path-entry { border-top: 1px solid var(--home-line); padding-top: .66rem; }
+  .path-entry h3 { font: 700 .98rem/1.28 "Source Sans 3", Arial, sans-serif; letter-spacing: 0; margin: .23rem 0; }
+  .path-entry h3 a { color: var(--home-teal); text-decoration-thickness: 1px; text-underline-offset: .19em; }
+  .path-entry > p:last-child { font-size: .88rem; }
+  .path-contact { align-self: end; display: inline-flex; align-items: center; justify-self: start; font-size: .87rem; min-height: 44px; }
+  .speaking-link { border-top: 1px solid var(--home-line); margin: 1.42rem 0 .55rem; padding-top: .26rem; display: flex; flex-wrap: wrap; align-items: center; column-gap: .7rem; color: var(--home-muted); font-size: .9rem; }
+  .speaking-link a { display: inline-flex; align-items: center; min-height: 44px; }
+  .path-jumps { display: none; }
+  @media (max-width: 680px) {
+    .path-hero h1 { max-width: 18ch; }
+    .home-intro { font-size: .94rem; }
+    .path-jumps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .48rem; margin-bottom: .85rem; }
+    .path-jumps a { display: flex; align-items: center; justify-content: center; min-height: 44px; gap: .3rem; border: 1px solid var(--home-teal); border-radius: 4px; color: var(--home-teal); font-size: .92rem; font-weight: 700; text-decoration: none; }
+    .portfolio-paths { grid-template-columns: 1fr; gap: .75rem; }
+    .portfolio-path { grid-row: auto; grid-template-rows: auto; }
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(html:has(.portfolio-home)) { background: var(--paper); }
+    .portfolio-home { --home-ink: #f4efe6; --home-muted: #c9bfb2; --home-line: #514b40; --home-teal: #a1dbd0; --home-panel: #262219; }
+  }
 </style>
