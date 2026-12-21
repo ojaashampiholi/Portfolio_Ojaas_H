@@ -4,10 +4,11 @@ import { industryHref, researchHref, varierr } from '../data/portfolio-paths';
 import SelectedWriting from '../components/SelectedWriting.astro';
 import { profile } from '../data/profile';
 import { sitePath } from '../data/paths';
+const homeDescription = 'Ojaas Hampiholi leads applied machine learning work for Samsung TV and independently studies AI evaluation, judge disagreement, and when decisions need human review.';
 const samsungDecision = sitePath('/work/customer-intelligence/') + '#retailer-segmentation';
 const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeURIComponent(subject)}`;
 ---
-<Base title={profile.headline} description={profile.intro}>
+<Base title={profile.headline} description={homeDescription}>
   <div class="wrap portfolio-home">
     <section class="path-hero" aria-labelledby="home-title">
       <p class="home-kicker">Data Scientist at Samsung · Previously Amazon</p>
@@ -68,7 +69,6 @@ const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeUR
     --home-line: #cad1c7;
     --home-teal: #174c45;
     --home-panel: #fdfcf8;
-    max-width: 1192px;
   }
   :global(html:has(.portfolio-home)) { background: #f8f6ef; }
   .path-hero { padding: clamp(1.45rem, 3.5vw, 2.55rem) 0 clamp(1rem, 2.5vw, 1.72rem); }
@@ -99,12 +99,15 @@ const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeUR
   .speaking-link a { display: inline-flex; align-items: center; min-height: 44px; }
   .path-jumps { display: none; }
   @media (max-width: 680px) {
-    .path-hero h1 { max-width: 18ch; }
+    .portfolio-home { padding-inline: clamp(16px, 4.6vw, 24px); }
+    .path-hero { padding-top: 1.05rem; }
+    .path-hero h1 { max-width: 18ch; font-size: clamp(2rem, 9.8vw, 2.5rem); margin-block: .48rem .58rem; }
     .home-intro { font-size: .94rem; }
     .path-jumps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .48rem; margin-bottom: .85rem; }
     .path-jumps a { display: flex; align-items: center; justify-content: center; min-height: 44px; gap: .3rem; border: 1px solid var(--home-teal); border-radius: 4px; color: var(--home-teal); font-size: .92rem; font-weight: 700; text-decoration: none; }
     .portfolio-paths { grid-template-columns: 1fr; gap: .75rem; }
-    .portfolio-path { grid-row: auto; grid-template-rows: auto; }
+    .portfolio-path { grid-row: auto; grid-template-rows: auto; padding: .86rem; }
+    .speaking-link { margin-top: 1.1rem; }
   }
   @media (prefers-color-scheme: dark) {
     :global(html:has(.portfolio-home)) { background: var(--paper); }

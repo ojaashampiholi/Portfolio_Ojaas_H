@@ -1,16 +1,30 @@
 ---
 import { sitePath } from '../data/paths';
 import { benchmarkEssay } from '../data/writing-picks';
+import { reviewQueue } from '../data/portfolio-paths';
+import { publishedPosts } from '../data/posts';
 import { featuredWriting, type WritingRow } from '../data/technical-writing';
 interface Props { compact?: boolean; writing?: WritingRow[] }
 const { compact = false, writing = [] } = Astro.props;
-// Preserve the existing homepage essay; the Writing page shows the two native samples.
-const entries = compact ? [{
-  ...benchmarkEssay,
-  label: 'Medium · Technical essay',
-  summary: 'Four studies show how the pass rule, baseline, audit context, or reference can change what a benchmark result means.',
-  newest: false,
-}] : featuredWriting.flatMap(pick => {
+// Homepage picks are editorial, not the latest updates from the rolling feed.
+const queuePost = compact
+  ? (await publishedPosts()).find(post => `/blog/${post.id}/` === reviewQueue.path)
+  : undefined;
+const entries = compact ? [
+  ...(queuePost ? [{
+    title: queuePost.data.title,
+    href: sitePath(reviewQueue.path),
+    label: 'Applied ML · Portfolio worked example',
+    summary: 'With time to investigate only two of ten alerts, a model with a stronger overall score can still send the wrong cases to review.',
+    newest: false,
+  }] : []),
+  {
+    ...benchmarkEssay,
+    label: 'AI evaluation · Medium essay',
+    summary: 'Four studies show how the pass rule, baseline, audit context, or reference can change what a benchmark result means.',
+    newest: false,
+  },
+] : featuredWriting.flatMap(pick => {
   const href = sitePath(pick.path);
   const row = writing.find(post => post.source === 'Portfolio blog' && post.href === href);
   return row ? [{ ...row, label: pick.kind, summary: pick.summary, newest: writing[0]?.href === row.href }] : [];
@@ -42,6 +56,12 @@ const entries = compact ? [{
   article p:not(.eyebrow) { color: var(--muted); font-size: .93rem; }
   a { color: var(--accent); text-underline-offset: .15em; }
   .all-writing { display: inline-flex; align-items: center; min-height: 44px; }
-  .compact .selected-grid { grid-template-columns: minmax(0, 1fr); max-width: 72ch; }
+  .compact .selected-grid { gap: 1.05rem; }
+  .compact article { min-width: 0; background: var(--home-panel, var(--paper)); border-color: var(--home-line, var(--rule)); border-radius: 6px; }
+  .compact article a { color: var(--home-teal, var(--accent)); }
+  .compact article p:not(.eyebrow) { color: var(--home-muted, var(--muted)); line-height: 1.45; }
+  .compact .eyebrow { color: var(--home-teal, var(--accent)); }
+  .compact .eyebrow::before { content: none; }
   @media (max-width: 660px) { .selected-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 680px) { .compact .selected-grid { grid-template-columns: minmax(0, 1fr); gap: .75rem; } }
 </style>
