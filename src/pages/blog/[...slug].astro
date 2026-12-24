@@ -14,6 +14,10 @@ const {post} = Astro.props;
 const {Content,headings} = await render(post);
 const contents = headings.filter(heading => heading.depth === 2);
 const data = post.data;
+const selfPath = `/blog/${post.id}/`;
+const readingLinks = [data.next, ...data.related].filter(
+  (entry, index, list) => entry && entry.path !== selfPath && list.findIndex(item => item?.path === entry.path) === index
+).filter((entry): entry is NonNullable<typeof data.next> => Boolean(entry));
 const image = data.shareImage && await getImage({src:data.shareImage.src,width:1200,format:'jpg',quality:88});
 const shareImage = image && data.shareImage ? {url:new URL(image.src,Astro.site ?? Astro.url).href,alt:data.shareImage.alt} : undefined;
 const article = {
@@ -38,6 +42,9 @@ const article = {
         {data.updated&&data.updated>data.published&&<span>Updated <time datetime={data.updated.toISOString()}>{formatDate(data.updated)}</time></span>}
         <span>{readingMinutes(post.body)} min read</span>
       </div>
+      {data.tags.length>0&&<ul class="post-topics" aria-label="Article topics">
+        {data.tags.map(tag=><li>{tag}</li>)}
+      </ul>}
     </header>
   <article class="reading blog-reading">
     {data.takeaway&&<section class="blog-takeaway" aria-labelledby="takeaway-heading">
@@ -46,9 +53,9 @@ const article = {
     </section>}
     {contents.length>2&&<nav aria-label="Article contents"><p class="eyebrow">In this article</p><ul>{contents.map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}
     <Content/>
-    {data.next&&<aside class="blog-next" aria-label="Read next">
-      <p class="eyebrow">Read next</p>
-      <a href={sitePath(data.next.path)}>{data.next.label}</a>
+    {readingLinks.length>0&&<aside class="blog-next" aria-labelledby="read-next-heading">
+      <h2 id="read-next-heading">Read next</h2>
+      <ul>{readingLinks.map(entry=><li><a href={sitePath(entry.path)}>{entry.label}</a></li>)}</ul>
     </aside>}
   </article>
   </div>
@@ -66,9 +73,13 @@ const article = {
 .blog-takeaway { padding:.8rem 1rem; border-left:3px solid var(--accent); background:var(--wash); margin-bottom:1.25rem; }
 .blog-reading .blog-takeaway h2 { font-size:1.1rem; margin:0 0 .25rem; }
 .blog-reading .blog-takeaway p { margin:0; line-height:1.55; }
-.blog-next { border-top:1px solid var(--rule); margin-top:2rem; padding-top:.65rem; }
-.blog-reading .blog-next p { margin:0 0 .25rem; }
-.blog-next a { display:inline-flex; align-items:center; min-height:44px; }
+.post-topics { list-style:none; display:flex; flex-wrap:wrap; gap:.35rem; padding:0; margin:.6rem 0 0; }
+.post-topics li { border:1px solid var(--rule); background:var(--wash); color:var(--ink); border-radius:4px; padding:.12rem .48rem; font-size:.87rem; }
+.blog-next { border-top:1px solid var(--rule); margin-top:2rem; padding:.85rem 0 .3rem; }
+.blog-reading .blog-next h2 { font-size:1.3rem; margin:0 0 .4rem; }
+.blog-reading .blog-next ul { list-style:none; margin:0; padding:0; }
+.blog-reading .blog-next li { margin:0; border-bottom:1px solid var(--rule); }
+.blog-next a { display:flex; align-items:center; min-height:44px; padding:.35rem 0; line-height:1.38; overflow-wrap:anywhere; }
 .blog-reading :global(.replay-results) { width:100%; border-collapse:collapse; margin:1.25rem 0; }
 .blog-reading :global(.replay-results caption) { text-align:left; font-weight:700; padding:0 0 .4rem; }
 .blog-reading :global(.replay-results th),
