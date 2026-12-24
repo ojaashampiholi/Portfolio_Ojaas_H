@@ -91,6 +91,18 @@ def main():
                                     if page.locator(".blog-next").count():
                                         page.locator(".blog-next").scroll_into_view_if_needed()
                                         page.screenshot(path=str(args.output / f"{version}-{width}-{name}-next.png"))
+                                if route in ("work/customer-intelligence/", "work/payments-ml/"):
+                                    section = page.locator(".case-next")
+                                    assert section.count() == 1, route
+                                    links = section.locator("a")
+                                    assert links.count() == (4 if version == "after" else 3), (version, route)
+                                    section.scroll_into_view_if_needed()
+                                    page.screenshot(path=str(args.output / f"{version}-{width}-{name}-links.png"))
+                                    if version == "after" and width == 390:
+                                        link = section.get_by_text("A worked example of choosing ranking metrics")
+                                        link.click()
+                                        assert page.url == origin + "blog/auroc-vs-precision-at-k/", page.url
+                                        assert page.locator("h1").count() == 1
                                 if version == "after" and width == 390 and route.startswith("blog/") and route != "blog/":
                                     # Verify actual mobile clicks, not only static hrefs.
                                     hrefs = page.locator(".blog-next a").evaluate_all("(links) => links.map(a => a.href)")
