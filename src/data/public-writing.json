@@ -1,18 +1,18 @@
 {
-  "refreshed": "2026-12-20T21:50:20.900938+00:00",
+  "refreshed": "2026-12-27T22:33:11.687032+00:00",
   "windowDays": 90,
-  "windowStart": "2026-09-21",
+  "windowStart": "2026-09-28",
   "sources": [
     {
       "name": "LinkedIn",
       "status": "fresh",
-      "lastSuccess": "2026-12-20T21:50:20.900938+00:00",
+      "lastSuccess": "2026-12-27T22:33:11.687032+00:00",
       "error": null
     },
     {
       "name": "Medium",
       "status": "fresh",
-      "lastSuccess": "2026-12-20T21:50:20.900938+00:00",
+      "lastSuccess": "2026-12-27T22:33:11.687032+00:00",
       "error": null
     },
     {
@@ -25,11 +25,109 @@
     {
       "name": "Cosmic Notebook",
       "status": "fresh",
-      "lastSuccess": "2026-12-20T21:50:20.900938+00:00",
+      "lastSuccess": "2026-12-27T22:33:11.687032+00:00",
       "error": null
     }
   ],
   "entries": [
+    {
+      "title": "A supernova kept glowing in radio for more than two years",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-27_stars_sn-2024uwq-radio/",
+      "published": "2026-12-27T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "",
+      "tags": [
+        "Stars & Stellar Evolution"
+      ]
+    },
+    {
+      "title": "Crater halos reveal buried lava on the Moon's far side",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-26_solar-system_lunar-buried-lava/",
+      "published": "2026-12-26T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "Some craters on the Moon's far side are ringed by dark rock thrown out by impacts. A new map of the South Pole-Aitken basin uses those rings to help distinguish buried lava from plains made of impact debris.",
+      "tags": [
+        "Solar System & Planetary Science"
+      ]
+    },
+    {
+      "title": "Why an AI Agent Still Remembers What You Deleted",
+      "url": "https://ojaashampiholi.medium.com/why-an-ai-agent-still-remembers-what-you-deleted-2a3400474ed6",
+      "published": "2026-12-25T22:56:01+00:00",
+      "source": "Medium",
+      "excerpt": "",
+      "tags": [
+        "machine-learning",
+        "ai-agent",
+        "ai",
+        "llm"
+      ]
+    },
+    {
+      "title": "A young planet's escaping hydrogen may be falling toward its star",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-25_exoplanets_ds-tuc-hydrogen/",
+      "published": "2026-12-25T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "Hubble found signs that hydrogen is moving toward the star of a young Neptune-sized planet, DS Tucanae A b. The gas likely escaped from the planet, and the researchers propose that the star's magnetic field helps guide it inward.",
+      "tags": [
+        "Exoplanets"
+      ]
+    },
+    {
+      "title": "An Einstein spiral points to a 23-billion-solar-mass black hole",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-24_black-holes_einstein-spiral/",
+      "published": "2026-12-24T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "A foreground galaxy bends light from a galaxy behind it into a pattern that looks like a spiral. Combining that pattern with measurements of stellar motions, astronomers estimate that the foreground galaxy holds a black hole about 23 billion times as massive as the Sun. The resul",
+      "tags": [
+        "Black Holes",
+        "Gravity & Fundamental Physics"
+      ]
+    },
+    {
+      "title": "An ancient star has almost no iron but too many heavy elements",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-23_stars_desi-1917-heavy-elements/",
+      "published": "2026-12-23T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "DESI 1917 contains less than one-millionth of the Sun's iron, yet its spectrum shows unusually large amounts of strontium and barium relative to iron. No single tested model explains the whole chemical pattern, leaving the star's heavy-element source unresolved.",
+      "tags": [
+        "Stars & Stellar Evolution"
+      ]
+    },
+    {
+      "title": "Hera found hundreds of boulders moving around two asteroids",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-22_solar-system_hera-orbiting-boulders/",
+      "published": "2026-12-22T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "ESA's Hera spacecraft expected to find two asteroids at Didymos. Instead, its cameras revealed hundreds of smaller boulders moving through the system, some as small as a football and others about the size of a washing machine.",
+      "tags": [
+        "Solar System & Planetary Science"
+      ]
+    },
+    {
+      "title": "An AI Detector Mistook a 2020 Script for AI. What Does That Prove?",
+      "url": "https://ojaashampiholi.medium.com/an-ai-detector-mistook-a-2020-script-for-ai-what-does-that-prove-b0cc22f88152",
+      "published": "2026-12-21T22:41:01+00:00",
+      "source": "Medium",
+      "excerpt": "",
+      "tags": [
+        "ai",
+        "writing",
+        "technology",
+        "ethics",
+        "machine-learning"
+      ]
+    },
+    {
+      "title": "Seventeen hidden neutron stars may orbit white dwarfs",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-21_stars_white-dwarf-neutron-star-candidates/",
+      "published": "2026-12-21T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "Gaia measured small orbital wobbles in nearby white dwarfs, allowing astronomers to estimate the masses of companions that give off almost no light. Seventeen systems now stand out as strong white dwarf and neutron star candidates, but follow-up observations are still needed.",
+      "tags": [
+        "Stars & Stellar Evolution"
+      ]
+    },
     {
       "title": "Bennu carried a missing piece of life's energy chemistry",
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-20_solar-system_bennu-polyphosphates/",
@@ -52,7 +150,7 @@
       ]
     },
     {
-      "title": "A galaxy kept the chemistry of the first stars alive",
+      "title": "A nearly pristine galaxy preserves clues to the earliest stars",
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-18_cosmology_ump-dla-1-pristine-galaxy/",
       "published": "2026-12-18T00:00:00+00:00",
       "source": "Cosmic Notebook",
@@ -81,18 +179,18 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-17_astrobiology_earth-ocean-glint/",
       "published": "2026-12-17T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "NASA's OSIRIS-APEX spacecraft observed Earth from millions of kilometres away, reducing our planet to the kind of unresolved light future telescopes will receive from rocky exoplanets. At crescent-like viewing angles, Earth's infrared spectrum brightened in a pattern supported by",
+      "excerpt": "",
       "tags": [
         "Astrobiology & Habitability",
         "Exoplanets"
       ]
     },
     {
-      "title": "TESS finds a star crossed by 76 exocomets",
+      "title": "TESS detects 76 possible exocomet transit signals at one star",
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-16_planet-formation_tess-transiting-exocomets/",
       "published": "2026-12-16T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "A search of TESS observations has identified two new systems where dusty comet tails pass in front of their stars. One star produced 76 distinct transit signals in 106 days of observations, the highest event rate yet reported for a transiting-exocomet system.",
+      "excerpt": "",
       "tags": [
         "Planet Formation"
       ]
@@ -102,7 +200,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-15_galaxies_quasar-hot-dust-clock/",
       "published": "2026-12-15T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "Astronomers arranged thousands of luminous quasars by the relative amount of hot dust around their central black holes. Along that statistical sequence, host galaxies formed fewer stars and became much less obscured than ordinary galaxies with comparable star formation, pointing ",
+      "excerpt": "",
       "tags": [
         "Galaxies & Galactic Evolution"
       ]
@@ -126,7 +224,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-14_solar-system_venus-spin-climate-habitability/",
       "published": "2026-12-14T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "A coupled spin-climate model finds that a temperate atmosphere on Venus would have accelerated the planet's rotation, weakened its protective cloud cover, and triggered a runaway greenhouse. Across 50,000 simulations, habitable intervals compatible with Venus's present spin laste",
+      "excerpt": "",
       "tags": [
         "Solar System & Planetary Science",
         "Astrobiology & Habitability"
@@ -137,7 +235,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-13_stars_red-giant-long-secondary-period/",
       "published": "2026-12-13T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "The red giant HD 56159 dims and brightens every 302 days, yet Gaia data reveal its known companion takes 858.8 days to orbit. A million simulated versions of a second, 302-day companion were all dynamically unstable, ruling out the usual companion explanation for this star while ",
+      "excerpt": "",
       "tags": [
         "Stars & Stellar Evolution"
       ]
@@ -147,7 +245,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-12_sun-space-weather_braided-coronal-loop/",
       "published": "2026-12-12T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "Three brightenings in a solar coronal loop followed increases in swirling motion and magnetic-energy flow at the loop's footpoint by two to four minutes. The timing and apparent unwinding of hot strands support magnetic braiding as one way the Sun heats its corona, although the s",
+      "excerpt": "",
       "tags": [
         "Sun & Space Weather"
       ]
@@ -157,7 +255,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-11_exoplanets_storm-58-candidate-exomoons/",
       "published": "2026-12-11T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "JWST recorded four brief dimmings from STORM 58, a young object about eight times Jupiter's mass in the Orion Nebula Cluster. The researchers favor three transiting moons, but orbiting dust clumps remain a viable explanation.",
+      "excerpt": "",
       "tags": [
         "Exoplanets",
         "Planet Formation"
@@ -168,7 +266,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-10_black-holes_tight-dual-agn/",
       "published": "2026-12-10T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "A natural gravitational lens let astronomers distinguish two active supermassive black holes only about 570 light-years apart in the young universe. Deep X-ray spectra closed off an earlier alternative in which one source was merely a bright knot in a jet.",
+      "excerpt": "",
       "tags": [
         "Black Holes"
       ]
@@ -178,7 +276,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-09_exoplanets_coorbital-sub-neptunes/",
       "published": "2026-12-09T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "K2 data contain two transit signals that repeat every 9.49 days and appear almost opposite each other around the same star. The candidates could be sub-Neptunes sharing one horseshoe-like orbit, but further timing and radial-velocity observations are needed to confirm that interp",
+      "excerpt": "",
       "tags": [
         "Exoplanets"
       ]
@@ -188,7 +286,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-08_galaxies_abell-3408-hydrogen-tail/",
       "published": "2026-12-08T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "A MeerKAT survey of the galaxy cluster Abell 3408 has found a one-sided neutral-hydrogen tail about 190 kiloparsecs long. X-ray data show that the galaxy sits near a clump of hot cluster gas, supporting the idea that ram pressure is sweeping away its fuel for future stars.",
+      "excerpt": "",
       "tags": [
         "Galaxies & Galactic Evolution"
       ]
@@ -198,7 +296,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-07_planet-formation_methanol-survives-collapse/",
       "published": "2026-12-07T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "Methanol appears to retain roughly the same abundance relative to water as icy material falls toward four of five young stars. The comparison links cold interstellar ice to the warm material feeding planet-forming disks, while leaving later disk chemistry to explain much of the d",
+      "excerpt": "",
       "tags": [
         "Planet Formation",
         "Astrobiology & Habitability"
@@ -217,7 +315,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-06_stars_psr-j0653-extreme-orbit/",
       "published": "2026-12-06T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "Two neutron stars about 4,000 light-years away follow the most elongated orbit known for such a pair. Their 79-day path is so stretched that the stars' farthest separation is about 260 times their closest, preserving evidence of the supernova that formed the second neutron star.",
+      "excerpt": "",
       "tags": [
         "Stars & Stellar Evolution",
         "Gravity & Fundamental Physics"
@@ -228,7 +326,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-05_galaxies_spt0111-early-massive-cluster/",
       "published": "2026-12-05T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "Three observing methods have converged on a galaxy cluster at redshift 2.92, when the universe was only a fraction of its present age. Its inferred mass makes it the highest-redshift massive cluster yet detected, though its dust-rich surroundings remain open to interpretation.",
+      "excerpt": "",
       "tags": [
         "Galaxies & Galactic Evolution"
       ]
@@ -238,7 +336,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-04_stars_welopoai-wide-survivor/",
       "published": "2026-12-04T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "Astronomers found a white dwarf hidden beside a nearby red dwarf, turning an ordinary-looking star into the closest known triple system with two white dwarfs. The inner pair remains on a surprisingly wide orbit even though the white dwarf's giant ancestor should have pulled its c",
+      "excerpt": "",
       "tags": [
         "Stars & Stellar Evolution"
       ]
@@ -248,7 +346,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-03_exoplanets_toi-1685b-bare-core/",
       "published": "2026-12-03T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "JWST found no clear atmospheric features while TOI-1685b crossed its star, ruling out a substantial cloud-free hydrogen envelope. The hot super-Earth may instead carry some of its light elements inside its metal core, though that interior remains a model-based interpretation rath",
+      "excerpt": "",
       "tags": [
         "Exoplanets"
       ]
@@ -258,7 +356,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-02_black-holes_gaia-dormant-black-hole-census/",
       "published": "2026-12-02T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "Gaia has assembled a catalogue of 26 dormant black holes in wide binary systems, including 23 not previously reported. It found them through the tiny orbital wobbles of visible companion stars rather than light from the black holes themselves.",
+      "excerpt": "",
       "tags": [
         "Black Holes"
       ]
@@ -282,7 +380,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-01_galaxies_quiet-black-holes-radio-floor/",
       "published": "2026-12-01T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "A study of 113,228 galaxies found a faint radio glow that stops declining with star formation and instead rises with stellar mass. The pattern may come from supermassive black holes accreting at extremely low rates, though the signal is statistical rather than a direct black-hole",
+      "excerpt": "",
       "tags": [
         "Galaxies & Galactic Evolution",
         "Black Holes"
@@ -293,7 +391,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-30_stars_sn-2024vjm-faint-supernova/",
       "published": "2026-11-30T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "SN 2024vjm was an exceptionally faint thermonuclear supernova, yet it dimmed more slowly than brighter explosions of its class. Its sluggish ejecta trapped radioactive energy, while an earlier Euclid image showed that the star system behind it was also unusually faint.",
+      "excerpt": "",
       "tags": [
         "Stars & Stellar Evolution"
       ]
@@ -303,7 +401,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-29_solar-system_mercury-mantle-dust/",
       "published": "2026-11-29T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "Mercury may have lost much of its rocky mantle in a giant impact, but the ejected material should have threatened to fall back. New simulations suggest collisions could grind that debris into dust and remove it faster than Mercury could reclaim it.",
+      "excerpt": "",
       "tags": [
         "Solar System & Planetary Science",
         "Planet Formation"
@@ -314,102 +412,9 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-28_exoplanets_sub-neptune-mass-recheck/",
       "published": "2026-11-28T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "Astronomers reanalysed 1,039 velocity measurements with one consistent framework and obtained robust masses for four transiting sub-Neptunes. One is compatible with Earth-like rock, while the other three need water or a thin hydrogen-helium envelope.",
+      "excerpt": "",
       "tags": [
         "Exoplanets"
-      ]
-    },
-    {
-      "title": "Molecular clouds may preserve a hidden microquasar's jet tracks",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-27_black-holes_hess-j1023-jet-fossils/",
-      "published": "2026-11-27T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "ALMA has resolved dozens of thin molecular filaments around the bright gamma-ray source HESS J1023−575. Their alignment and shape match simulations of a long-lived microquasar jet, suggesting that cold gas can preserve the tracks of a compact engine after the jet itself fades.",
-      "tags": [
-        "Black Holes",
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
-      "title": "The Milky Way's Norma arm may be a star-forming shock front",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-26_galaxies_norma-arm-bar-shock-front/",
-      "published": "2026-11-26T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Young-star masers used to map part of the Norma spiral arm line up with a simulated shock along the Milky Way's central bar. The result suggests that this familiar section of the Galaxy's map may instead be a star-forming dust lane shaped by the bar.",
-      "tags": [
-        "Galaxies & Galactic Evolution"
-      ]
-    },
-    {
-      "title": "Webb reads a star's final mixing in Cassiopeia A's dust",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-25_stars_cassiopeia-a-dust-shell-merger/",
-      "published": "2026-11-25T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Webb has separated the infrared fingerprints of dust in three tiny regions of the Cassiopeia A supernova remnant. Their sharply different chemistry suggests that burning layers inside the original star mixed shortly before its core collapsed.",
-      "tags": [
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
-      "title": "Euclid finds a 360-million-solar-mass black hole at cosmic dawn",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-24_cosmology_euclid-farthest-quasar/",
-      "published": "2026-11-24T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Euclid has found the most distant confirmed quasar, seen when the Universe was about 630 million years old. Its central black hole already held roughly 360 million Suns' worth of mass, yet it was feeding well below its theoretical limit when observed.",
-      "tags": [
-        "Black Holes",
-        "Cosmology & Early Universe"
-      ]
-    },
-    {
-      "title": "Tiny solar explosions reveal reconnection near the visible surface",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-23_sun-space-weather_ellerman-bombs-reconnection/",
-      "published": "2026-11-23T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "The Inouye Solar Telescope has measured the magnetic fields, temperatures, and motions inside 14 Ellerman bombs, brief flashes low in the Sun's atmosphere. The observations provide direct spectropolarimetric evidence that magnetic reconnection can occur close to the visible surfa",
-      "tags": [
-        "Sun & Space Weather"
-      ]
-    },
-    {
-      "title": "A lattice algorithm found a pulsar hidden in sparse gamma rays",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-22_stars_lattice-gamma-ray-pulsar/",
-      "published": "2026-11-22T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A new search method uncovered PSR J1622-7204, a neutron star that spins 261 times each second, in 15 years of sparse gamma-ray data. By turning the missing rotations between photons into a geometry problem, the researchers cut a previously unsuccessful search from centuries of pr",
-      "tags": [
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
-      "title": "Twelve dust grains reveal ancient water beyond Neptune",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-21_solar-system_kuiper-belt-heavy-water/",
-      "published": "2026-11-21T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Twelve microscopic dust grains collected above Earth preserve the chemical mark of water from beyond the giant planets. Their oxygen isotopes suggest that the young Solar System contained a distant water reservoir that remained surprisingly isolated.",
-      "tags": [
-        "Solar System & Planetary Science"
-      ]
-    },
-    {
-      "title": "Two quasars heated a vast bubble in the young universe",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-20_galaxies_dual-quasar-hot-gas-bubble/",
-      "published": "2026-11-20T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Millimeter observations have revealed an immense store of hot gas around two quasars seen 2.8 billion years after the Big Bang. Its measured thermal energy is far greater than gravity alone is expected to produce, pointing to powerful heating by growing black holes.",
-      "tags": [
-        "Galaxies & Galactic Evolution",
-        "Black Holes"
-      ]
-    },
-    {
-      "title": "A star spent seven years spiraling inside its giant companion",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-19_stars_bao-common-envelope-inspiral/",
-      "published": "2026-11-19T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Astronomers traced seven years of gradual brightening from a binary in Andromeda before it erupted in 2025. The evidence is best explained by a small star spiraling through a giant companion's shared envelope and probably merging with its core.",
-      "tags": [
-        "Stars & Stellar Evolution"
       ]
     },
     {
@@ -419,119 +424,6 @@
       "source": "Substack",
       "excerpt": "A reporter investigates how a princely state was sold and who still benefits.",
       "tags": []
-    },
-    {
-      "title": "JWST finds glassy ice in a young planetary system",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-18_planet-formation_beta-pictoris-dirty-ice/",
-      "published": "2026-11-18T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "JWST has directly detected water and carbon-dioxide ice in the debris disk around Beta Pictoris. The water is overwhelmingly amorphous, and its broad distribution points to frequent collisions among icy planetary building blocks.",
-      "tags": [
-        "Planet Formation"
-      ]
-    },
-    {
-      "title": "One solar eruption squeezed another into a stronger storm",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-17_sun-space-weather_cme-squeezing-magnetic-field/",
-      "published": "2026-11-17T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A later solar eruption appears to have squeezed an earlier one as both raced toward Earth in May 2024. Simulations show that the compression preserved a southward magnetic field about twice as strong as it would have been in the first eruption alone.",
-      "tags": [
-        "Sun & Space Weather"
-      ]
-    },
-    {
-      "title": "A white dwarf sends radio pulses every eight minutes",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-16_stars_white-dwarf-eight-minute-radio-pulses/",
-      "published": "2026-11-16T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A white dwarf more than 5,000 light-years away produces radio pulses every 7.9 minutes while orbiting a Sun-like star. The pulses track the white dwarf's motion and probe magnetized plasma around its companion.",
-      "tags": [
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
-      "title": "A cold giant planet challenges the usual growth route",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-15_exoplanets_hip-88962-b-cold-giant/",
-      "published": "2026-11-15T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Sixteen years of observations have revealed HIP 88962 b, a planet nearly five times Jupiter's mass on a wide, elongated orbit around a low-mass star. Its position and mass are difficult to reproduce with standard planet-growth simulations, raising the possibility that it formed w",
-      "tags": [
-        "Exoplanets",
-        "Planet Formation"
-      ]
-    },
-    {
-      "title": "Euclid resolves fifteen exceptionally faint stellar systems",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-14_galaxies_euclid-faint-stellar-systems/",
-      "published": "2026-11-14T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A search through Euclid's first major survey release has resolved 15 extremely faint stellar systems into individual stars for the first time. Five are new discoveries, while ten were previously known only as unresolved patches of light.",
-      "tags": [
-        "Galaxies & Galactic Evolution"
-      ]
-    },
-    {
-      "title": "An independent reconstruction recovers M87*'s black hole ring",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-13_black-holes_m87-ring-independent-test/",
-      "published": "2026-11-13T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A new imaging method has recovered M87*'s ring from Event Horizon Telescope data while avoiding several calibration choices used in earlier reconstructions. Across observations from 2017, 2018, and 2021, the ring's measured diameter remained close to 42 microarcseconds.",
-      "tags": [
-        "Black Holes"
-      ]
-    },
-    {
-      "title": "A hidden companion may be an unusually heavy neutron star",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-12_stars_j0008-hidden-heavy-neutron-star/",
-      "published": "2026-11-12T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A red giant called J0008+0128 is orbiting an unseen object with a best-fit mass of 2.20 Suns. The companion is probably an unusually massive neutron star, but its identity and the origin of its wide, nearly circular orbit are not yet settled.",
-      "tags": [
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
-      "title": "IceCube finds a fivefold neutrino gradient across the Milky Way",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-11_galaxies_icecube-neutrino-gradient/",
-      "published": "2026-11-11T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "IceCube has measured how high-energy neutrino emission changes along the Milky Way's plane for the first time. At 5 TeV, the flux per patch of sky near the Galactic center is about five times that in the outer Galaxy, although the spatial contrast remains statistically suggestive",
-      "tags": [
-        "Galaxies & Galactic Evolution"
-      ]
-    },
-    {
-      "title": "JWST detects H3+'s forbidden molecular fingerprint",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-10_astrobiology_h3-forbidden-rotation/",
-      "published": "2026-11-10T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "JWST has detected the pure rotational spectrum of H3+ for the first time, finding 26 lines in shocked gas around HH 168. The ion starts much of interstellar chemistry, but its symmetry had kept this molecular fingerprint hidden for four decades after theory predicted it.",
-      "tags": [
-        "Astrobiology & Habitability",
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
-      "title": "Sixty galaxy clusters become cosmic magnifying glasses for JWST",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-09_cosmology_venus-galaxy-cluster-lenses/",
-      "published": "2026-11-09T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Galaxy clusters bend and amplify light from much more distant objects. A new JWST-assisted study maps 60 of these natural telescopes using thousands of repeated images.",
-      "tags": [
-        "Cosmology & Early Universe"
-      ]
-    },
-    {
-      "title": "A radio map resolves nearly 63,000 cosmic sources in one patch of sky",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-08_telescopes_lofar-ultradeep-radio-map/",
-      "published": "2026-11-08T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "LOFAR has produced an unusually sharp, deep radio view of a small region of sky. Combining new observations with an earlier map yields 62,916 sources, helping astronomers distinguish star formation from black-hole jets.",
-      "tags": [
-        "Telescopes & Observatories",
-        "Galaxies & Galactic Evolution"
-      ]
     },
     {
       "title": "The Man Who Signed Both Orders",
@@ -550,98 +442,6 @@
       "tags": []
     },
     {
-      "title": "JWST measures the most distant known ultra-cold Y dwarf",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-07_stars_jades-gs-bd-5-distant-y-dwarf/",
-      "published": "2026-11-07T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Five epochs of JWST imaging have pinned down the distance to JADES-GS-BD-5, an object colder than many ovens and about 64 parsecs away. It is roughly three times farther than any other Y dwarf with a reliable parallax distance.",
-      "tags": [
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
-      "title": "A digital twin finds a planet hidden in JWST's glare",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-06_exoplanets_flip-hidden-planet/",
-      "published": "2026-11-06T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A physics-based model removed JWST's leftover starlight precisely enough to recover the known giant planet 51 Eridani b at a wavelength where standard processing missed it. Across several tests, the method improved planet-detection sensitivity by two to 15 times.",
-      "tags": [
-        "Exoplanets",
-        "Telescopes & Observatories"
-      ]
-    },
-    {
-      "title": "A strange gas hints that Mars may still have magma underground",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-05_solar-system_mars-hydrogen-chloride-volcanism/",
-      "published": "2026-11-05T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "ExoMars detected unexpected hydrogen chloride near fissures on the flank of Alba Mons during a cold Martian season. The pattern may come from volcanic gas seeping out of Mars, but no magma or eruption has been observed directly.",
-      "tags": [
-        "Solar System & Planetary Science"
-      ]
-    },
-    {
-      "title": "JWST traces carbon from a hot inner disk into a planet-forming wind",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-04_planet-formation_hops-68-carbon-wind/",
-      "published": "2026-11-04T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "JWST found warm carbon-bearing molecules moving outward from the inner disk around the young star HOPS-68, while ALMA traced related chemistry along its outflow cavity. The observations support a scenario in which intense heat strips carbon from dust before a disk wind carries it",
-      "tags": [
-        "Planet Formation"
-      ]
-    },
-    {
-      "title": "Dwarf galaxies kept only a tenth of the oxygen their stars made",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-03_galaxies_dwarf-galaxies-missing-oxygen/",
-      "published": "2026-11-03T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A census of 37 nearby dwarf galaxies found that they retain only 4% to 25% of the oxygen their stars produced, with an average near 11%. Most of the missing oxygen may have been swept out by stellar winds and supernovae, but its present location is still unknown.",
-      "tags": [
-        "Galaxies & Galactic Evolution"
-      ]
-    },
-    {
-      "title": "HAWC maps TeV gamma rays beside the S106 star nursery",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-02_stars_s106-tev-gamma-rays/",
-      "published": "2026-11-02T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "HAWC has independently detected and mapped a very-high-energy gamma-ray source beside the S106 star-forming region. Fermi and Chandra data reveal lower-energy emission nearby, but the particles producing the TeV glow remain uncertain.",
-      "tags": [
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
-      "title": "Faint galaxies let JWST test dark matter in the early universe",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-01_cosmology_jwst-glimpse-dark-matter/",
-      "published": "2026-11-01T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "JWST has counted galaxies so faint and distant that they can test how matter gathered on small scales about 750 million years after the Big Bang. A preliminary analysis finds that those galaxy counts are consistent with cold dark matter and sets an independent limit on one warm-d",
-      "tags": [
-        "Cosmology & Early Universe",
-        "Gravity & Fundamental Physics"
-      ]
-    },
-    {
-      "title": "A less stable molecule outnumbers its sturdier twin in interstellar space",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-31_astrobiology_interstellar-hncoh-chemistry/",
-      "published": "2026-10-31T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Radio observations have identified HNCOH+ in space for the first time inside a chemically rich cloud near the Galactic Center. The ion is almost four times as abundant as a more stable arrangement of the same atoms, showing that interstellar chemistry is governed by reaction path",
-      "tags": [
-        "Astrobiology & Habitability"
-      ]
-    },
-    {
-      "title": "Rubin finds a dwarf-planet candidate hiding in a crowded star field",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-30_solar-system_rubin-2026-ed138-dwarf-planet-candidate/",
-      "published": "2026-10-30T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Early observations from the Rubin Observatory have revealed 2026 ED138, a bright world beyond Neptune whose estimated diameter could exceed 1,000 kilometers. Its dwarf-planet status and size remain provisional because astronomers have measured its reflected light, not its diamete",
-      "tags": [
-        "Solar System & Planetary Science"
-      ]
-    },
-    {
       "title": "The Good Citizen Award",
       "url": "https://ojaashampiholi.substack.com/p/the-good-citizen-award",
       "published": "2026-10-30",
@@ -650,62 +450,12 @@
       "tags": []
     },
     {
-      "title": "Two faint galaxies glow beside a nearly pristine reservoir of cosmic gas",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-29_galaxies_near-pristine-dla-star-formation/",
-      "published": "2026-10-29T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Keck observations found two faint star-forming galaxies near a vast neutral-hydrogen cloud that contains less than one-thousandth of the Sun's iron abundance. The galaxies may offer a reachable view of primitive star formation, but their own metallicities and physical link to the",
-      "tags": [
-        "Galaxies & Galactic Evolution"
-      ]
-    },
-    {
-      "title": "A dead star is circled by two separate rings of planetary wreckage",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-28_stars-stellar-evolution_white-dwarf-double-debris-disc/",
-      "published": "2026-10-28T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A white dwarf is surrounded by two distinct rings of vaporised planetary debris, separated by a clear gap. Their unusual spectral fingerprint suggests that two surviving rocky bodies may still be feeding the rings, although neither body has been seen directly.",
-      "tags": [
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
       "title": "Your AI says “99% fraud.”",
       "url": "https://www.linkedin.com/posts/ojaashampiholi_your-ai-says-99-fraud-would-you-block-activity-7520767523949060096-9kgc",
       "published": "2026-10-27T08:45:06.812000+00:00",
       "source": "LinkedIn",
       "excerpt": "Your AI says “99% fraud.” Would you block someone’s salary? A false alarm could mean missed rent for someone while letting fraud through has an associated cost too. Even a calibrated score leaves that trade-off unresolved surprisingly. Your decision threshold needs to account for",
       "tags": []
-    },
-    {
-      "title": "ALMA finds a gentle warp in the planet-forming ring around CQ Tau",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-27_planet-formation_cq-tau-warped-dust-ring/",
-      "published": "2026-10-27T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A bright dust ring around the young star CQ Tau changes its apparent orientation from its inner edge to its outer edge. ALMA observations favor a mild warp rather than one flat ring, offering a rare view of a planet-forming disk with several nested tilts.",
-      "tags": [
-        "Planet Formation"
-      ]
-    },
-    {
-      "title": "Helium keeps appearing around a young planet, but its star muddies the signal",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-26_exoplanets_v1298-tau-b-helium/",
-      "published": "2026-10-26T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Helium absorption appeared during four transits of the young planet V1298 Tau b across a four-year span. The repeated signal may come from an escaping atmosphere, but the planet's active star changes enough to keep that interpretation uncertain.",
-      "tags": [
-        "Exoplanets"
-      ]
-    },
-    {
-      "title": "Chandra resolves the most distant X-ray jet into two parts",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-25_black-holes_distant-xray-jet-two-components/",
-      "published": "2026-10-25T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A 100-hour Chandra exposure separates the most distant large X-ray jet yet resolved into two components. The faint structure comes from a black-hole-powered blazar seen when the universe was less than one billion years old, but its exact radiation mechanism remains unsettled.",
-      "tags": [
-        "Black Holes"
-      ]
     },
     {
       "title": "Microsoft just said the quiet part out loud - your AI agent might be an insider threat.",
@@ -732,63 +482,12 @@
       "tags": []
     },
     {
-      "title": "Helium points to a double detonation in supernova 2024kce",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-24_stars-stellar-evolution_sn-2024kce-helium/",
-      "published": "2026-10-24T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Astronomers found three helium absorption signatures in SN 2024kce eleven days before its brightest point. Their locations and speeds support a model in which a surface helium explosion triggered the destruction of a white dwarf, though the result remains an unreviewed preprint.",
-      "tags": [
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
       "title": "Five AI judges agree.",
       "url": "https://www.linkedin.com/posts/ojaashampiholi_five-ai-judges-agree-would-you-trust-the-activity-7519393512417697792-Qb-j",
       "published": "2026-10-23T13:45:16.935000+00:00",
       "source": "LinkedIn",
       "excerpt": "Five AI judges agree. Would you trust the decision? I wouldn’t treat agreement as the end of verification. Models can share blind spots, even when they come from different providers. Google Research’s new Deep Review caught my eye for a related reason: it spends more reasoning ef",
       "tags": []
-    },
-    {
-      "title": "A solar shock wave strengthened far from its eruption",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-23_sun-space-weather_moreton-wave-rebrightening/",
-      "published": "2026-10-23T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A shock wave racing across the Sun weakened as expected, then strengthened again about 213 million metres from its eruption. Observations and a three-dimensional simulation indicate that a magnetic null redirected part of the wave downward into the chromosphere.",
-      "tags": [
-        "Sun & Space Weather"
-      ]
-    },
-    {
-      "title": "Euclid uses faint cluster light to trace dark halo shapes",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-22_galaxies_euclid-intracluster-light-halo-shapes/",
-      "published": "2026-10-22T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Euclid measured the faint glow between galaxies in 205 clusters and found that it changes from a fairly round core to a more elongated outer region. Its shape and direction agree closely enough with gravitational-lensing measurements to make this light a promising tracer of the c",
-      "tags": [
-        "Galaxies & Galactic Evolution"
-      ]
-    },
-    {
-      "title": "SPHEREx maps changing chemistry across 37 brown dwarfs",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-21_stars_spherex-brown-dwarf-atmospheres/",
-      "published": "2026-10-21T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "SPHEREx traced water, methane, carbon monoxide, and carbon dioxide features across 37 nearby brown dwarfs, from hot L types to frigid Y types. The sequence shows chemistry changing smoothly as the objects cool, while current atmosphere models miss important parts of the measured ",
-      "tags": [
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
-      "title": "Warped galaxies place a tight limit on a dark fifth force",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-20_gravity_galaxy-warps-dark-fifth-force/",
-      "published": "2026-10-20T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Nearly 4,000 edge-on galaxies show no shared warping pattern expected from a force acting on dark matter but not stars. The resulting limit is less than 0.17% of gravity for forces reaching at least 8 megaparsecs, after accounting for tested systematic uncertainties.",
-      "tags": [
-        "Gravity & Fundamental Physics",
-        "Cosmology & Early Universe"
-      ]
     },
     {
       "title": "The Settlement Clause",
@@ -799,52 +498,12 @@
       "tags": []
     },
     {
-      "title": "A hot Jupiter has two sharply different atmospheric edges",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-19_exoplanets_wasp-94a-b-two-limbs/",
-      "published": "2026-10-19T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "JWST transit data reveal two very different edges of hot Jupiter WASP-94A b. Its morning edge is hidden by high aerosols, while its clearer evening edge is about 415 kelvin hotter and carries measurable molecular fingerprints.",
-      "tags": [
-        "Exoplanets"
-      ]
-    },
-    {
-      "title": "An interstellar comet's fading coma points to short-lived icy grains",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-18_solar-system_3i-atlas-icy-grains/",
-      "published": "2026-10-18T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "The outer coma of interstellar comet 3I/ATLAS briefly turned unusually blue, then its extra light faded across a span of roughly 64,000 to 72,000 kilometres. A new model links that pattern to tiny, lightly darkened ice grains that survived for only a limited time after leaving th",
-      "tags": [
-        "Solar System & Planetary Science"
-      ]
-    },
-    {
       "title": "My LLM judges couldn’t agree on what “good” meant.",
       "url": "https://www.linkedin.com/posts/ojaashampiholi_my-llm-judges-couldnt-agree-on-what-good-activity-7517136274340814848-CFki",
       "published": "2026-10-17T08:15:49.440000+00:00",
       "source": "LinkedIn",
       "excerpt": "My LLM judges couldn’t agree on what “good” meant. Their explanations sounded convincing, but rested on different assumptions. I’ve also seen plausible answers miss the user’s intent. I haven’t settled on an approach but there are papers that are sharpening two questions for me: ",
       "tags": []
-    },
-    {
-      "title": "A gamma-ray burst reveals a patchy magnetic field",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-17_stars_gamma-ray-burst-polarization/",
-      "published": "2026-10-17T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Gamma rays from GRB 181201A were strongly polarized, which means their electric fields tended to share a preferred direction. Small changes in that direction suggest a jet with magnetic patches rather than one globally uniform field.",
-      "tags": [
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
-      "title": "A young star and its debris disk are tilted apart",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-16_planet-formation_misaligned-debris-disk/",
-      "published": "2026-10-16T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "JWST has made the first scattered-light images of the debris disk around the 24-million-year-old star CPD-72 2713. The disk appears tilted relative to the star's equator, and the observations weaken one obvious explanation involving a massive hidden planet.",
-      "tags": [
-        "Planet Formation"
-      ]
     },
     {
       "title": "I started noticing a problem in my AI agent workflows: the answers looked right, but some of the steps didn’t.",
@@ -855,43 +514,12 @@
       "tags": []
     },
     {
-      "title": "Galaxy clusters leave a rotational fingerprint on the cosmic microwave background",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-15_cosmology_rotating-galaxy-clusters/",
-      "published": "2026-10-15T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A stack of Planck microwave maps centered on 25 galaxy clusters shows a hot-cold dipole aligned with the clusters' inferred rotation directions. The 3.6-sigma result is the first robust evidence that internal gas motions can leave this rotational kinematic Sunyaev-Zel'dovich fing",
-      "tags": [
-        "Galaxies & Galactic Evolution",
-        "Cosmology & Early Universe"
-      ]
-    },
-    {
       "title": "A cheaper AI model went from 3/10 successful coding runs to 10/10.",
       "url": "https://www.linkedin.com/posts/ojaashampiholi_a-cheaper-ai-model-went-from-310-successful-activity-7516116929187713024-slbu",
       "published": "2026-10-14T12:45:18.617000+00:00",
       "source": "LinkedIn",
       "excerpt": "A cheaper AI model went from 3/10 successful coding runs to 10/10. The difference? A behavioral harness.In a recent experiment by Naresh Jain, continuous test feedback helped GPT-6 Luna complete a Java task consistently. GPT-6 Sol already passed 10/10 without that feedback. Addin",
       "tags": []
-    },
-    {
-      "title": "XRISM finds where iron hides in a dense Galactic sightline",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-14_galaxies_xrism-iron-dust/",
-      "published": "2026-10-14T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "XRISM has used a sharp X-ray absorption feature to probe iron-bearing dust between Earth and a bright neutron-star binary. Along this one dense sightline, the best-fitting models place about 95 percent of the iron in solids, with metallic iron and iron sulfides carrying most of t",
-      "tags": [
-        "Galaxies & Galactic Evolution"
-      ]
-    },
-    {
-      "title": "Two flashes eight years apart reveal a faraway companion",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-13_exoplanets_wide-microlensing-companion/",
-      "published": "2026-10-13T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Astronomers matched two brief gravitational microlensing events separated by 8.36 years and found that they are best explained by a single source star being lensed by a very wide binary system. The favored model points to a low-mass M dwarf with a brown-dwarf or super-Jupiter com",
-      "tags": [
-        "Exoplanets"
-      ]
     },
     {
       "title": "Your Agent Passed the Benchmark. Should You Ship It?",
@@ -907,42 +535,12 @@
       ]
     },
     {
-      "title": "A galaxy model finds a route to rapid star formation at cosmic dawn",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-12_galaxies_sage26-early-bursts/",
-      "published": "2026-10-12T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A new version of the SAGE galaxy-evolution model can produce massive galaxies early in cosmic history by allowing short periods of very efficient star formation. The result offers one possible explanation for why JWST has found surprisingly massive galaxies at high redshift, whil",
-      "tags": [
-        "Galaxies & Galactic Evolution"
-      ]
-    },
-    {
-      "title": "Quaoar's moon Weywot is darker than expected",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-11_solar-system_weywot-dark-moon/",
-      "published": "2026-10-11T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A new analysis of Hubble observations and a 2023 stellar occultation suggests that Weywot, the small moon of the dwarf planet Quaoar, is both compact and unusually dark. Its low reflectivity complicates the idea that it formed entirely from bright, water-rich mantle material stri",
-      "tags": [
-        "Solar System & Planetary Science"
-      ]
-    },
-    {
       "title": "A voice agent can feel fast and still be bad at conversation.",
       "url": "https://www.linkedin.com/posts/ojaashampiholi_a-voice-agent-can-feel-fast-and-still-be-activity-7514689993282314241-hPQ_",
       "published": "2026-10-10T14:15:10.586000+00:00",
       "source": "LinkedIn",
       "excerpt": "A voice agent can feel fast and still be bad at conversation. Latency measures one moment however a real voice system has to survive the whole loop: listening, understanding, deciding, acting, responding, and recovering when something goes wrong. That is where many of the failure",
       "tags": []
-    },
-    {
-      "title": "MeerKAT maps distant hydrogen without resolving individual galaxies",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-10_cosmology_meerkat-hydrogen-intensity-map/",
-      "published": "2026-10-10T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "MeerKAT has directly measured the combined 21-centimeter radio signal from neutral hydrogen across a large patch of the universe. The result shows that astronomers can map cosmic structure statistically without detecting every galaxy one by one.",
-      "tags": [
-        "Cosmology & Early Universe"
-      ]
     },
     {
       "title": "How to Evaluate a Real-Time Voice AI System Beyond Latency",
@@ -958,42 +556,12 @@
       ]
     },
     {
-      "title": "ALMA finds a fully heavy version of methanol around a young star",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-09_stars_fully-deuterated-methanol/",
-      "published": "2026-10-09T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "ALMA has detected CD₃OD, a rare form of methanol in which every hydrogen atom is replaced by heavier deuterium, around a young star about 1,000 light-years away. Its chemical fingerprint challenges models of how molecules form in the cold clouds that give birth to stars.",
-      "tags": [
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
       "title": "An LLM judge should not be forced to pick a winner every time.",
       "url": "https://www.linkedin.com/posts/ojaashampiholi_an-llm-judge-should-not-be-forced-to-pick-activity-7513969346055159808-oZRF",
       "published": "2026-10-08T14:31:34.898000+00:00",
       "source": "LinkedIn",
       "excerpt": "An LLM judge should not be forced to pick a winner every time. If System A scores 82 and System B scores 81, “A wins” looks precise. It may only mean the evaluator is pretending that its uncertainty does not exist. I think production evals need an explicit abstention region. When",
       "tags": []
-    },
-    {
-      "title": "Solar Orbiter traced a magnetic switchback back to the Sun",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-08_sun-space-weather_solar-switchback-origin/",
-      "published": "2026-10-08T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Solar Orbiter flew through a large kink in the solar wind's magnetic field and measured the particles inside it. Their chemical fingerprint traced the structure to hot magnetic loops near the Sun, showing how reconnection can launch a switchback before waves and turbulence reshap",
-      "tags": [
-        "Sun & Space Weather"
-      ]
-    },
-    {
-      "title": "ALMA finds a compact seed where a massive star may be forming",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-07_stars_dragon-egg-massive-star-seed/",
-      "published": "2026-10-07T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "ALMA found that the brightest part of a cold cloud nicknamed the dragon egg stays concentrated into one compact peak at scales down to about 175 astronomical units. The result may capture a massive star near the beginning of its formation, but the source could already hide a smal",
-      "tags": [
-        "Stars & Stellar Evolution"
-      ]
     },
     {
       "title": "The cheapest model per token can still be the expensive system.",
@@ -1012,55 +580,12 @@
       "tags": []
     },
     {
-      "title": "A planet candidate appears to have formed after its star died",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-06_exoplanets_white-dwarf-second-generation-planet/",
-      "published": "2026-10-06T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A hot white dwarf is swallowing material rich in elements made late in its former life as a giant star. Together with a 4.4-day brightness cycle, that chemistry points to a giant planet candidate assembled after the star shed its outer layers.",
-      "tags": [
-        "Exoplanets",
-        "Planet Formation"
-      ]
-    },
-    {
       "title": "The Executive Shuttle",
       "url": "https://ojaashampiholi.substack.com/p/the-executive-shuttle",
       "published": "2026-10-05T01:06:26+00:00",
       "source": "Substack",
       "excerpt": "The Wrong Shuttle, the Right Secrets, and the Cost of Speaking Up",
       "tags": []
-    },
-    {
-      "title": "Slow freezing sorts the salts in Enceladus's ocean spray",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-05_solar-system_enceladus-salt-sorting/",
-      "published": "2026-10-05T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Cassini found that salt-rich ice grains from Enceladus do not all carry the same chemical mix. Laboratory experiments now suggest that large ocean droplets freeze slowly inside the moon's vents, separate their salts, and then shatter into distinct grains on the way to space.",
-      "tags": [
-        "Solar System & Planetary Science",
-        "Astrobiology & Habitability"
-      ]
-    },
-    {
-      "title": "Garro 04 is a hidden star cluster that resists a neat label",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-04_stars_garro-04-hidden-cluster/",
-      "published": "2026-10-04T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Infrared observations have revealed Garro 04, a real group of stars hidden in the crowded disk of the Milky Way. At about 5 billion years old, it falls into an awkward gap between the usual open and globular cluster categories.",
-      "tags": [
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
-      "title": "Webb found an unexpectedly clear sightline through cosmic reionization",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-03_cosmology_clear-reionization-sightline/",
-      "published": "2026-10-03T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Webb detected ultraviolet light from a galaxy at redshift 7.57 that neutral hydrogen should usually block. If the signal comes from the distant galaxy as the evidence suggests, its light crossed a remarkably transparent path through an era when much of intergalactic space was sti",
-      "tags": [
-        "Cosmology & Early Universe",
-        "Galaxies & Galactic Evolution"
-      ]
     },
     {
       "title": "Founders and Product Folks: When someone says a recommendation system is “high-performing,” I would ask one follow-up: High-performing where?",
@@ -1071,32 +596,12 @@
       "tags": []
     },
     {
-      "title": "Webb reads the wreckage of planet-sized collisions",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-02_planet-formation_extreme-debris-collisions/",
-      "published": "2026-10-02T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Webb spectra of 21 extreme debris disks show that their dust falls into two mineral groups. The team interprets silica-rich systems as the aftermath of more energetic collisions between roughly Mars-sized bodies, while silica-poor systems point to gentler impacts involving smalle",
-      "tags": [
-        "Planet Formation"
-      ]
-    },
-    {
       "title": "Apple Pay hit India a decade late.",
       "url": "https://www.linkedin.com/posts/ojaashampiholi_apple-pay-hit-india-a-decade-late-launch-activity-7511340058743005185-miD-",
       "published": "2026-10-01T08:23:43.952000+00:00",
       "source": "LinkedIn",
       "excerpt": "Apple Pay hit India a decade late. Launch day is easy- Axis Bank cards, no UPI, and big headlines. The real scoreboard is quieter: did the tap work, and more importantly did they tap again next week? Payments are won on reliability, not launch day and the verdict on this one rema",
       "tags": []
-    },
-    {
-      "title": "Webb finds warm dust around a quiet black hole binary",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-01_black-holes_warm-circumbinary-dust/",
-      "published": "2026-10-01T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Webb measured an unexpected mid-infrared glow from the dormant black hole binary XTE J1118+480. The spectrum fits warm dust better than the steady compact jet usually invoked for faint black hole systems, suggesting material may survive in a ring outside the binary.",
-      "tags": [
-        "Black Holes"
-      ]
     },
     {
       "title": "Forecasting models are getting easier to reuse.",
@@ -1107,19 +612,9 @@
       "tags": []
     },
     {
-      "title": "Webb uncovered a supernova hidden by dust and galaxy light",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-30_stars_dust-hidden-grb-supernova/",
-      "published": "2026-09-30T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A gamma-ray burst's four-second flash left its source unclear after ground telescopes found no accompanying supernova. Webb separated a faint, dust-reddened supernova from its bright host galaxy, tying the burst to the collapse of a massive star.",
-      "tags": [
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
       "title": "OpenAI may have just moved past the chatbot era.",
       "url": "https://www.linkedin.com/posts/ojaashampiholi_openai-may-have-just-moved-past-the-chatbot-activity-7510784503486017536-LeIC",
-      "published": "2026-09-29T19:36:09.242000+00:00",
+      "published": "2026-09-29T19:36:09.258000+00:00",
       "source": "LinkedIn",
       "excerpt": "OpenAI may have just moved past the chatbot era. DevDay brought Dots: always-on agents that keep working, alongside ChatGPT Space and GPT-6.1 Sol. But the interesting shift isn’t another smarter model, it’s AI moving from “answer me” to “keep going.”",
       "tags": []
@@ -1133,55 +628,12 @@
       "tags": []
     },
     {
-      "title": "The Milky Way's black hole may prune stellar pairs",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-29_black-holes_s-star-binaries/",
-      "published": "2026-09-29T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Young stars close to Sagittarius A* are found in pairs less often than similar stars elsewhere. A new analysis suggests the black hole's tides could erase many of those partnerships after the stars form.",
-      "tags": [
-        "Black Holes",
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
       "title": "One wrong tool call can outweigh 1,000 successful benchmark runs, that is why a benchmark score is not a deployment decision.",
       "url": "https://www.linkedin.com/posts/ojaashampiholi_one-wrong-tool-call-can-outweigh-1000-successful-activity-7510333844542259200-6gPi",
       "published": "2026-09-28T13:45:23.793000+00:00",
       "source": "LinkedIn",
       "excerpt": "One wrong tool call can outweigh 1,000 successful benchmark runs, that is why a benchmark score is not a deployment decision. A benchmark gives you evidence of what an AI agent does under test conditions. It does not decide what it can read, write, spend or delete when those cond",
       "tags": []
-    },
-    {
-      "title": "Methane glows from a six-Jupiter-mass brown dwarf",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-28_stars_brown-dwarf-methane-emission/",
-      "published": "2026-09-28T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Webb detected two infrared emission lines from methane in a young brown dwarf weighing about six Jupiters. Methane usually leaves absorption features in cool atmospheres, so the glow points to unusual heating or radiation high above this object's visible surface.",
-      "tags": [
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
-      "title": "A sub-Neptune circles its red dwarf backwards",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-27_exoplanets_gj-3090-b-retrograde/",
-      "published": "2026-09-27T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "GJ 3090 b is the first planet found on a retrograde orbit around an M-dwarf star. Its strongly tilted path is hard to explain with the usual massive-companion scenarios, pointing instead toward a planet-forming disk that may have started out misaligned.",
-      "tags": [
-        "Exoplanets",
-        "Planet Formation"
-      ]
-    },
-    {
-      "title": "One Martian rock unit records three separate water episodes",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-26_solar-system_mars-margin-water-systems/",
-      "published": "2026-09-26T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Perseverance found that an olivine-rich rock unit beside Jezero Crater's ancient lake records at least three distinct encounters with water. The sequence includes carbon dioxide-rich groundwater, lake-related alteration, and a later pulse of hot underground fluid.",
-      "tags": [
-        "Solar System & Planetary Science",
-        "Astrobiology & Habitability"
-      ]
     },
     {
       "title": "The Seating Plan",
@@ -1200,43 +652,12 @@
       "tags": []
     },
     {
-      "title": "A calibration test sharpens the case for twisted ancient light",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-25_cosmology_cosmic-birefringence-calibration/",
-      "published": "2026-09-25T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A new analysis checked whether tiny differences among eight Planck detector maps could imitate a possible rotation in the cosmic microwave background. The independent calibration method found no significant mismatch, strengthening the measurement foundation without independently ",
-      "tags": [
-        "Cosmology & Early Universe",
-        "Gravity & Fundamental Physics"
-      ]
-    },
-    {
-      "title": "A pulsar's X-ray tail stretches for 42 light-years",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-24_stars_pulsar-xray-tail/",
-      "published": "2026-09-24T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A faint X-ray tail behind pulsar PSR J1740+1000 reaches about 42 light-years, far beyond the portion seen before. Its alignment with ultrahigh-energy gamma rays suggests that particles can stream in one direction across interstellar space instead of spreading evenly.",
-      "tags": [
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
       "title": "AI can now write code faster than humans can review it.",
       "url": "https://www.linkedin.com/posts/ojaashampiholi_ai-can-now-write-code-faster-than-humans-activity-7508529371763245056-naO2",
       "published": "2026-09-23T14:15:03.957000+00:00",
       "source": "LinkedIn",
       "excerpt": "AI can now write code faster than humans can review it. Excellent, we automated ourselves into a new queue. GitHub’s recent Copilot review updates point to where this is going: severity, re-review, validation, resolved findings. Writing the code is becoming the cheap part, provin",
       "tags": []
-    },
-    {
-      "title": "Rubin finds seven almost-dark galaxies near Virgo's M49",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-23_galaxies_rubin-almost-dark-virgo/",
-      "published": "2026-09-23T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "In Rubin LSST Data Preview 2, a team led by Minh Ngoc Le reports seven almost-dark galaxies around M49 in the Virgo Cluster. Their g-band central surface brightnesses run from about 26.9 to 28.5 mag per square arcsecond, with half-light radii of about 0.6 to 4.6 kpc and stellar m",
-      "tags": [
-        "Galaxies & Galactic Evolution"
-      ]
     },
     {
       "title": "AI Incident Reports Need to Separate Evidence From Explanation",
@@ -1253,53 +674,12 @@
       ]
     },
     {
-      "title": "Radio bursts pin a magnetic field on Beta Pictoris b",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-22_exoplanets_beta-pic-b-radio-field/",
-      "published": "2026-09-22T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "MeerKAT has localized auroral radio bursts to the giant planet Beta Pictoris b, about 20 parsecs away. The emission reaches 3.5 GHz and implies a magnetic field of at least about 1.25 kilogauss, the first direct field-strength measurement for an exoplanet.",
-      "tags": [
-        "Exoplanets"
-      ]
-    },
-    {
       "title": "“The model behaved strangely” is not an incident report.",
       "url": "https://www.linkedin.com/posts/ojaashampiholi_the-model-behaved-strangely-is-not-an-incident-activity-7507797156217528320-mZhL",
       "published": "2026-09-21T13:45:30.112000+00:00",
       "source": "LinkedIn",
       "excerpt": "“The model behaved strangely” is not an incident report. As AI systems get more autonomy, I think incident reporting needs to become much more rigorous. A useful report should let another team reconstruct what happened without inheriting your assumptions about why it happened. I’",
       "tags": []
-    },
-    {
-      "title": "Black holes big and small may launch jets by the same rule",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-21_black-holes_universal-jet-rule/",
-      "published": "2026-09-21T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A study of stars torn apart by giant black holes finds jets switching on at two points in the feeding cycle: once at very high rates, and again near 2 percent of the Eddington limit. Stellar-mass black holes in the Milky Way already change state near that same 2 percent mark.",
-      "tags": [
-        "Black Holes"
-      ]
-    },
-    {
-      "title": "Supernova bubbles may keep Andromeda's gas in motion",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-20_galaxies_andromeda-supernova-turbulence/",
-      "published": "2026-09-20T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Using China's FAST radio telescope and the Karl G. Jansky Very Large Array, a Tsinghua-led team mapped 118 expanding superbubbles in Andromeda. The energy those bubbles deliver lines up with the energy needed to keep the galaxy's neutral hydrogen turbulent, in magnitude and acros",
-      "tags": [
-        "Galaxies & Galactic Evolution"
-      ]
-    },
-    {
-      "title": "The Solar System sorted its building blocks from the start",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-19_solar-system_planetesimal-sorting/",
-      "published": "2026-09-19T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Meteorite chemistry, reported in a Nature Astronomy paper dated 18 September 2026, says the Solar System sorted its raw materials within the first million years. The earliest small bodies were already rich in heat-processed rocky beads and held much less fine, ice-rich dust than ",
-      "tags": [
-        "Solar System & Planetary Science",
-        "Planet Formation"
-      ]
     },
     {
       "title": "Meta’s trillion-parameter ads ranker isn’t interesting merely because it is enormous.",
@@ -1310,44 +690,12 @@
       "tags": []
     },
     {
-      "title": "The youngest known planet is still forming in its disk",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-18_exoplanets_elias-2-24-b-youngest-planet/",
-      "published": "2026-09-18T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Astronomers have confirmed Elias 2-24 b, a planet about Jupiter's mass and less than a million years old, still inside the disk around its star, 450 light-years away. It is the youngest known planet. The previous record holders, four worlds at PDS 70 and WISPIT 2, are all more th",
-      "tags": [
-        "Exoplanets",
-        "Planet Formation"
-      ]
-    },
-    {
-      "title": "A simulation grows early black holes from heavy seeds",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-17_black-holes_little-red-dots-heavy-seeds/",
-      "published": "2026-09-17T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Webb keeps finding giant black holes, and compact red sources called little red dots, at times when a stellar-mass seed growing at a modest rate should not yet be huge. A Nature simulation grows heavy seeds from unusually massive first stars, lets them feed furiously for a short ",
-      "tags": [
-        "Black Holes",
-        "Cosmology & Early Universe"
-      ]
-    },
-    {
       "title": "I’ve seen marketing measurement methods disagree.",
       "url": "https://www.linkedin.com/posts/ojaashampiholi_seven-slide-diagram-explaining-mmm-closed-activity-7505977544475566080-b3Yy",
       "published": "2026-09-16T13:15:00.864000+00:00",
       "source": "LinkedIn",
       "excerpt": "I’ve seen marketing measurement methods disagree. Sometimes the conflict wasn’t in the model. It started in the definitions, the same channel received different credit because outcome windows and metric scopes varied across teams. That is a measurement-system problem. Google’s la",
       "tags": []
-    },
-    {
-      "title": "Webb finds brown dwarfs only about twice Jupiter's mass",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-16_stars_tiny-brown-dwarfs/",
-      "published": "2026-09-16T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "In the star-forming region IC 348, about 1,000 light-years away in Perseus, Webb has found brown dwarfs with masses down to about twice Jupiter's, or 0.19 percent of the Sun's mass. They are the least massive brown dwarfs known, lighter than star-formation models predicted, and o",
-      "tags": [
-        "Stars & Stellar Evolution"
-      ]
     },
     {
       "title": "TimesFM-3 isn’t interesting because a transformer can forecast but because forecasting may be moving from “train a model for this dataset” to “bring the dataset to a pretrained model.”",
@@ -1366,26 +714,6 @@
       "tags": []
     },
     {
-      "title": "Feeding black holes may help build rings of new stars",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-15_black-holes_star-forming-rings/",
-      "published": "2026-09-15T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "MUSE maps of nine nearby galaxies show the same layout around their feeding central black holes: rings or arcs of new stars, cones of black-hole radiation, and fast shocks in the gas. The pattern suggests these black holes sometimes help compress gas into stars, alongside the bet",
-      "tags": [
-        "Black Holes"
-      ]
-    },
-    {
-      "title": "NASA and IBM released an open AI model trained on the Moon",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-14_solar-system_lunar-ai-model/",
-      "published": "2026-09-14T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "NASA and IBM have released an open-source AI model trained mostly on 17 years of Lunar Reconnaissance Orbiter images, plus data from other Moon missions. Researchers can adapt it to map craters, spot odd volcanic patches, and estimate where polar ice might stay stable, using far ",
-      "tags": [
-        "Solar System & Planetary Science"
-      ]
-    },
-    {
       "title": "Google DeepMind may have crossed AI’s most consequential threshold, recursive self-improvement (RSI) but there’s no public evidence yet; as someone building self-auditing and correcting workflows, I want to study this closely: what evidence would convince you?",
       "url": "https://www.linkedin.com/posts/ojaashampiholi_google-deepmind-may-have-crossed-ais-most-activity-7504946546459910144-0C67",
       "published": "2026-09-13T16:58:11.821000+00:00",
@@ -1394,112 +722,12 @@
       "tags": []
     },
     {
-      "title": "Around half of neutron stars may form as magnetars",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-13_stars-magnetars-neutron-stars/",
-      "published": "2026-09-13T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A Nature Astronomy study finds that magnetars, neutron stars with extremely strong magnetic fields, could make up around half the neutron star population. The figure comes from a simulation of how these remnants evolve, not from a fresh headcount. If it holds, magnetars are commo",
-      "tags": [
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
-      "title": "A proto-supercluster caught while the universe was 2.1 billion years old",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-12_cosmology_proto-supercluster-cosmos-z3-1-a/",
-      "published": "2026-09-12T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "COSMOS-z3.1-A is a proto-supercluster, a clumpy gathering of galaxies that has not finished merging, seen when the universe was 2.1 billion years old. ODIN imaging and follow-up spectra from DESI, Gemini South, and Keck place it earlier than the proto-supercluster Hyperion. Its m",
-      "tags": [
-        "Cosmology & Early Universe"
-      ]
-    },
-    {
-      "title": "Tiny worlds beyond Neptune still carry the colors of their birth",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-11_solar-system_tiny-worlds-beyond-neptune/",
-      "published": "2026-09-11T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Hubble and Webb together found 27 previously unknown worlds beyond Neptune, some only about 5 kilometres across, in the deepest survey of these bodies so far. Their surface colors match the relations seen in much larger objects, in both the cold and the hot dynamical families. Th",
-      "tags": [
-        "Solar System & Planetary Science"
-      ]
-    },
-    {
-      "title": "Chandra's archive hid 84 ultralow-energy sources in six galaxies",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-10_stars-stellar-evolution_chandra-hypersoft-sources/",
-      "published": "2026-09-10T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "A search of the public Chandra archive found 84 hypersoft X-ray sources in six galaxies, including the spirals M31 and M101. They show up at the lowest X-ray energies and disappear at higher ones, with most of their power in ultraviolet light that gas between the stars absorbs. T",
-      "tags": [
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
-      "title": "Fast radio bursts trace ordinary matter the galaxies have pushed around",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-09_cosmology_fast-radio-bursts-hidden-matter/",
-      "published": "2026-09-09T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "About 100 fast radio bursts, millisecond radio flashes from distant galaxies, carry a delay that counts electrons along the path. A Nature Astronomy analysis uses that delay to measure how galactic feedback smooths ordinary matter around and between galaxies. The smoothing is rea",
-      "tags": [
-        "Cosmology & Early Universe"
-      ]
-    },
-    {
-      "title": "Two massive stars still forming look captured, not born as a pair",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-08_stars-stellar-evolution_massive-binary-capture/",
-      "published": "2026-09-08T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "ALMA, the VLA, JWST, and the VLT mapped IRAS 07299-1651, two massive protostars still growing inside a molecular cloud. Nearly eight years of positions show an elongated orbit, and the disks around the two stars tilt relative to each other and to that orbit. A shared birth in one",
-      "tags": [
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
       "title": "The River That Remembers",
       "url": "https://ojaashampiholi.substack.com/p/the-river-that-remembers",
       "published": "2026-09-07T06:11:53+00:00",
       "source": "Substack",
       "excerpt": "When Ancient Warnings Outlast Modern Certainty",
       "tags": []
-    },
-    {
-      "title": "Moving sodium in PDS 70 may be comets carrying water inward",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-07_planet-formation_pds70-exocomets-water/",
-      "published": "2026-09-07T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "PDS 70, a planetary system just over five million years old and about 370 light-years away, already holds at least two gas giants. Lund University astronomers report sodium gas that appears and disappears in front of the star, a pattern consistent with icy bodies heating up and v",
-      "tags": [
-        "Planet Formation"
-      ]
-    },
-    {
-      "title": "One odd event in a xenon tank, and nobody is calling it dark matter",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-06_fundamental-physics_lz-dark-matter-candidate/",
-      "published": "2026-09-06T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "LUX-ZEPLIN recorded one particle interaction that known backgrounds struggle to explain. The detector holds 10 tonnes of liquid xenon nearly a mile underground in South Dakota, and this search used 220 live days from March 2023 through April 2024. The outlier is a 2.6 sigma hint,",
-      "tags": [
-        "Gravity & Fundamental Physics"
-      ]
-    },
-    {
-      "title": "The universe is making fewer stars, and the hydrogen is still there",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-05_galaxy-evolution_star-formation-hydrogen/",
-      "published": "2026-09-05T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "FAST and DESI, used together on about 2.5 million galaxies across nearly one-third of the sky, find that the cosmic star formation rate was 2.46 times higher 4.5 billion years ago than it is today. The Chinese Academy of Sciences summary rounds that factor to about 2.5. Neutral a",
-      "tags": [
-        "Galaxies & Galactic Evolution"
-      ]
-    },
-    {
-      "title": "Hubble watches a ten-sided wave grow at Saturn's south pole",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-04_solar-system_saturn-south-pole-decagon/",
-      "published": "2026-09-04T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Hubble and ground-based images show a giant ten-sided wave around Saturn's south pole, the first large regular jet polygon in the southern hemisphere. Faint signs are in data from 2023 and 2024. By 2025 the shape was much clearer. The northern hexagon has lasted more than 40 year",
-      "tags": [
-        "Solar System & Planetary Science"
-      ]
     },
     {
       "title": "From APIs to Actuators: How to Engineer AI Agents for the Physical World",
@@ -1516,67 +744,12 @@
       ]
     },
     {
-      "title": "Faint stars may hide extra mass in early massive galaxies",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-03_galaxy-evolution_hidden-mass-early-galaxies/",
-      "published": "2026-09-03T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "JWST and Very Large Telescope spectra of nine massive quiescent galaxies at a redshift of about 0.7 show excess low-mass stars in the most massive systems. The oldest, with stars formed at a redshift above 5, has the most bottom-heavy initial mass function. If similar mixes appli",
-      "tags": [
-        "Galaxies & Galactic Evolution",
-        "Stars & Stellar Evolution"
-      ]
-    },
-    {
-      "title": "JWST watches planet-forming disks lose their gas",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-02_planet-formation_jwst-disk-winds/",
-      "published": "2026-09-02T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Archival JWST spectra of 72 young Sun-like stars show gas leaving their planet-forming disks. Extended molecular hydrogen and ionized neon appear in 66 of 72 disks, conical hydrogen winds in 46, and fast neon jets in 40. Young, strongly accreting systems favor jets and mixed wind",
-      "tags": [
-        "Planet Formation"
-      ]
-    },
-    {
       "title": "Leadership Potential",
       "url": "https://ojaashampiholi.substack.com/p/leadership-potential",
       "published": "2026-09-01T09:52:20+00:00",
       "source": "Substack",
       "excerpt": "A Very Professional Misunderstanding About Merit",
       "tags": []
-    },
-    {
-      "title": "MoM-BH*-1 looks like a star powered by a buried black hole",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-01_cosmic-dawn_black-hole-star-mom-bh-1/",
-      "published": "2026-09-01T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "JWST's MoM survey found MoM-BH*-1, an extremely red object seen about 660 million years after the Big Bang. It shows the deepest Balmer break yet, almost no metals, and about 100 billion times more energy than fusion in a known star can produce. The best-matching model is a black",
-      "tags": [
-        "Black Holes",
-        "Cosmology & Early Universe"
-      ]
-    },
-    {
-      "title": "Roman launches toward L2 to survey the dark universe",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-08-31_space-observatory_roman-launches-to-map-the-dark-universe/",
-      "published": "2026-08-31T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "NASA's Nancy Grace Roman Space Telescope launched on 30 August 2026 aboard a Falcon Heavy and is traveling to the Sun-Earth L2 point, about one million miles from Earth. Roman pairs a wide field with sharp infrared imaging to survey dark energy, dark matter, and exoplanets. Commi",
-      "tags": [
-        "Telescopes & Observatories",
-        "Cosmology & Early Universe",
-        "Exoplanets"
-      ]
-    },
-    {
-      "title": "Earth may have slipped outside the Sun's protective bubble",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/earth-heliosphere/",
-      "published": "2026-08-30T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Simulations from NASA's SHIELD center follow the Sun through the Milky Way and find dense interstellar clouds at about 2 to 3, 6 to 7, and 13 to 14 million years ago. Each time, the heliosphere, the bubble blown by the solar wind, may have shrunk inside Earth's orbit. Elements co",
-      "tags": [
-        "Sun & Space Weather",
-        "Astrobiology & Habitability"
-      ]
     },
     {
       "title": "The Language AI Agents Speak",
@@ -1590,27 +763,6 @@
         "generative-ai-tools",
         "agentic-ai",
         "machine-learning"
-      ]
-    },
-    {
-      "title": "Hubble identifies the Milky Way's earliest confirmed major merger",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/milky-way-earliest-major-merger/",
-      "published": "2026-08-29T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "Hubble ages and metallicities for 39 globular clusters in the inner Milky Way point to a dwarf galaxy, LKH, that merged with the Galaxy about 11.8 billion years ago. NASA's account puts that dwarf at roughly 500 million solar masses in stars and says the result pushes the confirm",
-      "tags": [
-        "Galaxies & Galactic Evolution"
-      ]
-    },
-    {
-      "title": "S301 may let astronomers measure the spin of Sagittarius A*",
-      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/s301-sagittarius-a-star-spin/",
-      "published": "2026-08-28T00:00:00+00:00",
-      "source": "Cosmic Notebook",
-      "excerpt": "S301 is the fastest known star in the Milky Way. At its closest approach to Sagittarius A*, it moves at about 25,000 kilometres per second, a bit over 8 percent of light speed, on an 8.7-year orbit that comes in near Saturn's distance. ESO reported the star on 19 August 2026. Lat",
-      "tags": [
-        "Black Holes",
-        "Gravity & Fundamental Physics"
       ]
     },
     {
@@ -1644,33 +796,6 @@
       "source": "LinkedIn",
       "excerpt": "“AI writes the design doc, AI writes the code, AI writes the unit tests and integration tests. AI also reviews the PR. So when does the software engineer come into the loop?” I got this question in my DMs today, and I think it points to a bigger shift in AI coding and software en",
       "tags": []
-    },
-    {
-      "title": "The Impossible Art of Teaching Machines to Hear Like Humans",
-      "url": "https://ojaashampiholi.medium.com/the-impossible-art-of-teaching-machines-to-hear-like-humans-2456a05f7b0f",
-      "published": "2025-07-27T18:30:47+00:00",
-      "source": "Medium",
-      "excerpt": "Picture this: you’re at a loud dinner party. The kind where four people are talking over each other, someone’s dog is barking at nothing…",
-      "tags": [
-        "machine-learning",
-        "artificial-intelligence",
-        "linguistics",
-        "audio-processing",
-        "data-science"
-      ]
-    },
-    {
-      "title": "Forecasting 101: A Beginner’s Guide",
-      "url": "https://ojaashampiholi.medium.com/forecasting-101-a-beginners-guide-ed0e1c5dacf2",
-      "published": "2025-03-08T12:18:43+00:00",
-      "source": "Medium",
-      "excerpt": "Forecasting is a crucial tool in business and finance, enabling organizations to anticipate and prepare for future trends and changes in…",
-      "tags": [
-        "machine-learning",
-        "time-series-forecasting",
-        "finance-forecasting",
-        "data-science"
-      ]
     }
   ],
   "shown": {
@@ -1717,6 +842,33 @@
       "windowDays": 180,
       "entries": [
         {
+          "title": "Why an AI Agent Still Remembers What You Deleted",
+          "url": "https://ojaashampiholi.medium.com/why-an-ai-agent-still-remembers-what-you-deleted-2a3400474ed6",
+          "published": "2026-12-25T22:56:01+00:00",
+          "source": "Medium",
+          "excerpt": "",
+          "tags": [
+            "machine-learning",
+            "ai-agent",
+            "ai",
+            "llm"
+          ]
+        },
+        {
+          "title": "An AI Detector Mistook a 2020 Script for AI. What Does That Prove?",
+          "url": "https://ojaashampiholi.medium.com/an-ai-detector-mistook-a-2020-script-for-ai-what-does-that-prove-b0cc22f88152",
+          "published": "2026-12-21T22:41:01+00:00",
+          "source": "Medium",
+          "excerpt": "",
+          "tags": [
+            "ai",
+            "writing",
+            "technology",
+            "ethics",
+            "machine-learning"
+          ]
+        },
+        {
           "title": "Why Higher Guidance Makes AI Images Look Worse",
           "url": "https://ojaashampiholi.medium.com/why-higher-guidance-makes-ai-images-look-worse-6665fc89993d",
           "published": "2026-12-17T15:41:01+00:00",
@@ -1742,33 +894,6 @@
             "artificial-intelligence",
             "large-language-models",
             "machine-learning"
-          ]
-        },
-        {
-          "title": "Flat Oceans: Trained Neural Networks Hide Vast Regions Where Nothing Changes",
-          "url": "https://ojaashampiholi.medium.com/flat-oceans-trained-neural-networks-hide-vast-regions-where-nothing-changes-54bd913da5e2",
-          "published": "2026-12-01T23:36:01+00:00",
-          "source": "Medium",
-          "excerpt": "",
-          "tags": [
-            "neural-networks",
-            "mathematics",
-            "data-science",
-            "ai",
-            "llm"
-          ]
-        },
-        {
-          "title": "Your Agent Passed the Benchmark. Should You Ship It?",
-          "url": "https://ojaashampiholi.medium.com/your-agent-passed-the-benchmark-should-you-ship-it-92cd8e613874",
-          "published": "2026-10-12T23:16:01+00:00",
-          "source": "Medium",
-          "excerpt": "A production-readiness review for capability, permissions, evidence, and safe failure",
-          "tags": [
-            "genai",
-            "ai-agent",
-            "machine-learning",
-            "data-science"
           ]
         }
       ]
@@ -1816,46 +941,44 @@
       "windowDays": null,
       "entries": [
         {
-          "title": "Bennu carried a missing piece of life's energy chemistry",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-20_solar-system_bennu-polyphosphates/",
-          "published": "2026-12-20T00:00:00+00:00",
+          "title": "A supernova kept glowing in radio for more than two years",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-27_stars_sn-2024uwq-radio/",
+          "published": "2026-12-27T00:00:00+00:00",
           "source": "Cosmic Notebook",
-          "excerpt": "Samples returned from asteroid Bennu contain soluble chains of phosphate, including triphosphate, a component of the molecule that powers every known cell. The finding shows that useful energy chemistry can form without biology in wet asteroid material.",
-          "tags": [
-            "Solar System & Planetary Science",
-            "Astrobiology & Habitability"
-          ]
-        },
-        {
-          "title": "A white dwarf and brown dwarf were likely born as a pair",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-19_stars_v3101-cyg-brown-dwarf-origin/",
-          "published": "2026-12-19T00:00:00+00:00",
-          "source": "Cosmic Notebook",
-          "excerpt": "V3101 Cyg is a compact binary where a brown dwarf feeds matter to a white dwarf every 77 minutes. Hubble measurements and evolutionary models indicate that the companion was probably born substellar, rather than being stripped down from an ordinary star.",
+          "excerpt": "",
           "tags": [
             "Stars & Stellar Evolution"
           ]
         },
         {
-          "title": "A galaxy kept the chemistry of the first stars alive",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-18_cosmology_ump-dla-1-pristine-galaxy/",
-          "published": "2026-12-18T00:00:00+00:00",
+          "title": "Crater halos reveal buried lava on the Moon's far side",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-26_solar-system_lunar-buried-lava/",
+          "published": "2026-12-26T00:00:00+00:00",
           "source": "Cosmic Notebook",
-          "excerpt": "Astronomers found a galaxy whose neutral gas contains only about one eleven-thousandth of the Sun's carbon abundance. Its chemistry falls below a cooling threshold linked to ordinary low-mass star formation, preserving evidence of a time when the cosmos made stars differently.",
+          "excerpt": "Some craters on the Moon's far side are ringed by dark rock thrown out by impacts. A new map of the South Pole-Aitken basin uses those rings to help distinguish buried lava from plains made of impact debris.",
           "tags": [
-            "Cosmology & Early Universe",
-            "Galaxies & Galactic Evolution"
+            "Solar System & Planetary Science"
           ]
         },
         {
-          "title": "A spacecraft saw Earth's ocean glint as if it were an exoplanet",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-17_astrobiology_earth-ocean-glint/",
-          "published": "2026-12-17T00:00:00+00:00",
+          "title": "A young planet's escaping hydrogen may be falling toward its star",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-25_exoplanets_ds-tuc-hydrogen/",
+          "published": "2026-12-25T00:00:00+00:00",
           "source": "Cosmic Notebook",
-          "excerpt": "NASA's OSIRIS-APEX spacecraft observed Earth from millions of kilometres away, reducing our planet to the kind of unresolved light future telescopes will receive from rocky exoplanets. At crescent-like viewing angles, Earth's infrared spectrum brightened in a pattern supported by",
+          "excerpt": "Hubble found signs that hydrogen is moving toward the star of a young Neptune-sized planet, DS Tucanae A b. The gas likely escaped from the planet, and the researchers propose that the star's magnetic field helps guide it inward.",
           "tags": [
-            "Astrobiology & Habitability",
             "Exoplanets"
+          ]
+        },
+        {
+          "title": "An Einstein spiral points to a 23-billion-solar-mass black hole",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-24_black-holes_einstein-spiral/",
+          "published": "2026-12-24T00:00:00+00:00",
+          "source": "Cosmic Notebook",
+          "excerpt": "A foreground galaxy bends light from a galaxy behind it into a pattern that looks like a spiral. Combining that pattern with measurements of stellar motions, astronomers estimate that the foreground galaxy holds a black hole about 23 billion times as massive as the Sun. The resul",
+          "tags": [
+            "Black Holes",
+            "Gravity & Fundamental Physics"
           ]
         }
       ]
@@ -1863,45 +986,22 @@
   },
   "themes": [
     {
-      "label": "AI incident reporting framework",
-      "source": "Medium",
-      "count": 1,
-      "basis": "Google autocomplete phrase matched to a public title, excerpt, or topic tag",
-      "evidence": [
-        {
-          "title": "AI Incident Reports Need to Separate Evidence From Explanation",
-          "url": "https://ojaashampiholi.medium.com/ai-incident-reports-need-to-separate-evidence-from-explanation-f14c9632d286",
-          "published": "2026-09-22T13:11:01+00:00"
-        }
-      ]
-    },
-    {
       "label": "sub-Neptune exoplanets",
       "source": "Cosmic Notebook",
-      "count": 3,
+      "count": 1,
       "basis": "Google autocomplete phrase matched to a public title, excerpt, or topic tag",
       "evidence": [
         {
           "title": "A consistent weigh-in redraws four sub-Neptune interiors",
           "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-28_exoplanets_sub-neptune-mass-recheck/",
           "published": "2026-11-28T00:00:00+00:00"
-        },
-        {
-          "title": "A sub-Neptune circles its red dwarf backwards",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-09-27_exoplanets_gj-3090-b-retrograde/",
-          "published": "2026-09-27T00:00:00+00:00"
-        },
-        {
-          "title": "Two candidate planets may share the same orbit",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-09_exoplanets_coorbital-sub-neptunes/",
-          "published": "2026-12-09T00:00:00+00:00"
         }
       ]
     },
     {
       "label": "planet formation in protoplanetary disks",
       "source": "Cosmic Notebook",
-      "count": 12,
+      "count": 4,
       "basis": "Google autocomplete phrase matched to a public title, excerpt, or topic tag",
       "evidence": [
         {
@@ -1910,50 +1010,14 @@
           "published": "2026-12-07T00:00:00+00:00"
         },
         {
-          "title": "JWST traces carbon from a hot inner disk into a planet-forming wind",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-04_planet-formation_hops-68-carbon-wind/",
-          "published": "2026-11-04T00:00:00+00:00"
+          "title": "TESS detects 76 possible exocomet transit signals at one star",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-16_planet-formation_tess-transiting-exocomets/",
+          "published": "2026-12-16T00:00:00+00:00"
         },
         {
-          "title": "JWST finds glassy ice in a young planetary system",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-18_planet-formation_beta-pictoris-dirty-ice/",
-          "published": "2026-11-18T00:00:00+00:00"
-        }
-      ]
-    },
-    {
-      "label": "black hole jets explained",
-      "source": "Cosmic Notebook",
-      "count": 6,
-      "basis": "Google autocomplete phrase matched to a public title, excerpt, or topic tag",
-      "evidence": [
-        {
-          "title": "A cosmic lens reveals a tight black hole pair",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-10_black-holes_tight-dual-agn/",
-          "published": "2026-12-10T00:00:00+00:00"
-        },
-        {
-          "title": "Webb finds warm dust around a quiet black hole binary",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-10-01_black-holes_warm-circumbinary-dust/",
-          "published": "2026-10-01T00:00:00+00:00"
-        },
-        {
-          "title": "Molecular clouds may preserve a hidden microquasar's jet tracks",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-27_black-holes_hess-j1023-jet-fossils/",
-          "published": "2026-11-27T00:00:00+00:00"
-        }
-      ]
-    },
-    {
-      "label": "short stories about deception",
-      "source": "Substack",
-      "count": 1,
-      "basis": "Google autocomplete phrase matched to a public title, excerpt, or topic tag",
-      "evidence": [
-        {
-          "title": "The Seating Plan",
-          "url": "https://ojaashampiholi.substack.com/p/the-seating-plan",
-          "published": "2026-09-25T22:43:10+00:00"
+          "title": "JWST catches three possible newborn moons",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-11_exoplanets_storm-58-candidate-exomoons/",
+          "published": "2026-12-11T00:00:00+00:00"
         }
       ]
     }
