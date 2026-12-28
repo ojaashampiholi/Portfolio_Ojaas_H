@@ -99,6 +99,11 @@ const intro = 'Original posts published here on AI evaluation and applied machin
   .filter-row select { min-width:0; width:100%; }
   .clear { flex-basis:100%; text-align:left; }
 }
+@media(max-width:360px) {
+  .filter-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; }
+  .filter-row label:first-child { grid-column:1/-1; }
+  .filter-row .clear { justify-self:end; padding-inline:.4rem; }
+}
 .blog-links { display:flex; flex-wrap:wrap; gap:0 1rem; margin-top:1rem; }
 .blog-links a { min-height:44px; display:inline-flex; align-items:center; }
 </style>
