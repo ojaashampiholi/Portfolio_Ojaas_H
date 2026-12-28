@@ -1,0 +1,65 @@
+name: Review blog filters
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'src/pages/blog/**'
+      - 'src/data/blog-topics.ts'
+      - 'src/content/writing/**'
+      - 'public/blog-filters.js'
+      - 'scripts/*blog*'
+      - 'scripts/verify.py'
+      - '.github/workflows/blog-filter-check.yml'
+permissions:
+  contents: read
+jobs:
+  blog-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: https://ojaashampiholi.github.io
+      BASE_PATH: /Portfolio_Ojaas_H
+      PUBLIC_INDEXABLE: 'true'
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: proposed
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build baseline
+        working-directory: baseline
+        run: |
+          npm ci
+          npx astro build
+          python3 scripts/verify.py
+      - name: Build and test proposed snapshot
+        working-directory: proposed
+        run: |
+          npm ci
+          npm run check
+          node scripts/test-blog-filters.mjs
+          npx astro build
+          python3 scripts/verify.py
+      - name: Install browser for responsive tests
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Exercise filters and capture before/after
+        run: python proposed/scripts/verify-blog-responsive.py --before baseline/dist --after proposed/dist --output visual-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blog-filter-responsive-evidence
+          path: visual-evidence
+          if-no-files-found: warn
+          retention-days: 7
