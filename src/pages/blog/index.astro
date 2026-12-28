@@ -61,7 +61,9 @@ const intro = 'Original posts published here on AI evaluation and applied machin
 
 <style>
 [hidden] { display:none !important; }
-.filters { display:grid; gap:.72rem; margin:.9rem 0 1rem; }
+#blog.section { padding-block:2rem 1.2rem; }
+#posts-heading { font-size:clamp(1.45rem,2.7vw,2rem); }
+.filters { display:grid; gap:.55rem; margin:.65rem 0 .8rem; }
 .search-label,.filter-label { font-weight:650; color:var(--muted); font-size:.85rem; }
 .filters input,.filters select,.topic-chips button,.clear { font:inherit; color:var(--ink); font-size:.9rem; min-height:44px; border:1px solid var(--rule); border-radius:6px; background:var(--paper); padding:.45rem .65rem; }
 .filters input { width:100%; max-width:100%; }
@@ -83,10 +85,20 @@ const intro = 'Original posts published here on AI evaluation and applied machin
 .article-list > li[data-format="Field note"] { border-top-color:var(--coral); }
 .article-list h3 { font-size:clamp(1.15rem,2vw,1.45rem); overflow-wrap:anywhere; }
 .card-topics { padding:0; margin:auto 0 0; padding-top:.5rem; display:flex; flex-wrap:wrap; list-style:none; gap:.35rem; }
+.card-topics li { border:0; padding:0; margin:0; }
 .card-topics a { min-height:44px; display:inline-flex; align-items:center; color:var(--accent); font-size:.82rem; padding:.18rem .5rem; border:1px solid var(--rule); border-radius:6px; background:var(--wash); text-decoration:none; }
 .card-topics a:hover { text-decoration:underline; }
-@media(max-width:680px) { .article-list { grid-template-columns:1fr; gap:.65rem; } .filter-row label { flex:1 1 9rem; } }
-@media(max-width:380px) { .filter-row label { flex-basis:100%; justify-content:space-between; } .filter-row select { min-width:0; } }
+@media(max-width:680px) {
+  #blog.section { padding-block:1.1rem .8rem; }
+  .article-list { grid-template-columns:1fr; gap:.65rem; }
+  .article-list > li { padding:.8rem; }
+  .topic-chips { gap:.28rem; }
+  .topic-chips button { font-size:.82rem; padding-inline:.45rem; }
+  .filter-row { gap:.35rem .6rem; }
+  .filter-row label { flex:1 1 0; min-width:0; flex-direction:column; align-items:stretch; gap:.2rem; }
+  .filter-row select { min-width:0; width:100%; }
+  .clear { flex-basis:100%; text-align:left; }
+}
 .blog-links { display:flex; flex-wrap:wrap; gap:0 1rem; margin-top:1rem; }
 .blog-links a { min-height:44px; display:inline-flex; align-items:center; }
 </style>
