@@ -9,6 +9,11 @@ import {sitePath} from '../../data/paths';
 <Base title="LLM judge disagreement and human review" description="Ojaas Hampiholi’s independent VariErr NLI reproduction and a proposed test of when AI judge disagreement should trigger human review.">
   <div class="wrap research-page">
     <PortfolioPageHeading title="Research" intro="At a fixed human-review budget, can disagreement between AI judges help catch more mistakes than one strong judge?"><div class="research-links"><a href={contactHref('research')}>Discuss PhD supervision or collaboration</a></div></PortfolioPageHeading>
+    <nav class="research-map" aria-label="Research evidence by stage">
+      <a href="#research-brief"><span>Completed replay</span><strong>Results and methods</strong></a>
+      <a href="#proposed-study"><span>Proposed</span><strong>Study design</strong></a>
+      <a href="#current-work"><span>In progress</span><strong>Separate pilot</strong></a>
+    </nav>
 
     <section id="research-brief" class="research-block start-here" aria-labelledby="selected-heading">
       <p class="eyebrow">Completed · Archived-score replay</p>
@@ -80,9 +85,9 @@ import {sitePath} from '../../data/paths';
 
     <section class="research-block" aria-labelledby="contact-heading">
       <h2 id="contact-heading">Get in touch</h2>
-      <p>I’m interested in PhD supervision and collaborations on AI evaluation and human review.</p>
+      <p>I welcome research conversations about AI evaluation, human review and related study designs.</p>
       <a class="text-link" href={contactHref('research')}>Discuss PhD supervision or collaboration</a>
-      <p class="related"><strong>Related:</strong> <a href={sitePath(`/work/${litlens.slug}/`)}>LitLens, my research-reading tool</a> · <a href={evaluationEssay.url}>My Medium essay on production readiness</a> · <a href={sitePath('/blog/')}>Portfolio blog</a></p>
+      <p class="related"><strong>Related:</strong> <a href={sitePath(`/work/${litlens.slug}/`)}>LitLens, my research-reading tool</a> · <a href={evaluationEssay.url}>My Medium essay on production readiness</a> · <a href={sitePath('/blog/llm-judge-agreement-accuracy/')}>When should you trust a panel of AI judges?</a> · <a href={sitePath('/blog/')}>Portfolio blog</a></p>
     </section>
     </div>
   </div>
@@ -90,6 +95,11 @@ import {sitePath} from '../../data/paths';
 
 <style>
   .research-page { padding-bottom:1.5rem; }
+  .research-map { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem; margin:0 0 .75rem; }
+  .research-map a { display:flex; flex-direction:column; min-height:44px; border:1px solid var(--rule); border-top:2px solid var(--accent); background:var(--wash); padding:.45rem .65rem; text-decoration:none; color:var(--accent); }
+  .research-map span { font-size:.75rem; color:var(--muted); line-height:1.4; }
+  .research-map strong { font-size:.9rem; line-height:1.3; text-decoration:underline; text-underline-offset:.16em; }
+  @media(max-width:420px) { .research-map { grid-template-columns:1fr; gap:.25rem; } .research-map a { flex-direction:row; align-items:center; justify-content:space-between; gap:.3rem; } }
   .research-block { min-width:0; padding:1.25rem 0; border-top:1px solid var(--rule); scroll-margin-top:1rem; }
   .research-block h2 { font-family:Nunito,sans-serif; font-size:clamp(1.4rem,3vw,2rem); margin-bottom:.45rem; }
   .research-block p + p { margin-top:.65rem; }
