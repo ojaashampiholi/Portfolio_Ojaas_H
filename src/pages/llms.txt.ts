@@ -27,8 +27,8 @@ export const GET:APIRoute=async({site})=>{
     ...posts.map(post=>`- ${origin}/blog/${post.id}/`),
     `- ${origin}/rss.xml`,
     '',
-    '## Search phrases',
-    'Autocomplete phrases kept only where a project or a public piece matches.',
+    '## Topics and evidence',
+    'Topics represented by published work; links point to the corresponding evidence.',
     ...expertiseTerms.map(term=>`- ${term.query}: ${origin}${term.href}`),
     ...writing.themes.filter(theme=>theme.source==='LinkedIn'||theme.source==='Medium').map(theme=>`- ${theme.label}: ${theme.evidence[0].url}`),
     '',
@@ -38,7 +38,7 @@ export const GET:APIRoute=async({site})=>{
     '## Same person',
     ...identities.map(item=>`- ${item.name}: ${item.url}`),
     '',
-    'Indexing follows /robots.txt. A preview build asks crawlers not to index the site.',
+    'The HTML pages and canonical links are authoritative. Robots controls are defined at the host root; this project path cannot govern other projects on the host.',
   ];
   return new Response(lines.join('\n')+'\n',{headers:{'Content-Type':'text/plain; charset=utf-8'}});
 };
