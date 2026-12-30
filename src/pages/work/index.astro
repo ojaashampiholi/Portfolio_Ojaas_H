@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import PortfolioPageHeading from '../../components/PortfolioPageHeading.astro';
 import SearchTerms from '../../components/SearchTerms.astro';
-import {profile, projects} from '../../data/profile';
+import {projects} from '../../data/profile';
+import {contactHref} from '../../data/contact';
 import { reviewQueue } from '../../data/portfolio-paths';
 import {sitePath} from '../../data/paths';
 const roles = ['customer-intelligence','payments-ml'].map(slug=>projects.find(project=>project.slug===slug)!);
@@ -15,11 +16,11 @@ const independent = projects.filter(project=>project.workplace==='Independent ex
 <div class="industry-heading"><h2 id="industry-heading">Team leadership and delivery</h2></div>
 <div class="leadership-grid">
 <div class="role-fit">
-  <p class="eyebrow">Roles I’m looking for</p>
-  <p>I’m interested in <strong>Applied ML Manager</strong> and <strong>Data Science Manager</strong> roles where I can develop a team and stay close to technical decisions.</p>
+  <p class="eyebrow">Leadership opportunities</p>
+  <p>I welcome conversations about <strong>Applied ML Manager</strong> and <strong>Data Science Manager</strong> roles where I can develop a team and stay close to technical decisions.</p>
   <nav class="industry-actions" aria-label="Industry résumé and contact">
     <a href={sitePath('/resume.pdf')}>Industry résumé (PDF)</a>
-    <a href={`mailto:${profile.email}?subject=Applied%20ML%20leadership`}>Discuss a management role</a>
+    <a href={contactHref('industry')}>Discuss leadership</a>
   </nav>
 </div>
 <ul class="leadership-scope">
