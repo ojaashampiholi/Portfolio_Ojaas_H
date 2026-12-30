@@ -17,10 +17,10 @@ export const featuredWriting = [
   },
 ] as const;
 
-export type WritingRow = { title: string; href: string; published: string; source: string; format: string };
+export type WritingRow = { title: string; href: string; published: string; source: string; format: string; tags?: string[]; excerpt?: string };
 const externalSources = new Set(['Medium', 'LinkedIn']);
 
-function articleKey(href: string): string {
+export function articleKey(href: string): string {
   const url = new URL(href, 'https://portfolio.invalid');
   const path = url.pathname.replace(/\/+$/, '').toLowerCase();
   if (url.hostname === 'medium.com' || url.hostname.endsWith('.medium.com')) {
@@ -32,6 +32,7 @@ function articleKey(href: string): string {
     const id = path.match(/(?:activity|ugcpost)[-:](\d+)/)?.[1];
     if (id) return `linkedin:${id}`;
   }
+  if (url.hostname === "portfolio.invalid" && /\/blog\/[^/]+$/.test(path)) return "portfolio:" + path.split("/").pop();
   return `${url.hostname.replace(/^www\./, '')}${path}`;
 }
 
@@ -41,11 +42,11 @@ export async function technicalWriting({ excludeFeatured = false } = {}): Promis
     href: sitePath(`/blog/${post.id}/`),
     published: post.data.published.toISOString(),
     source: 'Portfolio blog',
-    format: post.data.format ?? 'Post'
+    format: post.data.format ?? 'Post', tags:post.data.tags, excerpt:post.data.takeaway ?? post.data.description
   }));
   const external = snapshot.entries
     .filter(entry => externalSources.has(entry.source) && Number.isFinite(Date.parse(entry.published)) && Date.parse(entry.published) <= Date.now())
-    .map(entry => ({ title: entry.title, href: entry.url, published: entry.published, source: entry.source, format: entry.source === 'Medium' ? 'Essay' : 'Short post' }));
+    .map(entry => ({ title: entry.title, href: entry.url, published: entry.published, source: entry.source, format: entry.source === 'Medium' ? 'Essay' : 'Short post', tags:entry.tags, excerpt:entry.excerpt }));
   // Preserve curated URLs and labels when the same article is also in a feed.
   const featured = new Set(excludeFeatured ? featuredWriting.map(post => articleKey(sitePath(post.path))) : []);
   const unique = new Map<string, WritingRow>();
@@ -53,7 +54,10 @@ export async function technicalWriting({ excludeFeatured = false } = {}): Promis
   for (const post of [...local, ...archivedPicks, ...external]) {
     const key = articleKey(post.href);
     const date = Date.parse(post.published);
-    if (Number.isFinite(date) && date <= now && !featured.has(key) && !unique.has(key)) unique.set(key, post);
+    if (!Number.isFinite(date) || date > now || featured.has(key)) continue;
+    const existing = unique.get(key);
+    if (!existing) unique.set(key, post);
+    else unique.set(key, {...existing, tags:[...new Set([...(existing.tags ?? []), ...(post.tags ?? [])])], excerpt:existing.excerpt || post.excerpt});
   }
   return [...unique.values()].sort((a, b) => Date.parse(b.published) - Date.parse(a.published) || a.title.localeCompare(b.title, 'en'));
 }
