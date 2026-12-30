@@ -117,6 +117,78 @@ def verify_contact(page, route, origin, width, height, output):
     page.evaluate("document.fonts.ready")
 
 
+def verify_evidence(page, version, route, origin, width, height, output):
+    selectors = {
+        "": ("#speaking-teaching", ".speaking-link"),
+        "about/": ("#what-drives-me", ".timeline"),
+        "work/": (".industry-proof", ".industry-cases"),
+        "research/": (".research-map", "#research-brief"),
+    }
+    if route not in selectors:
+        return
+    after, before = selectors[route]
+    section = page.locator(after if version == "after" else before).first
+    assert section.count() == 1, (version, route)
+    section.scroll_into_view_if_needed()
+    name = route.strip("/") or "home"
+    page.screenshot(path=str(output / f"{version}-{width}-{name}-evidence.png"))
+    section.screenshot(path=str(output / f"{version}-{width}-{name}-evidence-section.png"))
+    page.goto(origin + route, wait_until="load")
+    page.evaluate("document.fonts.ready")
+    if version != "after":
+        return
+    if route == "":
+        invitation = page.locator(".hero-invitation a")
+        assert inside_first_view(invitation, width, height), (width, "speaking navigation not first view")
+        invitation.click()
+        assert page.url == origin + "#speaking-teaching"
+        section = page.locator("#speaking-teaching")
+        assert section.locator("article").count() == 2
+        valid_subject(section.get_by_role("link", name="Discuss a conference or speaking invitation"), CONTACT_SUBJECTS["Discuss speaking"])
+        valid_subject(section.get_by_role("link", name="Discuss teaching or a workshop"), CONTACT_SUBJECTS["Discuss teaching"])
+        valid_subject(section.get_by_role("link", name="Discuss technical mentoring"), CONTACT_SUBJECTS["Discuss mentoring"])
+        assert "25 professionals" in section.inner_text()
+        assert page.locator(".selected-writing.compact article").count() == 3
+        selected = page.locator(".selected-writing.compact")
+        selected.screenshot(path=str(output / f"after-{width}-home-selected-writing.png"))
+        targets = [
+            ("Read the evidence behind the topic", "blog/varierr-judge-disagreement/"),
+            ("Another topic: what to ship when a simpler baseline wins", "work/customer-intelligence/#retailer-segmentation"),
+            ("Explore teaching and mentorship experience", "work/#people-leadership"),
+            ("More speaking topics and a short bio", "about/#speaking-title"),
+        ]
+        for label, href in targets:
+            section.get_by_role("link", name=label, exact=False).click()
+            assert page.url == origin + href, (label, page.url)
+            page.goto(origin + route, wait_until="load")
+            page.evaluate("document.fonts.ready")
+    elif route == "about/":
+        assert page.locator(".about-values article").count() == 3
+        assert page.locator(".about-interests article").count() == 2
+        for fragment in ["what-drives-me", "outside-work", "contact-title"]:
+            page.locator(f'.about-links a[href="#{fragment}"]').click()
+            assert page.url == origin + "about/#" + fragment
+        page.locator(".about-values a").first.click()
+        assert page.url == origin + "work/customer-intelligence/#retailer-segmentation"
+    elif route == "work/":
+        assert page.locator(".industry-proof article").count() == 2
+        assert page.locator(".industry-proof dt").all_text_contents() == ["Problem", "My role", "Evidence"] * 2
+        assert page.locator(".industry-proof .scope-note").count() == 2
+        assert "0.92" in page.locator(".industry-proof").inner_text()
+        page.get_by_role("link", name="Read the payment ranking case", exact=True).click()
+        assert page.url == origin + "work/payments-ml/"
+        valid_subject(page.get_by_role("link", name="Discuss applied ML leadership", exact=True), CONTACT_SUBJECTS["Discuss leadership"])
+    elif route == "research/":
+        assert page.locator(".research-map a").count() == 3
+        for fragment in ["research-brief", "proposed-study", "current-work"]:
+            page.locator(f'.research-map a[href="#{fragment}"]').click()
+            assert page.url == origin + "research/#" + fragment
+            assert page.locator(f"#{fragment}").count() == 1
+        assert page.locator(".replay-counts dd").all_text_contents() == ["36", "29", "27"]
+    page.goto(origin + route, wait_until="load")
+    page.evaluate("document.fonts.ready")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--before", type=pathlib.Path, required=True)
@@ -161,6 +233,9 @@ def main():
                                 if version == "after":
                                     verify_contact(page, route, origin, width, height, args.output)
                                     summary["contactHeader"] = True
+                                verify_evidence(page, version, route, origin, width, height, args.output)
+                                if version == "after" and route in ("","about/","work/","research/"):
+                                    summary["evidenceJourneys"] = True
                                 if version == "after" and route in SCREENS and route.startswith("blog/") and route != "blog/":
                                     assert summary["nextLinks"] == 3 and summary["topics"] >= 3, (route, summary)
                                 if version == "after":
@@ -183,7 +258,7 @@ def main():
                                     section = page.locator(".case-next")
                                     assert section.count() == 1, route
                                     links = section.locator("a")
-                                    assert (links.count() >= 3 if version == "before" else links.count() == 4), (version, route)
+                                    assert (links.count() >= 3 if version == "before" else links.count() == 5), (version, route)
                                     section.scroll_into_view_if_needed()
                                     page.screenshot(path=str(args.output / f"{version}-{width}-{name}-links.png"))
                                     if version == "after" and width == 390:

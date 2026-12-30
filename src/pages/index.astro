@@ -11,9 +11,13 @@ const samsungDecision = sitePath('/work/customer-intelligence/') + '#retailer-se
 <Base title={profile.headline} description={homeDescription}>
   <div class="wrap portfolio-home">
     <section class="path-hero" aria-labelledby="home-title">
-      <p class="home-kicker">Data Scientist at Samsung · Previously Amazon</p>
+      <div class="hero-message"><p class="home-kicker">Data Scientist at Samsung · Previously Amazon</p>
       <h1 id="home-title">Building reliable AI, from research to production.</h1>
-      <p class="home-intro">I lead applied ML work for Samsung TV and previously built payment ranking systems at Amazon. My independent research studies when AI judgments need human review.</p>
+      <p class="home-intro">I lead applied ML work for Samsung TV and previously built payment ranking systems at Amazon. My independent research studies when AI judgments need human review.</p></div>
+      <aside class="hero-invitation" aria-label="Speaking and teaching">
+        <p>For conferences, panels and workshops: reliable AI, production ML and practical evaluation.</p>
+        <a href="#speaking-teaching">Speaking, conferences &amp; teaching <span aria-hidden="true">→</span></a>
+      </aside>
     </section>
 
     <nav class="path-jumps" aria-label="Explore or contact by portfolio path">
@@ -57,7 +61,32 @@ const samsungDecision = sitePath('/work/customer-intelligence/') + '#retailer-se
       </section>
     </div>
 
-    <p class="speaking-link"><a href={`${sitePath('/about/')}#contact-title`}>Speaking, teaching and mentoring</a><span>Talks, workshops and technical development</span></p>
+    <section id="speaking-teaching" class="speaking-section" tabindex="-1" aria-labelledby="speaking-teaching-title">
+      <div class="speaking-head">
+        <p class="home-kicker">Speaking · Conferences · Teaching · Mentoring</p>
+        <h2 id="speaking-teaching-title">Making complex AI decisions understandable</h2>
+        <p>For talks and workshops, I draw on production ML decisions and the questions I explore in independent research. I also enjoy helping people develop their technical judgment.</p>
+      </div>
+      <div class="speaking-grid">
+        <article>
+          <p class="home-kicker">For conferences &amp; panels</p>
+          <h3>When should we trust an AI judgment?</h3>
+          <p>A practical discussion about human review, evaluator disagreement and the limits of benchmark agreement.</p>
+          <a href={sitePath(varierr.path)}>Read the evidence behind the topic</a>
+          <a href={samsungDecision}>Another topic: what to ship when a simpler baseline wins</a>
+          <a href={contactHref('speaking')}>Discuss a conference or speaking invitation</a>
+        </article>
+        <article>
+          <p class="home-kicker">For classrooms &amp; technical teams</p>
+          <h3>Learning by examining real decisions</h3>
+          <p>I taught data visualization as a graduate teaching assistant and led an AI upskilling program for 25 professionals.</p>
+          <a href={`${sitePath('/work/')}#people-leadership`}>Explore teaching and mentorship experience</a>
+          <a href={contactHref('teaching')}>Discuss teaching or a workshop</a>
+          <a href={contactHref('mentoring')}>Discuss technical mentoring</a>
+        </article>
+      </div>
+      <a class="speaking-more" href={`${sitePath('/about/')}#speaking-title`}>More speaking topics and a short bio <span aria-hidden="true">→</span></a>
+    </section>
     <SelectedWriting compact />
   </div>
 </Base>
@@ -71,12 +100,15 @@ const samsungDecision = sitePath('/work/customer-intelligence/') + '#retailer-se
     --home-panel: #fdfcf8;
   }
   :global(html:has(.portfolio-home)) { background: #f8f6ef; }
-  .path-hero { padding: clamp(1.45rem, 3.5vw, 2.55rem) 0 clamp(1rem, 2.5vw, 1.72rem); }
+  .path-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(12rem,25%); gap:clamp(.8rem,2vw,1.5rem); align-items:end; padding: clamp(1.45rem, 3.5vw, 2.55rem) 0 clamp(1rem, 2.5vw, 1.72rem); }
   .home-kicker { color: var(--home-teal); font: 700 .71rem/1.45 "Source Sans 3", Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
   .path-hero h1 {
     color: var(--home-ink); font: 500 clamp(2.35rem, 5.3vw, 4.12rem)/.99 Georgia, serif;
     letter-spacing: -.048em; max-width: 22ch; margin: .68rem 0 .78rem;
   }
+  .hero-invitation { border-left:2px solid var(--home-line); padding:0 0 0 .85rem; align-self:center; min-width:0; }
+  .hero-invitation p { color:var(--home-muted); font-size:.9rem; line-height:1.38; }
+  .hero-invitation a { display:inline-flex; align-items:center; min-height:44px; color:var(--home-teal); font-weight:650; font-size:.9rem; text-underline-offset:.16em; }
   .home-intro { color: var(--home-muted); font-size: 1rem; line-height: 1.47; max-width: 67ch; }
   .portfolio-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.05rem; }
   .portfolio-path {
@@ -88,19 +120,35 @@ const samsungDecision = sitePath('/work/customer-intelligence/') + '#retailer-se
   .path-heading h2 { font: 500 clamp(1.55rem, 2.5vw, 1.95rem)/1.08 Georgia, serif; letter-spacing: -.035em; margin-top: .45rem; }
   .path-summary { display: flex; flex-direction: column; }
   .path-summary > p, .path-entry > p:last-child { color: var(--home-muted); font-size: .96rem; line-height: 1.48; }
-  .path-primary, .path-contact, .speaking-link a { color: var(--home-teal); text-underline-offset: .19em; }
+  .path-primary, .path-contact { color: var(--home-teal); text-underline-offset: .19em; }
   .path-primary { display: flex; align-items: center; gap: .45em; min-height: 44px; width: fit-content; max-width: 100%; margin-top: auto; padding: .38rem 0; font-weight: 700; }
   .path-entry { border-top: 1px solid var(--home-line); padding-top: .66rem; }
   .path-entry h3 { font: 700 .98rem/1.28 "Source Sans 3", Arial, sans-serif; letter-spacing: 0; margin: .23rem 0; }
   .path-entry h3 a { color: var(--home-teal); text-decoration-thickness: 1px; text-underline-offset: .19em; }
   .path-entry > p:last-child { font-size: .88rem; }
   .path-contact { align-self: end; display: inline-flex; align-items: center; justify-self: start; font-size: .87rem; min-height: 44px; }
-  .speaking-link { border-top: 1px solid var(--home-line); margin: 1.42rem 0 .55rem; padding-top: .26rem; display: flex; flex-wrap: wrap; align-items: center; column-gap: .7rem; color: var(--home-muted); font-size: .9rem; }
-  .speaking-link a { display: inline-flex; align-items: center; min-height: 44px; }
+  .speaking-section { margin:1.3rem 0 0; padding:1rem 0 .45rem; border-top:1px solid var(--home-line); scroll-margin-top:1rem; }
+  .speaking-head h2 { font:500 clamp(1.65rem,3vw,2.35rem)/1.12 Georgia,serif; margin:.35rem 0 .55rem; color:var(--home-ink); letter-spacing:-.035em; }
+  .speaking-head > p:last-child { max-width:68ch; color:var(--home-muted); font-size:.96rem; line-height:1.48; }
+  .speaking-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem; margin-top:.75rem; }
+  .speaking-grid article { min-width:0; background:var(--home-panel); border:1px solid var(--home-line); border-radius:6px; padding:.9rem; }
+  .speaking-grid h3 { font:650 1.13rem/1.25 "Source Sans 3",Arial,sans-serif; margin:.3rem 0 .4rem; letter-spacing:0; }
+  .speaking-grid article > p:not(.home-kicker) { color:var(--home-muted); font-size:.92rem; line-height:1.45; }
+  .speaking-grid a,.speaking-more { display:flex; align-items:center; min-height:44px; color:var(--home-teal); text-underline-offset:.16em; font-size:.87rem; width:fit-content; }
+  .speaking-more { font-weight:650; gap:.35rem; }
   .path-jumps { display: none; }
+  @media (min-width:681px) and (max-width:900px) {
+    .path-hero { grid-template-columns:1fr; gap:.1rem; }
+    .hero-invitation { border-left:0; padding:0; }
+    .hero-invitation p { display:none; }
+  }
   @media (max-width: 680px) {
     .portfolio-home { padding-inline: clamp(16px, 4.6vw, 24px); }
-    .path-hero { padding-top: 1.05rem; }
+    .path-hero { display:block; padding-top:1.05rem; padding-bottom:.6rem; }
+    .hero-invitation { border-left:0; padding:0; margin:.25rem 0 0; }
+    .hero-invitation p { display:none; }
+    .hero-invitation a { font-size:.86rem; }
+    .speaking-grid { grid-template-columns:1fr; gap:.65rem; }
     .path-hero h1 { max-width: 20ch; font-size: clamp(1.95rem, 8.7vw, 2.5rem); margin-block: .48rem .58rem; }
     .home-intro { font-size: .94rem; }
     .path-jumps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .48rem; margin-bottom: .85rem; }
@@ -110,7 +158,6 @@ const samsungDecision = sitePath('/work/customer-intelligence/') + '#retailer-se
     .jump-email { text-underline-offset:.18em; font-weight:600; }
     .portfolio-paths { grid-template-columns: 1fr; gap: .75rem; }
     .portfolio-path { grid-row: auto; grid-template-rows: auto; padding: .86rem; }
-    .speaking-link { margin-top: 1.1rem; }
   }
   @media (prefers-color-scheme: dark) {
     :global(html:has(.portfolio-home)) { background: var(--paper); }
