@@ -6,12 +6,11 @@ import {projects} from '../../data/profile';
 import {contactHref} from '../../data/contact';
 import { reviewQueue } from '../../data/portfolio-paths';
 import {sitePath} from '../../data/paths';
-const roles = ['customer-intelligence','payments-ml'].map(slug=>projects.find(project=>project.slug===slug)!);
 const independent = projects.filter(project=>project.workplace==='Independent exploration');
 ---
 <Base title="Applied ML leadership and industry case studies" description="Ojaas Hampiholi leads applied ML for Samsung TV customer engagement. See his work on product recommendations, audience segmentation, and Amazon payment ranking.">
 <div class="wrap">
-<PortfolioPageHeading title="Industry" intro="I lead applied ML for Samsung’s TV customer engagement, from choosing what to build to deciding when it’s ready to roll out. Previously, I worked on real-time payment ranking at Amazon." />
+<PortfolioPageHeading title="Industry" intro="I lead applied ML for Samsung’s TV customer engagement, from choosing what to build to deciding when it’s ready to roll out. Previously, I worked on real-time payment ranking at Amazon."><nav class="industry-actions" aria-label="Explore industry evidence"><a href="#industry-cases">Selected industry decisions</a><a href="#people-leadership">People leadership</a><a href="#independent-projects">Independent projects</a></nav></PortfolioPageHeading>
 <section id="industry" class="industry-landing" tabindex="-1" aria-labelledby="industry-heading">
 <div class="industry-heading"><h2 id="industry-heading">Team leadership and delivery</h2></div>
 <div class="leadership-grid">
@@ -30,19 +29,33 @@ const independent = projects.filter(project=>project.workplace==='Independent ex
 </ul>
 </div>
 </section>
-<section id="people-leadership" class="section" tabindex="-1" aria-labelledby="leadership-heading"><h2 id="leadership-heading">People leadership</h2>
+<section class="section industry-cases" aria-labelledby="industry-cases">
+<p class="eyebrow">Production experience · employer work</p><h2 id="industry-cases">Selected industry decisions</h2>
+<p>For a worked example of choosing a ranking metric at a fixed review capacity, read <a href={sitePath(reviewQueue.path)}>{reviewQueue.title}</a>.</p>
+<div class="case-tiles industry-proof">
+  <article class="work-row">
+    <p class="eyebrow">Samsung · Applied ML leadership</p>
+    <h3>Changing direction when the baseline wins</h3>
+    <dl><dt>Problem</dt><dd>Prioritize retail audiences for customer engagement.</dd><dt>My role</dt><dd>Owned the roadmap, changed the grouping approach and tested it against both alternatives.</dd><dt>Evidence</dt><dd>Behavior-based groups beat both earlier approaches in historical and live tests.</dd></dl>
+    <p class="scope-note">Internal data, implementation and code are not public.</p>
+    <a class="case-action" href={sitePath('/work/customer-intelligence/') + '#retailer-segmentation'}>Read the segmentation decision</a>
+    <a class="case-action" href={sitePath('/work/customer-intelligence/')}>Explore the full Samsung case</a>
+  </article>
+  <article class="work-row">
+    <p class="eyebrow">Amazon · Production ML engineering</p>
+    <h3>Making real-time payment ranking observable</h3>
+    <dl><dt>Problem</dt><dd>Rank payment options for checkout and retries.</dd><dt>My role</dt><dd>Built Spark pipelines and developed reusable monitoring.</dd><dt>Evidence</dt><dd>Reported model AUC &gt;0.92; monitoring template adopted across eight production models.</dd></dl>
+    <p class="scope-note">Figures are reported in my résumé; data, methodology and internal code are not public.</p>
+    <a class="case-action" href={sitePath('/work/payments-ml/')}>Read the payment ranking case</a>
+  </article>
+</div>
+</section>
+<section id="people-leadership" class="section" tabindex="-1" aria-labelledby="leadership-heading"><p class="eyebrow">Teaching and development</p><h2 id="leadership-heading">People leadership</h2>
 <article class="coaching-example" aria-labelledby="coaching-example">
   <h3 id="coaching-example">Coaching a new analyst on executive reporting</h3>
   <p>I mentored an early-career analyst at Samsung for six months on how to put together reports for senior leadership. We worked on choosing what mattered, fitting more useful information into less space, and making the takeaway easy to understand. Over that period, the number of revision rounds after review went from about five on average to one or two.</p>
-</article><p style="margin-top:18px">I care about helping people grow into more confident, independent decision-makers.</p><p style="margin-top:18px">At work, that often means mentoring, teaching, and giving people enough context and ownership to make strong decisions without needing constant direction. Outside work, I volunteer my time to design learning paths and help professionals apply AI and data concepts to real problems.</p><p style="margin-top:18px">I also built and led an AI upskilling program for 25 professionals across data engineering, analytics, and product management.</p><p style="margin-top:18px">Teaching is part of how I lead, but it is also part of how I learn. Explaining an idea clearly usually forces me to understand it better myself.</p></section>
-<section class="section industry-cases" aria-labelledby="industry-cases">
-<h2 id="industry-cases">Selected industry work</h2>
-<p>For a worked example of choosing a ranking metric at a fixed review capacity, read <a href={sitePath(reviewQueue.path)}>{reviewQueue.title}</a>.</p>
-<div class="case-tiles">
-{roles.map(role=><section class="section work-group"><p class="eyebrow">{role.hat}</p><h3>{role.workplace}</h3><p class="role-line">{role.roleTitle} · {role.tenure}</p><article class="work-row"><h4><a href={sitePath(`/work/${role.slug}/`)}>{role.slug === 'customer-intelligence' ? 'Samsung TV recommendations and audience segmentation' : 'Amazon checkout payment ranking'}</a></h4><p>{role.summary}</p></article></section>)}
-</div>
-</section>
-<section class="section work-group"><h2>Independent exploration projects</h2><p class="role-line">My own projects, separate from Samsung and Amazon.</p><div class="case-tiles">{independent.map(project=><article class="work-row"><p class="eyebrow">{project.hat}</p><h3><a href={sitePath(`/work/${project.slug}/`)}>{project.name}</a></h3><p>{project.summary}</p></article>)}</div></section>
+</article><p style="margin-top:18px">I care about helping people grow into more confident, independent decision-makers.</p><p style="margin-top:18px">At work, that often means mentoring, teaching, and giving people enough context and ownership to make strong decisions without needing constant direction. Outside work, I volunteer my time to design learning paths and help professionals apply AI and data concepts to real problems.</p><p style="margin-top:18px">I also built and led an AI upskilling program for 25 professionals across data engineering, analytics, and product management.</p><p style="margin-top:18px">Teaching is part of how I lead, but it is also part of how I learn. Explaining an idea clearly usually forces me to understand it better myself.</p><nav class="industry-actions" aria-label="Teaching and mentorship enquiries"><a href={contactHref('teaching')}>Discuss teaching</a><a href={contactHref('mentoring')}>Discuss mentoring</a></nav></section>
+<section id="independent-projects" class="section work-group"><p class="eyebrow">Personal projects · not employer work</p><h2>Independent exploration projects</h2><p class="role-line">My own projects, separate from Samsung and Amazon.</p><div class="case-tiles">{independent.map(project=><article class="work-row"><p class="eyebrow">{project.hat}</p><h3><a href={sitePath(`/work/${project.slug}/`)}>{project.name}</a></h3><p>{project.summary}</p></article>)}</div></section>
 <SearchTerms/>
 </div>
 </Base>
@@ -71,6 +84,14 @@ const independent = projects.filter(project=>project.workplace==='Independent ex
 #people-leadership { scroll-margin-top:1.2rem; }
 #people-leadership:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
 .industry-cases > .work-group:first-of-type { margin-top: .1rem; padding-top: .85rem; }
+.industry-proof article { display:flex; flex-direction:column; background:var(--wash); }
+.industry-proof dl { margin:.5rem 0; display:grid; gap:.2rem; }
+.industry-proof dt { font-size:.76rem; text-transform:uppercase; letter-spacing:.055em; color:var(--muted); font-weight:650; margin:.25rem 0 0; }
+.industry-proof dd { margin:0; line-height:1.45; font-size:.94rem; }
+.industry-proof .scope-note { color:var(--muted); font-size:.84rem; margin:.55rem 0; }
+.case-action { display:inline-flex; align-items:center; min-height:44px; color:var(--accent); width:fit-content; text-underline-offset:.15em; }
+.industry-proof .case-action:first-of-type { margin-top:auto; }
+#industry-cases,#independent-projects { scroll-margin-top:1rem; }
 .industry-cases h3 { font-size:clamp(1.6rem,3vw,2.2rem); margin:.55rem 0 .4rem; }
 .industry-cases h4 { font-size:1.45rem; line-height:1.3; margin:.45rem 0 .55rem; }
 .industry-landing:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
