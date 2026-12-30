@@ -100,3 +100,8 @@ h1,.page-head h1{line-height:.96;letter-spacing:-.04em}
   :root{color-scheme:dark;--paper:#1c1915;--wash:#2a261f;--ink:#f4efe6;--muted:#c9bfb2;--accent:#8fd0c6;--rule:#3f3932;--note:#262219;--note-shadow:#141210;--coral:#f0a090;--blue:#9ec0ea;--coral-wash:#3a2c28;--blue-wash:#243044}
   ::selection{background:#3d5c58}
 }
+
+/* Desktop canvas: use width for structured panels instead of stretching long prose. */
+@media(min-width:1024px) {
+  .wrap { max-width:1720px; width:100%; padding-inline:clamp(32px,3vw,56px); }
+}
