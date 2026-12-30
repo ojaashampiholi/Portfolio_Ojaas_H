@@ -2,13 +2,12 @@
 import Base from '../layouts/Base.astro';
 import { industryHref, researchHref, varierr } from '../data/portfolio-paths';
 import SelectedWriting from '../components/SelectedWriting.astro';
-import { profile } from '../data/profile';
 import { sitePath } from '../data/paths';
 import { contactHref } from '../data/contact';
 const homeDescription = 'Ojaas Hampiholi leads applied ML teams and studies reliable AI evaluation, from production systems to independent research on human review.';
 const samsungDecision = sitePath('/work/customer-intelligence/') + '#retailer-segmentation';
 ---
-<Base title={profile.headline} description={homeDescription}>
+<Base title="Applied ML leadership and reliable AI research" description={homeDescription}>
   <div class="wrap portfolio-home">
     <section class="path-hero" aria-labelledby="home-title">
       <div class="hero-message"><p class="home-kicker">Data Scientist at Samsung · Previously Amazon</p>
