@@ -14,6 +14,11 @@ shareImage:
 next:
   label: Read the proposed follow-up on LLM judge disagreement
   path: /research/#proposed-study
+related:
+  - label: Why precision at K matters at fixed reviewer capacity
+    path: /blog/auroc-vs-precision-at-k/
+  - label: How I evaluate coding agent productivity
+    path: /blog/coding-agent-pilot-scorecard/
 ---
 
 I wanted to know whether disagreement between two AI judges helps decide which cases to send for review. I independently reran the VariErr NLI analysis in Google Colab and matched the reference outputs. I used archived scores and did not call either judge.

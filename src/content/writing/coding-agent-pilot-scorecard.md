@@ -10,6 +10,11 @@ format: Field note
 next:
   label: See how model scores can mislead a review queue
   path: /blog/auroc-vs-precision-at-k/
+related:
+  - label: How a fixed review budget changes an AI evaluation
+    path: /blog/varierr-judge-disagreement/
+  - label: My applied ML leadership and delivery examples
+    path: /work/#industry
 ---
 
 A team switches on a coding agent. A month later, more tickets have a pull request attached. The demo looks good. But if the same number of changes reached users, what exactly got faster?

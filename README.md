@@ -21,7 +21,7 @@ npx astro build
 npm run verify
 ```
 
-`npm run build` runs the public-writing importer first through its `prebuild` hook; use `npx astro build` for a build from the existing snapshot. The HTML verifier checks internal links and anchors, metadata, schema, RSS, sitemap, and indexing rules. For importer or publishing changes, also run `python3 scripts/test-writing.py` and `python3 scripts/test-publishing.py`.
+`npm run build` runs the public-writing importer first through its `prebuild` hook; use `npx astro build` for a build from the existing snapshot. The HTML verifier checks internal links and anchors, metadata, schema, RSS, sitemap, and indexing rules. The [PR-only review workflow](.github/workflows/preview-check.yml) builds the base and proposed snapshots, checks responsive layouts at 1440, 390 and 320 CSS pixels, exercises related-reading navigation on mobile, and saves screenshots as temporary artifacts. It never deploys the site. For importer or publishing changes, also run `python3 scripts/test-writing.py` and `python3 scripts/test-publishing.py`.
 
 ## Where to edit
 
@@ -37,7 +37,7 @@ npm run verify
 
 Add Markdown under `src/content/writing/` with an accurate `title`, `description`, and `published` date. Posts default to drafts: set `draft: false` only when the piece is approved. Drafts and future-dated posts are excluded from the built pages, sitemap, and native RSS. A future timestamp is a build-time filter, not a deployment scheduler. Because the repository is public, keep embargoed drafts out of Git until they can be public.
 
-Original posts appear at `/blog/<slug>/`. Use the author byline provided by the template; add an optional `seoTitle` only when it makes the search title clearer. Use `format` for Benchmark replay, Experiment, Field note, or Case study; `takeaway` for a plain-language finding with its limitations; and `updated` only for substantive changes. Keep article images alongside the Markdown. Optional `shareImage` needs meaningful alt text; `next` can point to one relevant internal page. See the [content schema](src/content.config.ts) for the exact fields.
+Original posts appear at `/blog/<slug>/`. Use the author byline provided by the template; add an optional `seoTitle` only when it makes the search title clearer. Use `format` for Benchmark replay, Experiment, Field note, or Case study; `takeaway` for a plain-language finding with its limitations; and `updated` only for substantive changes. Keep article images alongside the Markdown. Optional `shareImage` needs meaningful alt text. Use `tags` for concise topics, `next` for the primary recommended internal page, and `related` for up to three additional meaningful internal links. See the [content schema](src/content.config.ts) for the exact fields.
 
 ## External writing
 

@@ -1,0 +1,56 @@
+name: Review static portfolio
+on:
+  pull_request:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: https://ojaashampiholi.github.io
+      BASE_PATH: /Portfolio_Ojaas_H
+      PUBLIC_INDEXABLE: 'true'
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: proposed
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build base snapshot
+        working-directory: baseline
+        run: |
+          npm ci
+          npx astro build
+          python3 scripts/verify.py
+      - name: Build and check PR snapshot
+        working-directory: proposed
+        run: |
+          npm ci
+          npm run check
+          npx astro build
+          python3 scripts/verify.py
+      - name: Install Chromium for isolated visual tests
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Validate and capture responsive snapshots
+        run: python proposed/scripts/verify-responsive.py --before baseline/dist --after proposed/dist --output visual-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-responsive-evidence
+          path: visual-evidence
+          if-no-files-found: warn
+          retention-days: 7

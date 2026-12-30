@@ -10,6 +10,11 @@ format: Field note
 next:
   label: See how I evaluated customer segmentation at Samsung
   path: /work/customer-intelligence/#retailer-segmentation
+related:
+  - label: How judge disagreement changes a review queue
+    path: /blog/varierr-judge-disagreement/
+  - label: How I think about measuring a coding-agent pilot
+    path: /blog/coding-agent-pilot-scorecard/
 ---
 
 Suppose a support team can investigate only two alerts before the end of a shift. Ten come in. Three point to real problems, but the team doesn’t know which ones yet. The model has one job: put the alerts most worth investigating at the top.

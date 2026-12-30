@@ -2,6 +2,11 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
+const readingLink = z.object({
+  label: z.string().trim().min(1),
+  path: z.string().regex(/^\/(?:[a-z0-9-]+\/)*(?:#[a-z0-9-]+)?$/i),
+});
+
 const writing = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/writing' }),
   schema: ({ image }) => z.object({
@@ -14,10 +19,8 @@ const writing = defineCollection({
     draft: z.boolean().default(true),
     tags: z.array(z.string()).default([]),
     format: z.enum(['Benchmark replay', 'Experiment', 'Field note', 'Case study']).optional(),
-    next: z.object({
-      label: z.string().trim().min(1),
-      path: z.string().regex(/^\/(?:[a-z0-9-]+\/)*(?:#[a-z0-9-]+)?$/i),
-    }).optional(),
+    next: readingLink.optional(),
+    related: z.array(readingLink).max(3).default([]),
     shareImage: z.object({
       src: image(),
       alt: z.string().trim().min(1),

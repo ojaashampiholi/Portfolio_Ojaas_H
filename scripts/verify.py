@@ -47,6 +47,20 @@ writing=pages[root/'writing/index.html']
 assert {'research','professional','fiction','cosmic'} <= writing.ids, 'Keep existing Writing anchors working'
 assert base+'/writing/archive/' in writing.links and base+'/blog/' in writing.links, 'Writing must point to the archive and original posts'
 assert base+'/writing/' in pages[root/'writing/archive/index.html'].links, 'The technical archive must link back to Writing'
+blog=pages[root/'blog/index.html']
+assert base+'/writing/' in blog.links and base+'/writing/archive/' in blog.links, 'Blog must offer both curated writing and technical archive'
+# Keep the curated reading journeys connected across the three existing native posts.
+related_paths={
+ 'coding-agent-pilot-scorecard': ['/blog/auroc-vs-precision-at-k/', '/blog/varierr-judge-disagreement/', '/work/#industry'],
+ 'auroc-vs-precision-at-k': ['/work/customer-intelligence/#retailer-segmentation', '/blog/varierr-judge-disagreement/', '/blog/coding-agent-pilot-scorecard/'],
+ 'varierr-judge-disagreement': ['/research/#proposed-study', '/blog/auroc-vs-precision-at-k/', '/blog/coding-agent-pilot-scorecard/'],
+}
+for slug, destinations in related_paths.items():
+ page=pages.get(root/f'blog/{slug}/index.html')
+ if page: # these posts may be absent in historical/future-dated verification fixtures
+  assert all(base+destination in page.links for destination in destinations), (slug,'reading journey missing')
+  assert 'read-next-heading' in page.ids, (slug,'missing read-next heading')
+
 with (root/'resume.pdf').open('rb') as resume:
  assert resume.read(5)==b'%PDF-', 'Expected a built résumé PDF at the linked path'
 
