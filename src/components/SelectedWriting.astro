@@ -7,9 +7,9 @@ import { featuredWriting, type WritingRow } from '../data/technical-writing';
 interface Props { compact?: boolean; writing?: WritingRow[] }
 const { compact = false, writing = [] } = Astro.props;
 // Homepage picks are editorial, not the latest updates from the rolling feed.
-const queuePost = compact
-  ? (await publishedPosts()).find(post => `/blog/${post.id}/` === reviewQueue.path)
-  : undefined;
+const allPosts = compact ? await publishedPosts() : [];
+const queuePost = allPosts.find(post => `/blog/${post.id}/` === reviewQueue.path);
+const agentPost = allPosts.find(post => post.id === 'coding-agent-pilot-scorecard');
 const entries = compact ? [
   ...(queuePost ? [{
     title: queuePost.data.title,
@@ -24,6 +24,13 @@ const entries = compact ? [
     summary: 'Four studies show how the pass rule, baseline, audit context, or reference can change what a benchmark result means.',
     newest: false,
   },
+  ...(agentPost ? [{
+    title: agentPost.data.title,
+    href: sitePath('/blog/coding-agent-pilot-scorecard/'),
+    label: 'Engineering leadership · Portfolio field note',
+    summary: 'A practical four-metric scorecard for assessing a coding-agent pilot, rather than counting pull requests alone.',
+    newest: false,
+  }] : []),
 ] : featuredWriting.flatMap(pick => {
   const href = sitePath(pick.path);
   const row = writing.find(post => post.source === 'Portfolio blog' && post.href === href);
@@ -56,7 +63,8 @@ const entries = compact ? [
   article p:not(.eyebrow) { color: var(--muted); font-size: .93rem; }
   a { color: var(--accent); text-underline-offset: .15em; }
   .all-writing { display: inline-flex; align-items: center; min-height: 44px; }
-  .compact .selected-grid { gap: 1.05rem; }
+  .compact .selected-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.85rem; }
+  @media(max-width:900px) { .compact .selected-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   .compact article { min-width: 0; background: var(--home-panel, var(--paper)); border-color: var(--home-line, var(--rule)); border-radius: 6px; }
   .compact article a { color: var(--home-teal, var(--accent)); }
   .compact article p:not(.eyebrow) { color: var(--home-muted, var(--muted)); line-height: 1.45; }
