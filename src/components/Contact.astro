@@ -2,11 +2,18 @@
 import {profile} from '../data/profile';
 import {sitePath} from '../data/paths';
 import {varierr} from '../data/portfolio-paths';
-const mailto=`mailto:${profile.email}?subject=${encodeURIComponent('Speaking invitation')}`;
+import { contactHref, contactPurposes, type ContactPurpose } from '../data/contact';
+const purposes = Object.keys(contactPurposes) as ContactPurpose[];
 ---
 <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-  <p class="eyebrow">Speaking and teaching</p>
-  <h2 id="contact-title" tabindex="-1">Speaking topics and invitations</h2>
+  <p class="eyebrow">Contact</p>
+  <h2 id="contact-title" tabindex="-1">Start a conversation</h2>
+  <p>I welcome relevant conversations. Choose a topic below, or connect on LinkedIn.</p>
+  <ul class="contact-purposes" aria-label="Contact by purpose">
+    {purposes.map(purpose => <li><h3>{contactPurposes[purpose].title}</h3><p>{contactPurposes[purpose].detail}</p><a href={contactHref(purpose)}>{contactPurposes[purpose].action}</a></li>)}
+    <li><h3>LinkedIn</h3><p>Professional connections and updates.</p><a href={profile.linkedin}>Connect on LinkedIn</a></li>
+  </ul>
+  <h3 id="speaking-title" class="speaking-title">Speaking topics and invitations</h3>
   <p>I welcome invitations for panels, technical talks, podcasts, and university workshops. I can speak from my work on production ML at Samsung and Amazon, my independent research on AI evaluation, and my experience teaching data science.</p>
   <ul class="speaking-topics">
     <li><strong>You can review one in five AI judgments. Which ones?</strong> A technical talk or university workshop on choosing what to review, comparing against one strong judge, and spotting when agreement hides a mistake. <a href={sitePath(varierr.path)}>See the VariErr replay behind the topic</a>.</li>
@@ -17,9 +24,17 @@ const mailto=`mailto:${profile.email}?subject=${encodeURIComponent('Speaking inv
     <summary>Short speaker bio for event programs</summary>
     <p>Ojaas Hampiholi leads applied machine learning work for TV customer engagement at Samsung and previously built payment ranking models at Amazon. His independent research asks when AI judgments need human review. He has taught data visualization and led an AI upskilling program for 25 professionals.</p>
   </details>
-  <p><a class="prose-cta speaking-email" href={mailto}>Email me about a speaking invitation</a>. A date, audience, and format are enough to start.</p>
+  <p><a class="prose-cta speaking-email" href={contactHref('speaking')}>Email me about a speaking invitation</a>. A date, audience, and format are enough to start.</p>
 </section>
 <style>
+  .contact-purposes { list-style:none; padding:0; margin:1rem 0 1.5rem; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; }
+  .contact-purposes li { min-width:0; display:flex; flex-direction:column; background:var(--wash); border:1px solid var(--rule); border-radius:5px; padding:.7rem .85rem .35rem; }
+  .contact-purposes h3 { font-size:1.1rem; letter-spacing:-.015em; }
+  .contact-purposes li p { margin:.3rem 0 .35rem; font-size:.9rem; line-height:1.4; color:var(--muted); }
+  .contact-purposes a { display:inline-flex; align-items:center; min-height:44px; margin-top:auto; color:var(--accent); font-size:.88rem; text-underline-offset:.15em; }
+  .speaking-title { font-size:1.45rem; margin-bottom:.65rem; scroll-margin-top:.7rem; }
+  @media(max-width:700px) { .contact-purposes { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:380px) { .contact-purposes { grid-template-columns:1fr; } }
   .speaking-topics { max-width:72ch; padding-left:1.25rem; margin-block:.8rem; }
   .speaking-topics li + li { margin-top:.6rem; }
   .speaking-topics a { color:var(--accent); text-underline-offset:.15em; }
@@ -27,5 +42,5 @@ const mailto=`mailto:${profile.email}?subject=${encodeURIComponent('Speaking inv
   .speaker-bio { max-width:72ch; margin-block:.6rem; border-top:1px solid var(--rule); }
   .speaker-bio summary { cursor:pointer; min-height:44px; padding:.65rem 0; color:var(--accent); font-weight:600; }
   .speaker-bio p { margin:0 0 .7rem; }
-  #contact-title { scroll-margin-top:1rem; }
+  #contact-title { scroll-margin-top:2.2rem; }
 </style>
