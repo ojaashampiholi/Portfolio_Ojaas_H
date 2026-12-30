@@ -27,9 +27,12 @@ const industryCase=p.slug==='customer-intelligence'||p.slug==='payments-ml';
         <div><dt>Tenure</dt><dd>{p.tenure}</dd></div>
       </dl>
       <SystemSketch slug={p.slug}/>
+      <nav class="case-toc" aria-label="Case study navigation"><p class="eyebrow">In this case</p><a href="#case-problem">Problem</a>
+        {featured?<a href={`#${featured.id}`}>Highlighted decision</a>:<>{Boolean(p.approach?.length)&&<a href="#case-approach">Approach</a>}<a href="#case-results">Results</a></>}
+        <a href="#case-boundary">Evidence boundary</a></nav>
     </aside>
     <article class="case-reading">
-      <h2>The problem</h2><p>{p.problem}</p>
+      <h2 id="case-problem">The problem</h2><p>{p.problem}</p>
       {decisions ? decisions.map(example => (
         <section id={example.id} class:list={{'decision-detail':!!example.steps}}>
           <h2>{example.title}</h2>
@@ -39,11 +42,11 @@ const industryCase=p.slug==='customer-intelligence'||p.slug==='payments-ml';
         </section>
       )) : (
         <>
-          {p.approach?.length ? <><h2>What I did</h2><ul>{p.approach.map(item => <li>{item}</li>)}</ul></> : null}
-          <h2>Results</h2><p>{p.outcome}</p>
+          {p.approach?.length ? <><h2 id="case-approach">What I did</h2><ul>{p.approach.map(item => <li>{item}</li>)}</ul></> : null}
+          <h2 id="case-results">Results</h2><p>{p.outcome}</p>
         </>
       )}
-      <aside class="notice">{p.boundary}</aside>
+      <aside id="case-boundary" class="notice">{p.boundary}</aside>
       {industryCase? <section class="case-next" aria-labelledby="case-next-heading">
         <h2 id="case-next-heading">Explore my industry work</h2>
         <ul>
@@ -75,6 +78,13 @@ const industryCase=p.slug==='customer-intelligence'||p.slug==='payments-ml';
 .case-context .role-facts div:first-child { border-top:0; }
 .case-context .role-facts dt { margin-bottom:.2rem; }
 .case-context .role-facts dd { font-size:.91rem; }
+.case-toc { display:none; }
+@media(min-width:1024px) {
+ .case-grid { max-width:1400px; margin-inline:auto; grid-template-columns:minmax(0,82ch) minmax(260px,1fr); justify-content:center; gap:1.35rem clamp(1.5rem,4vw,3.2rem); }
+ .case-context { position:sticky; top:1rem; max-height:calc(100vh - 2rem); overflow:auto; }
+ .case-toc { display:grid; gap:0; margin:.75rem 0 0; padding-top:.55rem; border-top:1px solid var(--rule); }
+ .case-toc a { display:flex; align-items:center; min-height:44px; color:var(--accent); font-size:.9rem; }
+}
 .case-reading { max-width:75ch; min-width:0; grid-column:1; border-top:1px solid var(--rule); padding-top:1.1rem; }
 .case-reading h2 { font:600 clamp(1.3rem,2.3vw,1.7rem)/1.2 Nunito,sans-serif; margin:1.1rem 0 .45rem; }
 .case-reading > h2:first-child { margin-top:0; }

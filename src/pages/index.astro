@@ -137,6 +137,11 @@ const samsungDecision = sitePath('/work/customer-intelligence/') + '#retailer-se
   .speaking-grid a,.speaking-more { display:flex; align-items:center; min-height:44px; color:var(--home-teal); text-underline-offset:.16em; font-size:.87rem; width:fit-content; }
   .speaking-more { font-weight:650; gap:.35rem; }
   .path-jumps { display: none; }
+  @media(min-width:1280px) {
+    .path-hero { grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:clamp(1.5rem,3vw,2.5rem); }
+    .hero-invitation { border:1px solid var(--home-line); border-left:3px solid var(--home-teal); border-radius:5px; padding:.85rem 1rem; background:var(--home-panel); }
+    .hero-invitation p { max-width:44ch; }
+  }
   @media (min-width:681px) and (max-width:900px) {
     .path-hero { grid-template-columns:1fr; gap:.1rem; }
     .hero-invitation { border-left:0; padding:0; }

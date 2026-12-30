@@ -69,6 +69,9 @@ for path,p in pages.items():
  if path==root/'blog/index.html':
   assert len(p.client_scripts)==1 and p.client_scripts[0].get('type')=='module' and p.client_scripts[0].get('src')==base+'/blog-filters.js',(path,'expected only blog filter module')
   assert (root/'blog-filters.js').is_file()
+ elif path==root/'writing/archive/index.html':
+  assert len(p.client_scripts)==1 and p.client_scripts[0].get('type')=='module' and p.client_scripts[0].get('src')==base+'/archive-filters.js',(path,'expected only archive filter module')
+  assert (root/'archive-filters.js').is_file()
  else:assert not p.client_scripts,(path,'unexpected client script')
  assert p.canonical.startswith(origin+'/'),(path,'canonical')
  assert p.schemas and p.schemas[0]['@graph'][0]['name']=='Ojaas Hampiholi'
@@ -124,4 +127,4 @@ if os.getenv('VERIFY_ARTICLE'):
  assert '2020-01-01' in blog['datePublished']
  assert any('verification-fixture' in e.text for e in rss.iter('link'))
  assert not (root/'blog/future-fixture/index.html').exists()
-print(f'PASS: {len(pages)} HTML pages; unique titles/descriptions; canonical URLs; schema JSON; internal links/fragments; client JS only on blog index; RSS/sitemap; draft filtering; {"public" if public else "preview"} crawler policy.')
+print(f'PASS: {len(pages)} HTML pages; unique titles/descriptions; canonical URLs; schema JSON; internal links/fragments; client JS only on blog and archive indexes; RSS/sitemap; draft filtering; {"public" if public else "preview"} crawler policy.')

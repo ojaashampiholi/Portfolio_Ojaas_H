@@ -175,6 +175,22 @@ def linkedin_targets(html=None):
  for url in sorted(set(found),key=activity_stamp,reverse=True):
   if url not in unique:unique.append(url)
  return unique[:12]
+def technical_key(entry):
+ """Match stable provider IDs; preserve distinct cross-platform pieces."""
+ source=entry['source'];url=clean_url(entry['url']);path=urlparse(url).path.rstrip('/').lower()
+ match=re.search(r'([0-9a-f]{10,16})$',path) if source=='Medium' else re.search(r'(?:activity|ugcpost)[-:](\d+)',path) if source=='LinkedIn' else None
+ return (source,match.group(1) if match else url.rstrip('/'))
+
+def merge_technical(previous,incoming):
+ """A rolling feed window is not deletion. Preserve old entries and useful metadata."""
+ merged={}
+ for entry in [*previous,*incoming]:
+  key=technical_key(entry)
+  old=merged.get(key,{})
+  merged[key]={**old,**entry,'excerpt':entry.get('excerpt') or old.get('excerpt',''),
+               'tags':list(dict.fromkeys([*old.get('tags',[]),*entry.get('tags',[])]))}
+ return list(merged.values())
+
 def main():
  now=datetime.now(timezone.utc)
  previous=json.loads(OUT.read_text()) if OUT.exists() else {'entries':[],'sources':[]}
@@ -193,7 +209,7 @@ def main():
       for item in extract(name,fetch(link,browser=True),link):
        if item['url'] not in seen:seen.add(item['url']);items.append(item)
      except Exception as e:errors.append(str(e))
-    if items:return name,items,None,None
+    if items:return name,items,'Some LinkedIn targets could not be checked: '+'; '.join(errors) if errors else None,None
     return name,[],'; '.join(errors) or 'No LinkedIn posts',None
    body=fetch(url)
    if name=='Cosmic Notebook':body+=fetch('https://ojaashampiholi.github.io/the-cosmic-notebook/')
@@ -203,14 +219,14 @@ def main():
  with ThreadPoolExecutor(max_workers=3) as pool:
   for name,items,error,via in pool.map(run,SOURCES):
    old=next((s for s in previous['sources'] if s['name']==name),{})
+   fetched_count=len(items)
    if name=='Substack':
     old_items=[e for e in previous['entries'] if e['source']==name] if via!='rss' else []
     items=merge_substack(old_items,verified_substack,items)
+   elif name in ('LinkedIn','Medium'):
+    items=merge_technical([e for e in previous['entries'] if e['source']==name],items)
    elif error:items=[e for e in previous['entries'] if e['source']==name]
-   elif name=='LinkedIn':
-    seen={e['url'] for e in items}
-    items=items+[e for e in previous['entries'] if e['source']=='LinkedIn' and e['url'] not in seen]
-   statuses.append({'name':name,'status':'cached' if error and items else 'unavailable' if error else 'fresh','lastSuccess':old.get('lastSuccess') if error else now.isoformat(),'error':error,**({'via':via} if via else {})})
+   statuses.append({'name':name,'status':'partial' if error and fetched_count and name in ('LinkedIn','Medium') else 'cached' if error and items else 'unavailable' if error else 'fresh','lastSuccess':old.get('lastSuccess') if error else now.isoformat(),'error':error,**({'lastChecked':now.isoformat(),'fetchedCount':fetched_count,'includedCount':len(items),'newestIncluded':max((e['published'] for e in items),default=None)} if name in ('LinkedIn','Medium') else {}),**({'via':via} if via else {})})
    entries.extend(e for e in items if date(e['published'])<=now)
  unique={(e['source'],e['url']):e for e in entries}
  entries=sorted(unique.values(),key=lambda e:e['published'],reverse=True)

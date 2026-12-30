@@ -50,12 +50,21 @@ const article = {
         {data.tags.filter(tag=>!topics.some(topic=>topic.label.toLowerCase()===tag.toLowerCase())).map(tag=><a rel="nofollow" class="detail-tag" href={`${sitePath('/blog/')}?q=${encodeURIComponent(tag)}`}>{tag}</a>)}
       </nav>
     </header>
+  <aside class="article-rail" aria-label="Reading guide">
+    <div class="article-rail-inner article-toc">
+      <p class="eyebrow">Reading guide</p>
+      {contents.length>0&&<nav aria-label="On this page"><h2>In this article</h2><ul>{contents.map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}
+      </div><div class="article-rail-inner article-related">
+      {readingLinks.length>0&&<nav aria-label="Related evidence"><h2>Explore related work</h2><ul>{readingLinks.map(entry=><li><a href={sitePath(entry.path)}>{entry.label}</a></li>)}</ul></nav>}
+      <nav aria-label="Explore article topics"><h2>Browse by topic</h2>{topics.map(t=><a rel="nofollow" href={`${sitePath('/writing/archive/')}?topic=${encodeURIComponent(t.key)}`}>{t.label}</a>)}<a href={sitePath('/writing/archive/')}>All technical writing</a></nav>
+    </div>
+  </aside>
   <article class="reading blog-reading">
     {data.takeaway&&<section class="blog-takeaway" aria-labelledby="takeaway-heading">
       <h2 id="takeaway-heading">In brief</h2>
       <p>{data.takeaway}</p>
     </section>}
-    {contents.length>2&&<nav aria-label="Article contents"><p class="eyebrow">In this article</p><ul>{contents.map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}
+    {contents.length>2&&<nav class="inline-contents" aria-label="Article contents"><p class="eyebrow">In this article</p><ul>{contents.map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}
     <Content/>
     {readingLinks.length>0&&<aside class="blog-next" aria-labelledby="read-next-heading">
       <h2 id="read-next-heading">Read next</h2>
@@ -67,6 +76,29 @@ const article = {
 
 <style>
 .article-shell { max-width:calc(74ch + 96px); }
+.article-rail { display:none; }
+@media(min-width:1024px) {
+  .article-shell { max-width:1720px; display:grid; grid-template-columns:minmax(0,76ch) minmax(240px,1fr); column-gap:clamp(1.4rem,4vw,3.5rem); align-items:start; }
+  .article-heading,.blog-reading { grid-column:1; min-width:0; }
+  .article-rail { display:block; grid-column:2; grid-row:1/span 2; position:sticky; top:1.1rem; align-self:start; margin-top:3.3rem; max-height:calc(100vh - 2.2rem); overflow:auto; }
+  .article-rail-inner { border-left:2px solid var(--rule); padding:0 .75rem 0 1rem; max-width:45ch; }
+  .article-rail h2 { font:650 1.1rem/1.3 Nunito,sans-serif; margin:.35rem 0; }
+  .article-rail nav { padding:.6rem 0; border-bottom:1px solid var(--rule); }
+  .article-rail ul { list-style:none; padding:0; margin:0; }
+  .article-rail a { display:flex; align-items:center; min-height:44px; color:var(--accent); font-size:.86rem; line-height:1.4; text-underline-offset:.15em; overflow-wrap:anywhere; }
+  .inline-contents { display:none; }
+  .blog-reading { max-width:76ch; }
+}
+@media(min-width:1360px) {
+   .article-shell { grid-template-columns:minmax(170px,1fr) minmax(0,76ch) minmax(215px,1.2fr); gap:0 clamp(1.05rem,2.6vw,2.6rem); }
+   .article-heading,.blog-reading { grid-column:2; }
+   .article-rail { display:contents; }
+   .article-rail-inner { position:sticky; top:1rem; max-height:calc(100vh - 2rem); overflow:auto; margin-top:3.3rem; align-self:start; grid-row:1/span 2; }
+   .article-toc { grid-column:1; border-left:0; border-right:2px solid var(--rule); padding:0 .8rem 0 0; }
+   .article-related { grid-column:3; border-left:2px solid var(--rule); padding:0 0 0 .8rem; }
+}
+
+
 .article-heading { padding-bottom:1.1rem; }
 .article-heading h1 { overflow-wrap:anywhere; font-size:clamp(2.1rem,5vw,3.9rem); }
 .post-topics { display:flex; flex-wrap:wrap; gap:.3rem; margin-top:.7rem; }

@@ -94,3 +94,16 @@ with TemporaryDirectory() as tmp:
  assert d['sources'][0]['lastSuccess']=='2026-09-25T09:00:00Z'
  assert {e['title'] for e in d['shown']['Substack']['entries']}=={'Old title','Verified public story'}
 print('PASS: Substack RSS-first, archive parsing and host/date filtering, deduplication, and cached-card recovery on dual failure.')
+
+# Rolling technical metadata must not erase previously known public pieces.
+old_medium=post('Medium','Old but useful',200,'https://ojaashampiholi.medium.com/old-aabbccddeeff')
+old_linked=post('LinkedIn','Original',15,'https://www.linkedin.com/posts/ojaashampiholi_old-activity-7500000000000000000-key')
+new_linked={**old_linked,'title':'Updated title','url':'https://www.linkedin.com/posts/ojaashampiholi_new-activity-7500000000000000000-key'}
+old_linked['tags']=['ranking'];old_linked['excerpt']='Previously verified excerpt'
+new_medium=post('Medium','Recent essay',1,'https://ojaashampiholi.medium.com/new-112233aabbcc')
+merged=m.merge_technical([old_medium,old_linked],[new_medium,new_linked])
+assert len(merged)==3 and {e['title'] for e in merged}=={'Old but useful','Recent essay','Updated title'}
+updated=next(e for e in merged if e['source']=='LinkedIn')
+assert updated['tags']==['ranking'] and updated['excerpt']=='Previously verified excerpt'
+assert len(m.merge_technical(merged,[]))==3
+print('PASS: rolling-feed retention, stable LinkedIn IDs, metadata preservation, cross-platform records.')

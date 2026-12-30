@@ -12,7 +12,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 BASE = "Portfolio_Ojaas_H"
-WIDTHS = [(1440, 900), (390, 844), (320, 700)]
+WIDTHS = [(1920, 1080), (1440, 900), (390, 844), (320, 700)]
 SCREENS = {
     "",
     "about/",
@@ -127,7 +127,7 @@ def verify_evidence(page, version, route, origin, width, height, output):
     if route not in selectors:
         return
     after, before = selectors[route]
-    section = page.locator(after if version == "after" else before).first
+    section = page.locator(after if version == "after" or page.locator(after).count() else before).first
     assert section.count() == 1, (version, route)
     section.scroll_into_view_if_needed()
     name = route.strip("/") or "home"
@@ -189,14 +189,61 @@ def verify_evidence(page, version, route, origin, width, height, output):
     page.evaluate("document.fonts.ready")
 
 
+def verify_archive(page, origin, width, output, baseline_links):
+    rows=page.locator("[data-archive-row]")
+    assert rows.count()==len(baseline_links), (width, rows.count(), len(baseline_links))
+    actual=rows.locator(".archive-title").evaluate_all("(links)=>links.map(a=>a.getAttribute('href'))")
+    assert set(actual)==set(baseline_links) and len(actual)==len(set(actual))
+    assert page.locator("[data-archive-filters]").is_visible()
+    ids=rows.evaluate_all("(rows)=>rows.map(r=>r.dataset.id)")
+    assert len(set(ids))==len(ids)
+    assert all(rows.evaluate_all("(rows)=>rows.map(r=>JSON.parse(r.dataset.topics).length>0)"))
+    panel=page.locator("[data-archive-filters]")
+    for control in panel.locator("button:visible,select:visible,input:visible").all():
+        assert control.bounding_box()["height"]>=44,(width,control.bounding_box())
+    panel.locator("[data-topic=ai-evaluation]").click()
+    panel.locator("[data-source]").select_option("LinkedIn")
+    panel.locator("[data-format]").select_option("Short post")
+    expected=rows.evaluate_all("""rows=>rows.filter(r=>JSON.parse(r.dataset.topics).includes('ai-evaluation')&&r.dataset.source==='LinkedIn'&&r.dataset.format==='Short post').length""")
+    assert expected>0 and page.locator("[data-archive-row]:visible").count()==expected
+    assert "topic=ai-evaluation" in page.url and "LinkedIn" in page.url
+    page.screenshot(path=str(output/f"after-{width}-archive-combined.png"))
+    page.reload(wait_until="load");assert page.locator("[data-archive-row]:visible").count()==expected
+    panel.locator("[data-format]").select_option("")
+    page.go_back();page.wait_for_function("document.querySelector('[data-archive-filters] [data-format]').value === 'Short post'")
+    panel.locator("[data-clear]").click()
+    panel.locator("[data-source]").select_option("Medium");panel.locator("[data-format]").select_option("Essay")
+    assert page.locator("[data-archive-row]:visible").count()==rows.evaluate_all("rows=>rows.filter(r=>r.dataset.source==='Medium').length")
+    assert page.locator("[data-archive-row]:visible .access-badge").count()==2
+    panel.locator("[data-search]").fill("zzzz-no-such-technical-article")
+    assert page.locator("[data-archive-row]:visible").count()==0 and page.locator("[data-empty-results]").is_visible()
+    page.screenshot(path=str(output/f"after-{width}-archive-empty.png"))
+    panel.locator("[data-clear]").click()
+    assert page.locator("[data-archive-row]:visible").count()==len(baseline_links)
+    row_topic=page.locator("[data-topic-link]:visible").first
+    topic_value=row_topic.get_attribute("data-topic-link");row_topic.click()
+    assert page.locator(f"[data-archive-filters] [data-topic='{topic_value}']").get_attribute("aria-pressed")=="true"
+    assert all(page.locator("[data-archive-row]:visible").evaluate_all("(rows,key)=>rows.map(r=>JSON.parse(r.dataset.topics).includes(key))",topic_value))
+    panel.locator("[data-clear]").click()
+    panel.locator("[data-sort]").select_option("oldest")
+    dates=page.locator("[data-archive-row]:visible").evaluate_all("rows=>rows.map(r=>Date.parse(r.dataset.published))")
+    assert dates==sorted(dates)
+    page.goto(origin+"writing/archive/?topic=ranking-systems&source=Portfolio+blog",wait_until="load")
+    assert page.locator("[data-archive-row]:visible").count()>0
+    assert all(page.locator("[data-archive-row]:visible").evaluate_all("rows=>rows.map(r=>r.dataset.source==='Portfolio blog'&&JSON.parse(r.dataset.topics).includes('ranking-systems'))"))
+    page.goto(origin+"writing/archive/",wait_until="load")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--before", type=pathlib.Path, required=True)
     parser.add_argument("--after", type=pathlib.Path, required=True)
     parser.add_argument("--output", type=pathlib.Path, required=True)
+    parser.add_argument("--width",type=int,choices=[w for w,_ in WIDTHS],help="Run one viewport; default verifies every viewport.")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     results = []
+    baseline_archive = {}
     with tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE"))
         try:
@@ -210,14 +257,13 @@ def main():
                 thread.start()
                 origin = f"http://127.0.0.1:{server.server_port}/{BASE}/"
                 try:
-                    for width, height in WIDTHS:
+                    for width, height in (pair for pair in WIDTHS if args.width is None or pair[0]==args.width):
                         page = browser.new_page(viewport={"width": width, "height": height},
                                                 device_scale_factor=1, reduced_motion="reduce",
                                                 color_scheme="light")
                         try:
                             for route in routes(source):
-                                if version == "before" and route not in SCREENS:
-                                    continue
+
                                 response = page.goto(origin + route, wait_until="load")
                                 page.evaluate("document.fonts.ready")
                                 summary = page.evaluate("""() => ({
@@ -230,6 +276,30 @@ def main():
                                 assert response and response.ok, (version, width, route)
                                 assert summary["h1"] == 1, (version, width, route, summary)
                                 assert summary["scrollWidth"] <= summary["width"], (version, width, route, summary)
+                                if route=="writing/archive/" and version=="before":
+                                    baseline_archive[width]=page.locator(".writing-rows li>a").evaluate_all("links=>links.map(a=>a.getAttribute('href'))")
+                                if route=="writing/archive/" and version=="after":
+                                    verify_archive(page,origin,width,args.output,baseline_archive[width])
+                                    summary["archiveRows"]=len(baseline_archive[width])
+                                    nojs=browser.new_page(viewport={"width":width,"height":height},java_script_enabled=False)
+                                    try:
+                                        nojs.goto(origin+route,wait_until="load")
+                                        assert nojs.locator("[data-archive-row]:visible").count()==len(baseline_archive[width])
+                                        assert not nojs.locator("[data-archive-filters]").is_visible()
+                                    finally:nojs.close()
+                                if version=="after" and width>=1440:
+                                    wrap=page.locator("main .wrap").first
+                                    assert wrap.count()==1 and wrap.bounding_box()["width"]>=min(width,1720)-1,(width,route,wrap.bounding_box())
+                                    if route.startswith("blog/") and route!="blog/":
+                                        rail=page.locator(".article-toc") if width>=1360 else page.locator(".article-rail")
+                                        assert rail.is_visible() and rail.evaluate("el=>getComputedStyle(el).position")=="sticky"
+                                        if width>=1360:assert page.locator(".article-related").is_visible() and page.locator(".article-related").evaluate("el=>getComputedStyle(el).position")=="sticky"
+                                        article=page.locator(".blog-reading").bounding_box()
+                                        assert article["width"]<width*.72,(width,route,article)
+                                        rail.screenshot(path=str(args.output/f"after-{width}-{route.strip('/').replace('/','-')}-rail.png"))
+                                    if route.startswith("work/") and route!="work/":
+                                        assert page.locator(".case-context").evaluate("el=>getComputedStyle(el).position")=="sticky"
+                                        assert all(link.bounding_box()["height"]>=44 for link in page.locator(".case-toc a").all())
                                 if version == "after":
                                     verify_contact(page, route, origin, width, height, args.output)
                                     summary["contactHeader"] = True
@@ -245,15 +315,14 @@ def main():
                                     assert len(hrefs) == len(set(hrefs)) and page.url not in hrefs, (route, hrefs)
                                 results.append({"version": version, "viewport": width,
                                                 "route": route, **summary})
-                                if route in SCREENS:
-                                    name = route.strip("/").replace("/", "-") or "home"
-                                    page.screenshot(path=str(args.output / f"{version}-{width}-{name}-top.png"))
-                                    if route == "about/" and version == "before":
-                                        page.locator("#contact-title").scroll_into_view_if_needed()
-                                        page.screenshot(path=str(args.output / f"before-{width}-contact-top.png"))
-                                    if page.locator(".blog-next").count():
-                                        page.locator(".blog-next").scroll_into_view_if_needed()
-                                        page.screenshot(path=str(args.output / f"{version}-{width}-{name}-next.png"))
+                                name = route.strip("/").replace("/", "-") or "home"
+                                page.screenshot(path=str(args.output / f"{version}-{width}-{name}-top.png"))
+                                if route == "about/" and version == "before":
+                                    page.locator("#contact-title").scroll_into_view_if_needed()
+                                    page.screenshot(path=str(args.output / f"before-{width}-contact-top.png"))
+                                if page.locator(".blog-next").count():
+                                    page.locator(".blog-next").scroll_into_view_if_needed()
+                                    page.screenshot(path=str(args.output / f"{version}-{width}-{name}-next.png"))
                                 if route in ("work/customer-intelligence/", "work/payments-ml/"):
                                     section = page.locator(".case-next")
                                     assert section.count() == 1, route
@@ -274,6 +343,13 @@ def main():
                                         assert page.url == href, (route, page.url, href)
                                         assert page.locator("h1").count() == 1
                                         page.goto(origin + route, wait_until="load")
+                            # Utility templates: 404 and legacy redirect, checked separately.
+                            page.goto(origin+"404.html",wait_until="load")
+                            assert page.locator("h1").count()==1 and page.evaluate("document.documentElement.scrollWidth")<=width
+                            page.screenshot(path=str(args.output/f"{version}-{width}-404-top.png"))
+                            page.goto(origin+"research/varierr-judge-disagreement/",wait_until="load")
+                            page.wait_for_url(origin+"blog/varierr-judge-disagreement/")
+                            assert page.locator("h1").count()==1
                         finally:
                             page.close()
                 finally:
