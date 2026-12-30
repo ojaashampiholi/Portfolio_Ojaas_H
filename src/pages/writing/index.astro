@@ -16,13 +16,10 @@ const recent = writing.filter(post => !featuredPaths.has(post.href)).slice(0, 3)
 ---
 <Base kind="writing" title="Writing on AI evaluation and applied ML" description="Start with Ojaas Hampiholi’s writing on AI evaluation and applied machine learning. Browse recent technical posts, fiction on Substack, and astronomy notes.">
   <div class="wrap">
-    <PortfolioPageHeading title="Writing" intro="I write about when to trust an AI judgment and how to make better decisions with machine learning." />
+    <PortfolioPageHeading title="Writing" intro="I write about when to trust an AI judgment and how to make better decisions with machine learning.">
+      <nav class="writing-jumps" aria-label="Browse writing"><a href={sitePath('/blog/')}>Portfolio blog</a><a href={sitePath('/writing/archive/')}>Technical archive</a><a href="#professional">Recent</a><a href="#other-writing">Beyond tech</a></nav>
+    </PortfolioPageHeading>
     <div class="reading-guide">
-      <nav class="writing-jumps" aria-label="Browse writing">
-        <a href={sitePath('/blog/')}>Portfolio blog</a>
-        <a href="#professional">Recent</a>
-        <a href="#other-writing">Beyond tech</a>
-      </nav>
       <SelectedWriting writing={writing} />
       <section id="professional" class="guide-section" aria-labelledby="latest-writing">
         <h2 id="latest-writing">{latestIsFeatured ? 'More recent technical writing' : 'Latest technical writing'}</h2>
