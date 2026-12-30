@@ -2,9 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import PortfolioPageHeading from '../../components/PortfolioPageHeading.astro';
 import {publishedPosts,formatDate,readingMinutes} from '../../data/posts';
+import {blogTopics} from '../../data/blog-topics';
 import {sitePath} from '../../data/paths';
 
 const posts = await publishedPosts();
+const entries = posts.map(post => ({ post, topics: blogTopics(post.data.tags) }));
+const topics = [...new Map(entries.flatMap(({topics}) => topics.map(topic => [topic.key, topic] as const))).values()]
+  .sort((a,b) => a.label.localeCompare(b.label));
+const formats = [...new Set(posts.map(post => post.data.format ?? 'Uncategorised'))].sort();
 const intro = 'Original posts published here on AI evaluation and applied machine learning: what I tried, what the evidence showed, and what I’d do next.';
 ---
 <Base kind="blog" title="AI evaluation and applied ML blog" description="Ojaas Hampiholi’s firsthand writing on AI evaluation, benchmark replays, and applied machine learning projects.">
@@ -16,18 +21,36 @@ const intro = 'Original posts published here on AI evaluation and applied machin
       </nav>
     </PortfolioPageHeading>
     <section id="blog" class="section" aria-labelledby="posts-heading">
-      <h2 id="posts-heading">Latest posts</h2>
-      <ul class="article-list">
-        {posts.map(post => <li>
+      <h2 id="posts-heading">Explore articles</h2>
+      <div class="filters" data-blog-filters hidden>
+        <label class="search-label" for="article-search">Search articles</label>
+        <input id="article-search" data-search type="search" maxlength="200" placeholder="Search titles, summaries, topics or tags" />
+        <div class="topic-group" role="group" aria-label="Filter by topic">
+          <span class="filter-label">Topics</span>
+          <div class="topic-chips">
+            <button type="button" data-topic="" aria-pressed="true">All <span>{posts.length}</span></button>
+            {topics.map(topic => <button type="button" data-topic={topic.key} aria-pressed="false">{topic.label} <span>{entries.filter(entry => entry.topics.some(t => t.key === topic.key)).length}</span></button>)}
+          </div>
+        </div>
+        <div class="filter-row">
+          <label>Format <select data-format aria-label="Article format"><option value="">All formats</option>{formats.map(format=><option value={format}>{format}</option>)}</select></label>
+          <label>Sort <select data-sort aria-label="Sort articles"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
+          <button class="clear" type="button" data-clear hidden>Clear filters</button>
+        </div>
+      </div>
+      <p class="result-count" role="status" aria-live="polite" data-result-count>{posts.length} {posts.length===1?'article':'articles'}</p>
+      <p class="empty" data-empty-results hidden>No matching articles. Try a different search or clear the filters.</p>
+      <ul class="article-list" data-blog-list>
+        {entries.map(({post, topics}) => <li data-article data-topics={JSON.stringify(topics.map(t=>t.key))} data-format={post.data.format??'Uncategorised'} data-search={[post.data.title,post.data.seoTitle,post.data.description,post.data.takeaway,post.data.format,...post.data.tags,...topics.map(t=>t.label)].filter(Boolean).join(' ')}>
           <p class="eyebrow">
             {post.data.format&&<>{post.data.format} · </>}
             <time datetime={post.data.published.toISOString()}>{formatDate(post.data.published)}</time> · {readingMinutes(post.body)} min read
           </p>
           <h3><a href={sitePath(`/blog/${post.id}/`)}>{post.data.title}</a></h3>
           <p>{post.data.takeaway??post.data.description}</p>
-          {post.data.tags.length>0&&<ul class="article-topics" aria-label="Topics">
-            {post.data.tags.slice(0,2).map(tag=><li>{tag}</li>)}
-          </ul>}
+          <ul class="card-topics" aria-label="Topics">
+            {topics.map(topic=><li><a rel="nofollow" data-topic-link={topic.key} href={`${sitePath('/blog/')}?topic=${encodeURIComponent(topic.key)}`}>{topic.label}</a></li>)}
+          </ul>
         </li>)}
       </ul>
     </section>
@@ -36,18 +59,56 @@ const intro = 'Original posts published here on AI evaluation and applied machin
       <a class="text-link" href={sitePath('/writing/archive/')}>Browse the technical writing archive</a>
     </nav>
   </div>
+  <script is:inline type="module" src={sitePath('/blog-filters.js')}></script>
 </Base>
 
 <style>
-.article-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:.85rem; }
-.article-list > li { padding:1rem; border:1px solid var(--rule); border-top:3px solid var(--accent); border-radius:6px; }
-.article-topics { display:flex; flex-wrap:wrap; gap:.35rem; padding:0; margin:.65rem 0 0; list-style:none; }
-.article-topics li { border:1px solid var(--rule); background:var(--wash); color:var(--ink); padding:.12rem .48rem; border-radius:4px; font-size:.87rem; }
 .reading-entry-links { display:flex; flex-wrap:wrap; gap:0 1rem; }
 .reading-entry-links a { display:inline-flex; min-height:44px; align-items:center; }
+[hidden] { display:none !important; }
+#blog.section { padding-block:2rem 1.2rem; }
+#posts-heading { font-size:clamp(1.45rem,2.7vw,2rem); }
+.filters { display:grid; gap:.55rem; margin:.65rem 0 .8rem; }
+.search-label,.filter-label { font-weight:650; color:var(--muted); font-size:.85rem; }
+.filters input,.filters select,.topic-chips button,.clear { font:inherit; color:var(--ink); font-size:.9rem; min-height:44px; border:1px solid var(--rule); border-radius:6px; background:var(--paper); padding:.45rem .65rem; }
+.filters input { width:100%; max-width:100%; }
+.filters input::placeholder { color:var(--muted); opacity:1; }
+.topic-group { min-width:0; }
+.topic-chips { display:flex; flex-wrap:wrap; gap:.38rem; margin-top:.3rem; }
+.topic-chips button { background:var(--wash); cursor:pointer; }
+.topic-chips button span { margin-inline-start:.25rem; font-size:.82em; }
+.topic-chips button[aria-pressed="true"] { background:var(--accent); color:var(--paper); border-color:var(--accent); font-weight:650; }
+.filter-row { display:flex; flex-wrap:wrap; gap:.55rem 1rem; align-items:end; }
+.filter-row label { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; font-weight:650; font-size:.85rem; color:var(--muted); }
+.filters select { font-weight:400; max-width:100%; }
+.clear { cursor:pointer; color:var(--accent); text-decoration:underline; border-color:transparent; background:transparent; }
+.filters button:focus-visible,.filters select:focus-visible,.filters input:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.result-count { font-size:.85rem; color:var(--muted); margin:.6rem 0; }
+.empty { padding:1.2rem; border:1px solid var(--rule); border-radius:6px; background:var(--wash); }
+.article-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:.65rem; padding:0; list-style:none; }
+.article-list > li { display:flex; flex-direction:column; gap:.35rem; min-width:0; padding:1rem; border:1px solid var(--rule); border-top:3px solid var(--accent); border-radius:6px; }
+.article-list > li[data-format="Field note"] { border-top-color:var(--coral); }
 .article-list h3 { font-size:clamp(1.15rem,2vw,1.45rem); overflow-wrap:anywhere; }
-@media(max-width:680px) { .article-list { grid-template-columns:1fr; gap:.65rem; } }
-
+.card-topics { padding:0; margin:auto 0 0; padding-top:.5rem; display:flex; flex-wrap:wrap; list-style:none; gap:.35rem; }
+.card-topics li { border:0; padding:0; margin:0; }
+.card-topics a { min-height:44px; display:inline-flex; align-items:center; color:var(--accent); font-size:.82rem; padding:.18rem .5rem; border:1px solid var(--rule); border-radius:6px; background:var(--wash); text-decoration:none; }
+.card-topics a:hover { text-decoration:underline; }
+@media(max-width:680px) {
+  #blog.section { padding-block:1.1rem .8rem; }
+  .article-list { grid-template-columns:1fr; gap:.65rem; }
+  .article-list > li { padding:.8rem; }
+  .topic-chips { gap:.28rem; }
+  .topic-chips button { font-size:.82rem; padding-inline:.45rem; }
+  .filter-row { gap:.35rem .6rem; }
+  .filter-row label { flex:1 1 0; min-width:0; flex-direction:column; align-items:stretch; gap:.2rem; }
+  .filter-row select { min-width:0; width:100%; }
+  .clear { flex-basis:100%; text-align:left; }
+}
+@media(max-width:360px) {
+  .filter-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; }
+  .filter-row label:first-child { grid-column:1/-1; }
+  .filter-row .clear { justify-self:end; padding-inline:.4rem; }
+}
 .blog-links { display:flex; flex-wrap:wrap; gap:0 1rem; margin-top:1rem; }
 .blog-links a { min-height:44px; display:inline-flex; align-items:center; }
 </style>

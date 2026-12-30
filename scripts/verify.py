@@ -5,7 +5,7 @@ import json, os, xml.etree.ElementTree as ET
 root=Path('dist')
 class Page(HTMLParser):
  def __init__(self,text):
-  super().__init__();self.h1=0;self.links=[];self.meta={};self.canonical='';self.schemas=[];self.script=False;self.buffer='';self.title='';self.in_title=False;self.ids=set();self.feed(text)
+  super().__init__();self.h1=0;self.links=[];self.meta={};self.canonical='';self.schemas=[];self.script=False;self.client_scripts=[];self.buffer='';self.title='';self.in_title=False;self.ids=set();self.feed(text)
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
   if a.get('id'):self.ids.add(a['id'])
@@ -15,8 +15,8 @@ class Page(HTMLParser):
   if tag=='link' and a.get('rel')=='canonical':self.canonical=a['href']
   if tag=='meta':self.meta[a.get('name',a.get('property',a.get('http-equiv','')))]=a.get('content','')
   if tag=='script':
-   assert a.get('type')=='application/ld+json','Unexpected client script'
-   self.script=True;self.buffer=''
+   if a.get('type')=='application/ld+json':self.script=True;self.buffer=''
+   else:self.client_scripts.append(a)
  def handle_data(self,data):
   if self.script:self.buffer+=data
   if self.in_title:self.title+=data
@@ -66,6 +66,10 @@ with (root/'resume.pdf').open('rb') as resume:
 
 for path,p in pages.items():
  assert p.h1==1,(path,'h1 count')
+ if path==root/'blog/index.html':
+  assert len(p.client_scripts)==1 and p.client_scripts[0].get('type')=='module' and p.client_scripts[0].get('src')==base+'/blog-filters.js',(path,'expected only blog filter module')
+  assert (root/'blog-filters.js').is_file()
+ else:assert not p.client_scripts,(path,'unexpected client script')
  assert p.canonical.startswith(origin+'/'),(path,'canonical')
  assert p.schemas and p.schemas[0]['@graph'][0]['name']=='Ojaas Hampiholi'
  posting=next((item for item in p.schemas[0]['@graph'] if item['@type']=='BlogPosting'),None)
@@ -120,4 +124,4 @@ if os.getenv('VERIFY_ARTICLE'):
  assert '2020-01-01' in blog['datePublished']
  assert any('verification-fixture' in e.text for e in rss.iter('link'))
  assert not (root/'blog/future-fixture/index.html').exists()
-print(f'PASS: {len(pages)} HTML pages; unique titles/descriptions; canonical URLs; schema JSON; internal links/fragments; no client JS; RSS/sitemap; draft filtering; {"public" if public else "preview"} crawler policy.')
+print(f'PASS: {len(pages)} HTML pages; unique titles/descriptions; canonical URLs; schema JSON; internal links/fragments; client JS only on blog index; RSS/sitemap; draft filtering; {"public" if public else "preview"} crawler policy.')

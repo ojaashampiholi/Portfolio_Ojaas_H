@@ -71,7 +71,7 @@ def main():
                                     scrollWidth: document.documentElement.scrollWidth,
                                     h1: document.querySelectorAll('h1').length,
                                     nextLinks: document.querySelectorAll('.blog-next a').length,
-                                    topics: document.querySelectorAll('.post-topics li,.article-topics li').length
+                                    topics: document.querySelectorAll('.post-topics a,.card-topics a').length
                                 })""")
                                 assert response and response.ok, (version, width, route)
                                 assert summary["h1"] == 1, (version, width, route, summary)

@@ -4,6 +4,7 @@ import {getImage} from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import {publishedPosts,formatDate,readingMinutes} from '../../data/posts';
 import {profile} from '../../data/profile';
+import {blogTopics} from '../../data/blog-topics';
 import {sitePath} from '../../data/paths';
 
 export async function getStaticPaths() {
@@ -18,6 +19,7 @@ const selfPath = `/blog/${post.id}/`;
 const readingLinks = [data.next, ...data.related].filter(
   (entry, index, list) => entry && entry.path !== selfPath && list.findIndex(item => item?.path === entry.path) === index
 ).filter((entry): entry is NonNullable<typeof data.next> => Boolean(entry));
+const topics = blogTopics(data.tags);
 const image = data.shareImage && await getImage({src:data.shareImage.src,width:1200,format:'jpg',quality:88});
 const shareImage = image && data.shareImage ? {url:new URL(image.src,Astro.site ?? Astro.url).href,alt:data.shareImage.alt} : undefined;
 const article = {
@@ -27,6 +29,7 @@ const article = {
   ...(data.updated ? {dateModified:data.updated.toISOString()} : {}),
   ...(shareImage ? {image:shareImage.url} : {}),
   inLanguage:'en',
+  ...(data.tags.length ? {keywords:data.tags.join(', ')} : {}),
 };
 ---
 <Base title={data.seoTitle??data.title} description={data.description} article={article} shareImage={shareImage}>
@@ -42,9 +45,10 @@ const article = {
         {data.updated&&data.updated>data.published&&<span>Updated <time datetime={data.updated.toISOString()}>{formatDate(data.updated)}</time></span>}
         <span>{readingMinutes(post.body)} min read</span>
       </div>
-      {data.tags.length>0&&<ul class="post-topics" aria-label="Article topics">
-        {data.tags.map(tag=><li>{tag}</li>)}
-      </ul>}
+      <nav class="post-topics" aria-label="Article topics and tags">
+        {topics.map(topic=><a rel="nofollow" href={`${sitePath('/blog/')}?topic=${encodeURIComponent(topic.key)}`}>{topic.label}</a>)}
+        {data.tags.filter(tag=>!topics.some(topic=>topic.label.toLowerCase()===tag.toLowerCase())).map(tag=><a rel="nofollow" class="detail-tag" href={`${sitePath('/blog/')}?q=${encodeURIComponent(tag)}`}>{tag}</a>)}
+      </nav>
     </header>
   <article class="reading blog-reading">
     {data.takeaway&&<section class="blog-takeaway" aria-labelledby="takeaway-heading">
@@ -65,6 +69,10 @@ const article = {
 .article-shell { max-width:calc(74ch + 96px); }
 .article-heading { padding-bottom:1.1rem; }
 .article-heading h1 { overflow-wrap:anywhere; font-size:clamp(2.1rem,5vw,3.9rem); }
+.post-topics { display:flex; flex-wrap:wrap; gap:.3rem; margin-top:.7rem; }
+.post-topics a { display:inline-flex; align-items:center; min-height:44px; border:1px solid var(--rule); border-radius:6px; padding:.2rem .5rem; color:var(--accent); background:var(--wash); font-size:.8rem; text-decoration:none; }
+.post-topics a:hover { text-decoration:underline; }
+.post-topics .detail-tag { background:transparent; }
 .blog-reading { margin:0; padding-inline:0; max-width:100%; }
 .blog-reading :global(pre) { max-width:100%; }
 .blog-reading :global(.replay-results) { table-layout:fixed; }
@@ -73,8 +81,6 @@ const article = {
 .blog-takeaway { padding:.8rem 1rem; border-left:3px solid var(--accent); background:var(--wash); margin-bottom:1.25rem; }
 .blog-reading .blog-takeaway h2 { font-size:1.1rem; margin:0 0 .25rem; }
 .blog-reading .blog-takeaway p { margin:0; line-height:1.55; }
-.post-topics { list-style:none; display:flex; flex-wrap:wrap; gap:.35rem; padding:0; margin:.6rem 0 0; }
-.post-topics li { border:1px solid var(--rule); background:var(--wash); color:var(--ink); border-radius:4px; padding:.12rem .48rem; font-size:.87rem; }
 .blog-next { border-top:1px solid var(--rule); margin-top:2rem; padding:.85rem 0 .3rem; }
 .blog-reading .blog-next h2 { font-size:1.3rem; margin:0 0 .4rem; }
 .blog-reading .blog-next ul { list-style:none; margin:0; padding:0; }

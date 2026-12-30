@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {matchesArticle, readFilters} from '../public/blog-filters.js';
+const article={topics:['ai-evaluation','human-review'],format:'Benchmark replay',search:'VariErr LLM judges Annotation disagreement review queue'};
+assert(matchesArticle(article));
+assert(matchesArticle(article,{topic:'ai-evaluation',format:'Benchmark replay',q:'VARIERR review'}));
+assert(matchesArticle(article,{q:'LLM-judges'}));
+assert(!matchesArticle(article,{topic:'ranking-systems'}));
+assert(!matchesArticle(article,{format:'Field note'}));
+assert(!matchesArticle(article,{q:'missing'}));
+assert(!matchesArticle(article,{q:'judges missing'}));
+assert.deepEqual(readFilters(new URLSearchParams('topic=human-review&format=Benchmark+replay&q=LLM&sort=oldest'),['human-review'],['Benchmark replay']),{topic:'human-review',format:'Benchmark replay',q:'LLM',sort:'oldest'});
+assert.deepEqual(readFilters(new URLSearchParams('topic=fake&format=fake&sort=fake'),[],[]),{topic:'',format:'',q:'',sort:'newest'});
+assert.equal(readFilters(new URLSearchParams('q='+ 'x'.repeat(250)),[],[]).q.length,200);
+console.log('PASS: 10 blog filter assertions');
