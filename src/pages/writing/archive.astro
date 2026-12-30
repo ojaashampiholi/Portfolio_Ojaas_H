@@ -1,46 +1,109 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PortfolioPageHeading from '../../components/PortfolioPageHeading.astro';
-import WritingRows from '../../components/WritingRows.astro';
-import { delayedTechnicalSources, technicalWriting, type WritingRow } from '../../data/technical-writing';
+import { delayedTechnicalSources, technicalWriting, articleKey } from '../../data/technical-writing';
+import { archiveFamilies, archiveTopics } from '../../data/archive-topics';
+import { topicKey } from '../../data/blog-topics';
+import { formatDate } from '../../data/posts';
 import { sitePath } from '../../data/paths';
 
-const years = new Map<string, WritingRow[]>();
-for (const post of await technicalWriting()) {
-  const year = new Date(post.published).getUTCFullYear().toString();
-  if (!years.has(year)) years.set(year, []);
-  years.get(year)!.push(post);
-}
+const posts = (await technicalWriting()).map(post => ({
+  ...post, id:articleKey(post.href), topics:archiveTopics(post), year:new Date(post.published).getUTCFullYear().toString(),
+  articleFormat:post.format.split(' · ')[0], membersOnly:post.format.includes('Members only'),
+}));
+const topics = archiveFamilies.map(label => ({label,key:topicKey(label), count:posts.filter(p=>p.topics.some(t=>t.label===label)).length})).filter(t=>t.count>0);
+const sources = ['Portfolio blog','Medium','LinkedIn'].filter(source=>posts.some(p=>p.source===source));
+const formats = [...new Set(posts.map(p=>p.articleFormat))].sort();
+const years = [...new Set(posts.map(p=>p.year))];
 ---
-<Base kind="writing" title="Technical writing archive" description="Browse Ojaas Hampiholi’s technical essays and posts on AI evaluation and applied machine learning, listed by publication date.">
-  <div class="wrap">
-    <div class="archive">
-      <a class="archive-link" href={sitePath('/writing/')}>← Writing</a>
-      <PortfolioPageHeading title="Technical writing archive" intro="Portfolio articles, selected work from Medium and LinkedIn, and recent imports, newest first." />
-      <nav aria-label="Source archives">
-        <a class="archive-link" href={sitePath('/blog/')}>Portfolio blog</a>
-        <a class="archive-link" href="https://ojaashampiholi.medium.com/">Medium profile</a>
-        <a class="archive-link" href="https://www.linkedin.com/in/ojaashampiholi/recent-activity/posts/">LinkedIn activity</a>
+<Base kind="writing" title="Technical writing archive" description="Search and browse Ojaas Hampiholi’s original technical articles and public Medium and LinkedIn writing by topic, format and platform.">
+  <div class="wrap archive">
+    <PortfolioPageHeading title="Technical archive" intro="Browse technical writing from the portfolio, Medium and LinkedIn by topic, source or format.">
+      <nav class="archive-nav" aria-label="Writing destinations">
+        <a href={sitePath('/writing/')}>All writing</a><a href={sitePath('/blog/')}>Original portfolio blog</a><a href={sitePath('/writing/')+'#other-writing'}>Beyond tech</a>
       </nav>
-      {delayedTechnicalSources.length > 0 &&
-        <p class="source-note">The last refresh couldn’t check {delayedTechnicalSources.join(' and ')}. Previously fetched posts are still listed here.</p>}
-      {years.size === 0 && <p>No dated technical pieces are available yet.</p>}
-      {Array.from(years, ([year, posts]) => (
-        <section aria-labelledby={`year-${year}`}>
-          <h2 id={`year-${year}`}>{year}</h2>
-          <WritingRows posts={posts} showFormat />
-        </section>
-      ))}
+    </PortfolioPageHeading>
+    <div class="archive-layout">
+      <aside class="archive-filter" data-archive-filters hidden aria-label="Archive filters">
+        <div class="filter-heading"><h2>Find writing</h2><span aria-hidden="true" data-mobile-count>{posts.length} pieces</span></div>
+        <label for="archive-search">Search</label><input id="archive-search" data-search type="search" maxlength="200" placeholder="Search titles, topics or tags"/>
+        <div class="archive-facets">
+          <label>Platform <select data-source><option value="">All platforms</option>{sources.map(src=><option value={src}>{src} ({posts.filter(p=>p.source===src).length})</option>)}</select></label>
+          <label>Format <select data-format><option value="">All formats</option>{formats.map(f=><option value={f}>{f}</option>)}</select></label>
+          {years.length>1&&<label>Year <select data-year><option value="">All years</option>{years.map(y=><option value={y}>{y}</option>)}</select></label>}
+          <label>Sort <select data-sort><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
+        </div>
+        <div class="archive-topic-group" role="group" aria-label="Filter by topic">
+          <p>Topics</p><div class="archive-chips"><button type="button" data-topic="" aria-pressed="true">All <span>{posts.length}</span></button>{topics.slice(0,3).map(t=><button type="button" data-topic={t.key} aria-pressed="false">{t.label} <span>{t.count}</span></button>)}</div>
+          {topics.length>3&&<details class="more-topics" data-more-topics open><summary>More topics ({topics.length-3})</summary><div class="archive-chips">{topics.slice(3).map(t=><button type="button" data-topic={t.key} aria-pressed="false">{t.label} <span>{t.count}</span></button>)}</div></details>}
+        </div>
+        <button class="archive-clear" type="button" data-clear hidden>Clear filters</button>
+        <p class="source-note">Topic counts include all matching entries. Related tags may overlap.</p>
+      </aside>
+      <div class="archive-results">
+        <div class="archive-summary"><p role="status" aria-live="polite" data-result-count>{posts.length} {posts.length===1?'piece':'pieces'}</p><nav aria-label="External writing profiles"><a href="https://ojaashampiholi.medium.com/">Medium</a><a href="https://www.linkedin.com/in/ojaashampiholi/recent-activity/posts/">LinkedIn</a></nav></div>
+        {delayedTechnicalSources.length>0&&<p class="source-note">The last refresh could not fully check {delayedTechnicalSources.join(' and ')}. Previously imported posts remain listed.</p>}
+        <p class="source-note">This catalogue includes published portfolio articles and available public imports, not a complete record of every external post.</p>
+        <details class="coverage"><summary>Catalogue coverage by platform</summary><ul>{sources.map(src=>{const newest=posts.find(p=>p.source===src)!;return <li><strong>{src}</strong>: {posts.filter(p=>p.source===src).length} listed · latest included {formatDate(new Date(newest.published))}</li>})}</ul></details>
+        <p class="archive-empty" data-empty-results hidden>No matching pieces. Try another topic, platform or search, or clear the filters.</p>
+        <div data-archive-list>
+          {years.map(year=><section data-year-group={year} aria-labelledby={`year-${year}`}>
+            <h2 id={`year-${year}`}>{year}</h2>
+            <ul class="archive-rows">
+              {posts.filter(p=>p.year===year).map(p=><li data-archive-row data-id={p.id} data-year={p.year} data-source={p.source} data-format={p.articleFormat} data-published={p.published} data-topics={JSON.stringify(p.topics.map(t=>t.key))} data-search={[p.title,p.excerpt,p.source,p.articleFormat,...(p.tags??[]),...p.topics.map(t=>t.label)].filter(Boolean).join(' ')}>
+                <div class="archive-row-main"><a class="archive-title" href={p.href}>{p.title}</a><p class="archive-meta"><span>{p.source}</span><span>{p.articleFormat}</span>{p.membersOnly&&<span class="access-badge">Members only</span>}<time datetime={p.published}>{formatDate(new Date(p.published))}</time></p></div>
+                <ul class="archive-row-topics" aria-label="Topics">{p.topics.map(t=><li><button type="button" data-topic-link={t.key} hidden>{t.label}</button><span data-static-topic>{t.label}</span></li>)}</ul>
+              </li>)}
+            </ul>
+          </section>)}
+        </div>
+      </div>
     </div>
   </div>
+  <script is:inline type="module" src={sitePath('/archive-filters.js')}></script>
 </Base>
 
 <style>
-.archive { min-width:0; }
-.archive > .archive-link { margin-top:.65rem; }
-.archive nav { display:flex; flex-wrap:wrap; gap:0 1rem; }
-.archive-link { display:inline-flex; min-height:44px; align-items:center; color:var(--accent); text-underline-offset:.15em; }
-.archive section { margin:1.5rem 0; }
-.archive h2 { font:650 1.65rem/1.2 Nunito,sans-serif; border-bottom:1px solid var(--rule); padding-bottom:.3rem; }
-.source-note { color:var(--muted); font-size:.9rem; margin:.4rem 0; }
+  [hidden] { display:none !important; }
+  .archive { min-width:0; padding-bottom:2rem; }
+  .archive-nav,.archive-summary nav { display:flex; flex-wrap:wrap; gap:0 1rem; }
+  .archive-nav a,.archive-summary nav a { display:inline-flex; min-height:44px; align-items:center; color:var(--accent); text-underline-offset:.15em; font-size:.9rem; }
+  .archive-layout { display:grid; gap:1rem; }
+  .archive-filter { min-width:0; background:var(--wash); border:1px solid var(--rule); border-radius:6px; padding:.8rem; }
+  .filter-heading{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:.35rem}
+  .filter-heading h2 { font-size:1.27rem; margin:0; }
+  [data-mobile-count] { display:none; font-size:.85rem; color:var(--muted); font-weight:650; }
+  .more-topics summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:.85rem;font-weight:650;color:var(--accent)}
+  .more-topics summary::before{content:'▸';margin-right:.4rem}.more-topics[open] summary::before{content:'▾'}
+
+  .archive-filter label,.archive-topic-group>p { display:block; font-size:.85rem; font-weight:650; color:var(--muted); }
+  .archive-filter input,.archive-filter select,.archive-chips button,.archive-clear,.archive-row-topics button { font:inherit; font-size:.86rem; min-height:44px; color:var(--ink); background:var(--paper); border:1px solid var(--rule); border-radius:5px; padding:.3rem .48rem; }
+  .archive-filter input,.archive-filter select { width:100%; max-width:100%; min-width:0; margin:.2rem 0 .45rem; }
+  .archive-facets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.25rem .5rem; }
+  .archive-chips { display:flex; flex-wrap:wrap; gap:.28rem; margin:.3rem 0; }
+  .archive-chips button,.archive-clear,.archive-row-topics button { cursor:pointer; }
+  .archive-chips button[aria-pressed="true"] { background:var(--accent); color:var(--paper); border-color:var(--accent); font-weight:650; }
+  .archive-chips button span { font-size:.8em; margin-left:.2rem; }
+  .archive-clear { color:var(--accent); border:0; background:transparent; text-decoration:underline; }
+  .archive-results { min-width:0; }
+  .archive-summary { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 .8rem; border-bottom:1px solid var(--rule); }
+  .archive-summary>p { font-weight:650; }
+  .source-note { color:var(--muted); font-size:.84rem; line-height:1.45; margin:.3rem 0 .5rem; }
+  .coverage summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--accent);font-size:.86rem;text-decoration:underline;text-underline-offset:.15em}.coverage ul{margin:.2rem 0 .55rem;padding-left:1.1rem;font-size:.85rem;color:var(--muted)}
+  .archive-results section { margin:.75rem 0 1.2rem; }
+  .archive-results h2 { font:650 1.36rem/1.22 Nunito,sans-serif; padding:.25rem 0 .4rem; border-bottom:1px solid var(--rule); }
+  .archive-rows,.archive-row-topics { list-style:none; padding:0; margin:0; }
+  .archive-rows>li { min-width:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,36%); align-items:center; gap:.35rem .8rem; border-bottom:1px solid var(--rule); padding:.55rem 0; }
+  .archive-title { display:inline-flex; align-items:center; min-height:44px; color:var(--accent); font-weight:650; line-height:1.35; overflow-wrap:anywhere; text-underline-offset:.15em; }
+  .archive-meta { display:flex; flex-wrap:wrap; gap:.2rem .55rem; font-size:.81rem; color:var(--muted); line-height:1.4; }
+  .archive-meta>span+span::before,.archive-meta>time::before { content:'·'; margin-right:.55rem; }
+  .access-badge { font-weight:650; }
+  .archive-row-topics { display:flex; flex-wrap:wrap; gap:.25rem; justify-content:flex-end; }
+  .archive-row-topics button { color:var(--accent); background:var(--wash); font-size:.75rem; }
+  .archive-row-topics span { color:var(--muted); font-size:.75rem; border:1px solid var(--rule); border-radius:5px; padding:.24rem .4rem; display:inline-block; }
+  .archive-empty { padding:.8rem; border:1px solid var(--rule); border-radius:5px; background:var(--wash); }
+  .archive-filter :is(button,select,input):focus-visible,.archive-row-topics button:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  @media(min-width:1024px) { .archive-layout:has(.archive-filter:not([hidden])) { grid-template-columns:minmax(250px,310px) minmax(0,1fr); gap:clamp(1.1rem,3vw,2rem); align-items:start; } .archive-filter { position:sticky; top:1rem; max-height:calc(100vh - 2rem); overflow:auto; } .archive-facets { grid-template-columns:1fr; } }
+  @media(max-width:760px) { [data-mobile-count]{display:inline;} .archive-filter{padding:.65rem}.archive-filter input,.archive-filter select{margin:.12rem 0 .3rem}.archive-rows>li { grid-template-columns:1fr; padding:.45rem 0 .55rem; } .archive-row-topics { justify-content:flex-start; } .archive-row-topics button { min-height:44px; } }
+  @media(max-width:360px) { .archive-facets label { font-size:.8rem; } .archive-filter select { font-size:.8rem; } }
 </style>
