@@ -4,21 +4,21 @@ import { industryHref, researchHref, varierr } from '../data/portfolio-paths';
 import SelectedWriting from '../components/SelectedWriting.astro';
 import { profile } from '../data/profile';
 import { sitePath } from '../data/paths';
-const homeDescription = 'Ojaas Hampiholi leads applied machine learning work for Samsung TV and independently studies AI evaluation, judge disagreement, and when decisions need human review.';
+import { contactHref } from '../data/contact';
+const homeDescription = 'Ojaas Hampiholi leads applied ML teams and studies reliable AI evaluation, from production systems to independent research on human review.';
 const samsungDecision = sitePath('/work/customer-intelligence/') + '#retailer-segmentation';
-const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeURIComponent(subject)}`;
 ---
 <Base title={profile.headline} description={homeDescription}>
   <div class="wrap portfolio-home">
     <section class="path-hero" aria-labelledby="home-title">
       <p class="home-kicker">Data Scientist at Samsung · Previously Amazon</p>
-      <h1 id="home-title">I study when AI judgments can be trusted.</h1>
-      <p class="home-intro">I lead applied machine learning work for Samsung TV. In my independent research, I study when AI judgments need a second look.</p>
+      <h1 id="home-title">Building reliable AI, from research to production.</h1>
+      <p class="home-intro">I lead applied ML work for Samsung TV and previously built payment ranking systems at Amazon. My independent research studies when AI judgments need human review.</p>
     </section>
 
-    <nav class="path-jumps" aria-label="Jump to a portfolio path">
-      <a href="#industry">Industry <span aria-hidden="true">↓</span></a>
-      <a href="#research">Research <span aria-hidden="true">↓</span></a>
+    <nav class="path-jumps" aria-label="Explore or contact by portfolio path">
+      <div class="jump-path"><a class="jump-primary" href={industryHref}>Industry <span aria-hidden="true">→</span></a><a class="jump-email" href={contactHref('industry')}>Discuss leadership</a></div>
+      <div class="jump-path"><a class="jump-primary" href={researchHref}>Research <span aria-hidden="true">→</span></a><a class="jump-email" href={contactHref('research')}>Discuss research</a></div>
     </nav>
 
     <div class="portfolio-paths">
@@ -28,15 +28,15 @@ const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeUR
           <h2 id="industry-title">Lead applied ML teams</h2>
         </div>
         <div class="path-summary">
-          <p>I own the Samsung TV customer engagement ML roadmap and coach analysts and engineers. I’m targeting Applied ML Manager and Data Science Manager roles.</p>
-          <a class="path-primary" href={industryHref}>Leadership scope and résumé <span aria-hidden="true">↗</span></a>
+          <p>I own the Samsung TV customer engagement ML roadmap and coach analysts and engineers. I welcome discussions about applied ML and data science leadership.</p>
+          <a class="path-primary" href={industryHref}>Leadership scope and résumé <span aria-hidden="true">→</span></a>
         </div>
         <article class="path-entry">
           <p class="home-kicker">Samsung · Delivery example</p>
           <h3><a href={samsungDecision}>When the simpler approach beat my first design</a></h3>
           <p>I changed how we grouped customers. The new groups beat both earlier approaches in historical and live tests.</p>
         </article>
-        <a class="path-contact" href={contact('Industry: Applied ML or Data Science management role')}>Discuss a management role</a>
+        <a class="path-contact" href={contactHref('industry')}>Discuss leadership</a>
       </section>
 
       <section id="research" class="portfolio-path" aria-labelledby="research-title" tabindex="-1">
@@ -46,18 +46,18 @@ const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeUR
         </div>
         <div class="path-summary">
           <p>When review time is limited, which AI decisions should a person check? I study how evaluator disagreement can help make that call.</p>
-          <a class="path-primary" href={researchHref}>Research question and methods <span aria-hidden="true">↗</span></a>
+          <a class="path-primary" href={researchHref}>Research question and methods <span aria-hidden="true">→</span></a>
         </div>
         <article class="path-entry">
           <p class="home-kicker">VariErr · Independent benchmark replay</p>
           <h3><a href={sitePath(varierr.path)}>Does disagreement help find more mistakes?</a></h3>
           <p>Using disagreement to prioritize review left fewer errors than averaging two judges, but the result was inconclusive. GPT-4 alone left fewer still.</p>
         </article>
-        <a class="path-contact" href={contact('Research: PhD supervision or AI evaluation collaboration')}>Discuss research</a>
+        <a class="path-contact" href={contactHref('research')}>Discuss research</a>
       </section>
     </div>
 
-    <p class="speaking-link"><a href={`${sitePath('/about/')}#contact-title`}>Speaking topics and invitations</a><span>Panels, talks, and university sessions</span></p>
+    <p class="speaking-link"><a href={`${sitePath('/about/')}#contact-title`}>Speaking, teaching and mentoring</a><span>Talks, workshops and technical development</span></p>
     <SelectedWriting compact />
   </div>
 </Base>
@@ -101,10 +101,13 @@ const contact = (subject: string) => `mailto:${profile.email}?subject=${encodeUR
   @media (max-width: 680px) {
     .portfolio-home { padding-inline: clamp(16px, 4.6vw, 24px); }
     .path-hero { padding-top: 1.05rem; }
-    .path-hero h1 { max-width: 18ch; font-size: clamp(2rem, 9.8vw, 2.5rem); margin-block: .48rem .58rem; }
+    .path-hero h1 { max-width: 20ch; font-size: clamp(1.95rem, 8.7vw, 2.5rem); margin-block: .48rem .58rem; }
     .home-intro { font-size: .94rem; }
     .path-jumps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .48rem; margin-bottom: .85rem; }
-    .path-jumps a { display: flex; align-items: center; justify-content: center; min-height: 44px; gap: .3rem; border: 1px solid var(--home-teal); border-radius: 4px; color: var(--home-teal); font-size: .92rem; font-weight: 700; text-decoration: none; }
+    .jump-path { display:grid; grid-template-rows:auto auto; border:1px solid var(--home-teal); border-radius:4px; background:var(--home-panel); min-width:0; }
+    .path-jumps a { display:flex; align-items:center; justify-content:center; min-height:44px; gap:.25rem; color:var(--home-teal); font-size:.85rem; text-align:center; padding:.25rem .15rem; }
+    .jump-primary { font-weight:700; text-decoration:none; border-bottom:1px solid var(--home-line); }
+    .jump-email { text-underline-offset:.18em; font-weight:600; }
     .portfolio-paths { grid-template-columns: 1fr; gap: .75rem; }
     .portfolio-path { grid-row: auto; grid-template-rows: auto; padding: .86rem; }
     .speaking-link { margin-top: 1.1rem; }
