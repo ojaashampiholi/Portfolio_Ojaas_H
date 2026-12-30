@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import SystemSketch from '../../components/SystemSketch.astro';
 import {profile, projects} from '../../data/profile';
+import {contactHref} from '../../data/contact';
 import {sitePath} from '../../data/paths';
 export function getStaticPaths(){return projects.map(project=>({params:{slug:project.slug},props:{project}}));}
 const {project:p}=Astro.props;
@@ -46,11 +47,12 @@ const industryCase=p.slug==='customer-intelligence'||p.slug==='payments-ml';
       {industryCase? <section class="case-next" aria-labelledby="case-next-heading">
         <h2 id="case-next-heading">Explore my industry work</h2>
         <ul>
-          <li><a href={`${sitePath('/work/')}#industry`}>Leadership scope and target roles</a></li>
+          <li><a href={`${sitePath('/work/')}#industry`}>Leadership scope and opportunities</a></li>
           <li><a href={`${sitePath('/work/')}#people-leadership`}>People leadership and coaching example</a></li>
           <li><a href={sitePath('/resume.pdf')}>Industry résumé (PDF)</a></li>
           <li><a href={sitePath('/blog/auroc-vs-precision-at-k/')}>A worked example of choosing ranking metrics</a></li>
         </ul>
+        <p class="case-contact"><a href={contactHref('industry')}>Discuss applied ML leadership</a></p>
       </section> : <p class="case-contact"><a href={`mailto:${profile.email}`}>Write to me</a></p>}
     </article>
   </div>
