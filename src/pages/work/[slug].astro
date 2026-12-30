@@ -9,9 +9,14 @@ const {project:p}=Astro.props;
 type CaseDecision={title:string; id?:string; summary?:string; body?:string; steps?:{title:string;body:string}[]};
 const decisions:CaseDecision[]|undefined=p.decisions;
 const featured=decisions?.find(example=>example.steps);
+const caseSeoTitles:Record<string,string>={
+ 'payments-ml':'Amazon payment ranking and production ML observability',
+ 'litlens':'LitLens: retrieval and ranking for scientific literature',
+ 'cvpilot-ai':'CVPilot AI: local LLM résumé verification',
+};
 const industryCase=p.slug==='customer-intelligence'||p.slug==='payments-ml';
 ---
-<Base title={p.seoTitle??p.name} description={p.seoDescription??`${p.workplace}. ${p.roleTitle}. ${p.tenure}. ${p.summary}`}><div class="wrap">
+<Base title={p.seoTitle??caseSeoTitles[p.slug]??p.name} description={p.seoDescription??`${p.workplace}. ${p.roleTitle}. ${p.tenure}. ${p.summary}`}><div class="wrap">
   <div class="case-grid">
     <header class="case-heading">
       <a class="breadcrumb" href={sitePath('/work/')}>{industryCase?'← Industry':'← All work'}</a>

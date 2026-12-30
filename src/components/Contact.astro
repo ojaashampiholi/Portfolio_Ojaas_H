@@ -13,18 +13,19 @@ const purposes = Object.keys(contactPurposes) as ContactPurpose[];
     {purposes.map(purpose => <li><h3>{contactPurposes[purpose].title}</h3><p>{contactPurposes[purpose].detail}</p><a href={contactHref(purpose)}>{contactPurposes[purpose].action}</a></li>)}
     <li><h3>LinkedIn</h3><p>Professional connections and updates.</p><a href={profile.linkedin}>Connect on LinkedIn</a></li>
   </ul>
+  <div class="speaking-detail"><div class="speaking-main">
   <h3 id="speaking-title" class="speaking-title">Speaking topics and invitations</h3>
   <p>I welcome invitations for panels, technical talks, podcasts, and university workshops. I can speak from my work on production ML at Samsung and Amazon, my independent research on AI evaluation, and my experience teaching data science.</p>
   <ul class="speaking-topics">
-    <li><strong>You can review one in five AI judgments. Which ones?</strong> A technical talk or university workshop on choosing what to review, comparing against one strong judge, and spotting when agreement hides a mistake. <a href={sitePath(varierr.path)}>See the VariErr replay behind the topic</a>.</li>
-    <li><strong>The simple baseline won. What do you ship next?</strong> A talk or panel topic on changing an ML roadmap when the evidence goes against your first idea, using retailer segmentation and production ranking as examples. <a href={sitePath('/work/customer-intelligence/') + '#retailer-segmentation'}>See the Samsung segmentation decision</a>.</li>
+    <li><strong>You can review one in five AI judgments. Which ones?</strong> A technical talk or university workshop on choosing what to review, comparing against one strong judge, and spotting when agreement hides a mistake. <a href={sitePath(varierr.path)}>See the VariErr replay behind the topic</a></li>
+    <li><strong>The simple baseline won. What do you ship next?</strong> A talk or panel topic on changing an ML roadmap when the evidence goes against your first idea, using retailer segmentation and production ranking as examples. <a href={sitePath('/work/customer-intelligence/') + '#retailer-segmentation'}>See the Samsung segmentation decision</a></li>
   </ul>
   <p>I’ve taught data visualization as a graduate teaching assistant and built and led an AI upskilling program for 25 professionals. <a href={sitePath('/work/') + '#people-leadership'}>See my teaching and mentoring experience</a>.</p>
-  <details class="speaker-bio">
+  </div><aside class="speaker-aside" aria-label="Speaker information and contact"><details class="speaker-bio" open>
     <summary>Short speaker bio for event programs</summary>
     <p>Ojaas Hampiholi leads applied machine learning work for TV customer engagement at Samsung and previously built payment ranking models at Amazon. His independent research asks when AI judgments need human review. He has taught data visualization and led an AI upskilling program for 25 professionals.</p>
   </details>
-  <p><a class="prose-cta speaking-email" href={contactHref('speaking')}>Email me about a speaking invitation</a>. A date, audience, and format are enough to start.</p>
+  <p><a class="prose-cta speaking-email" href={contactHref('speaking')}>Email me about a speaking invitation</a>. A date, audience, and format are enough to start.</p></aside></div>
 </section>
 <style>
   .contact-purposes { list-style:none; padding:0; margin:1rem 0 1.5rem; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; }
@@ -35,7 +36,18 @@ const purposes = Object.keys(contactPurposes) as ContactPurpose[];
   .speaking-title { font-size:1.45rem; margin-bottom:.65rem; scroll-margin-top:.7rem; }
   @media(max-width:700px) { .contact-purposes { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media(max-width:380px) { .contact-purposes { grid-template-columns:1fr; } }
-  .speaking-topics { max-width:72ch; padding-left:1.25rem; margin-block:.8rem; }
+  .speaking-topics { max-width:none; padding:0; list-style:none; margin-block:.8rem; display:grid; gap:.65rem; }
+  .speaking-topics li { padding:.8rem .9rem; background:var(--wash); border-top:2px solid var(--accent); }
+  .speaking-topics strong { display:block; margin-bottom:.25rem; }
+  .speaking-topics a { display:block; margin-top:.4rem; }
+  .speaker-aside { border-top:2px solid var(--accent); background:var(--wash); padding:.85rem 1rem; }
+  @media(min-width:1024px) {
+    .speaking-detail { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:1rem; align-items:start; }
+    .speaking-topics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .speaking-topics li + li { margin-top:0!important; }
+    .speaker-aside { align-self:start; }
+    .speaker-aside .speaker-bio { border-top:0; }
+  }
   .speaking-topics li + li { margin-top:.6rem; }
   .speaking-topics a { color:var(--accent); text-underline-offset:.15em; }
   .speaking-email { display:inline-flex; align-items:center; min-height:44px; }

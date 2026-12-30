@@ -22,7 +22,8 @@ const intro = 'Original posts published here on AI evaluation and applied machin
     </PortfolioPageHeading>
     <section id="blog" class="section" aria-labelledby="posts-heading">
       <h2 id="posts-heading">Explore articles</h2>
-      <div class="filters" data-blog-filters hidden>
+      <noscript><style is:inline>[data-blog-filters]{display:none!important} @media(min-width:1024px){#blog :is(.result-count,.empty,.article-list){grid-column:1/-1!important}}</style></noscript>
+      <div class="filters" data-blog-filters inert>
         <label class="search-label" for="article-search">Search articles</label>
         <input id="article-search" data-search type="search" maxlength="200" placeholder="Search titles, summaries, topics or tags" />
         <div class="topic-group" role="group" aria-label="Filter by topic">

@@ -8,7 +8,7 @@ import {sitePath} from '../../data/paths';
 ---
 <Base title="LLM judge disagreement and human review" description="Ojaas Hampiholi’s independent VariErr NLI reproduction and a proposed test of when AI judge disagreement should trigger human review.">
   <div class="wrap research-page">
-    <PortfolioPageHeading title="Research" intro="At a fixed human-review budget, can disagreement between AI judges help catch more mistakes than one strong judge?"><div class="research-links"><a href={contactHref('research')}>Discuss PhD supervision or collaboration</a></div></PortfolioPageHeading>
+    <PortfolioPageHeading title="Research" intro="At a fixed human-review budget, can disagreement between AI judges help catch more mistakes than one strong judge?"><div class="research-links"><a class="research-contact" href={contactHref('research')}>Discuss PhD supervision or collaboration</a></div></PortfolioPageHeading>
     <nav class="research-map" aria-label="Research evidence by stage">
       <a href="#research-brief"><span>Completed replay</span><strong>Results and methods</strong></a>
       <a href="#proposed-study"><span>Proposed</span><strong>Study design</strong></a>
@@ -120,7 +120,7 @@ import {sitePath} from '../../data/paths';
   .evidence-type { color:var(--muted); font-size:.91rem; }
   .start-here .eyebrow { margin-bottom:.35rem; }
   .research-links { display:flex; flex-wrap:wrap; gap:0 1rem; }
-  .research-links a { display:inline-flex; align-items:center; min-height:44px; }
+  .research-contact,.research-links a { display:inline-flex; align-items:center; min-height:44px; }
   .brief-rules { margin-bottom:.65rem; }
   details { border-top:1px solid var(--rule); margin-top:.25rem; }
   summary { cursor:pointer; min-height:44px; padding:.65rem .15rem; color:var(--accent); font-weight:600; }

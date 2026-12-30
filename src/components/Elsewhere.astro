@@ -6,6 +6,6 @@ const links = [...identities, ...outside];
   <div class="section-heading"><div><p class="eyebrow">Same person</p><h2 id="elsewhere-title">Elsewhere, under the same name.</h2></div></div>
   <p class="section-description">These are the other public pages for the same person.</p>
   <ul class="elsewhere">
-    {links.map(item => <li><a rel="me" href={item.url}><strong>{item.name}</strong><span>{item.note}</span></a></li>)}
+    {links.map(item => <li><a rel={identities.some(identity=>identity.url===item.url)?'me':undefined} href={item.url}><strong>{item.name}</strong><span>{item.note}</span></a></li>)}
   </ul>
 </section>

@@ -1,5 +1,5 @@
 """Exercise blog filters using the built base and proposed snapshots."""
-import argparse
+import argparse, os
 import functools
 import http.server
 import json
@@ -34,7 +34,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     records = []
     with tempfile.TemporaryDirectory() as temp, sync_playwright() as playwright:
-        browser = playwright.chromium.launch()
+        browser = playwright.chromium.launch(executable_path=os.getenv("PLAYWRIGHT_CHROMIUM_EXECUTABLE"))
         for version, source in [("before", args.before), ("after", args.after)]:
             directory = Path(temp) / version
             directory.mkdir()

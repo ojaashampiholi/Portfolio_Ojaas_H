@@ -277,7 +277,7 @@ def main():
                                 assert summary["h1"] == 1, (version, width, route, summary)
                                 assert summary["scrollWidth"] <= summary["width"], (version, width, route, summary)
                                 if route=="writing/archive/" and version=="before":
-                                    baseline_archive[width]=page.locator(".writing-rows li>a").evaluate_all("links=>links.map(a=>a.getAttribute('href'))")
+                                    baseline_archive[width]=page.locator("[data-archive-row] .archive-title" if page.locator("[data-archive-row]").count() else ".writing-rows li>a").evaluate_all("links=>links.map(a=>a.getAttribute('href'))")
                                 if route=="writing/archive/" and version=="after":
                                     verify_archive(page,origin,width,args.output,baseline_archive[width])
                                     summary["archiveRows"]=len(baseline_archive[width])
@@ -333,14 +333,16 @@ def main():
                                     if version == "after" and width == 390:
                                         link = section.get_by_text("A worked example of choosing ranking metrics")
                                         link.click()
-                                        assert page.url == origin + "blog/auroc-vs-precision-at-k/", page.url
+                                        page.wait_for_url(origin + "blog/auroc-vs-precision-at-k/",wait_until="load")
+                                        page.locator("h1").wait_for(state="visible")
                                         assert page.locator("h1").count() == 1
                                 if version == "after" and width == 390 and route.startswith("blog/") and route != "blog/":
                                     # Verify actual mobile clicks, not only static hrefs.
                                     hrefs = page.locator(".blog-next a").evaluate_all("(links) => links.map(a => a.href)")
                                     for i, href in enumerate(hrefs):
                                         page.locator(".blog-next a").nth(i).click()
-                                        assert page.url == href, (route, page.url, href)
+                                        page.wait_for_url(href,wait_until="load")
+                                        page.locator("h1").wait_for(state="visible")
                                         assert page.locator("h1").count() == 1
                                         page.goto(origin + route, wait_until="load")
                             # Utility templates: 404 and legacy redirect, checked separately.

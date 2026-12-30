@@ -78,6 +78,6 @@ function init() {
   });
   window.addEventListener('popstate', restore);
   restore();
-  panel.hidden = false;
+  panel.removeAttribute('inert');
 }
 if (typeof document !== 'undefined') init();
