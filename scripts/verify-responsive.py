@@ -3,6 +3,8 @@ import argparse
 import functools
 import http.server
 import json
+import os
+from urllib.parse import urlparse, parse_qs
 import pathlib
 import tempfile
 import threading
@@ -12,6 +14,9 @@ from playwright.sync_api import sync_playwright
 BASE = "Portfolio_Ojaas_H"
 WIDTHS = [(1440, 900), (390, 844), (320, 700)]
 SCREENS = {
+    "",
+    "about/",
+    "work/",
     "blog/",
     "blog/coding-agent-pilot-scorecard/",
     "blog/auroc-vs-precision-at-k/",
@@ -35,6 +40,83 @@ def routes(root):
     )
 
 
+CONTACT_SUBJECTS = {
+    "Discuss leadership": "Industry: Applied ML or Data Science leadership",
+    "Discuss research": "Research: PhD supervision or AI evaluation collaboration",
+    "Discuss speaking": "Speaking invitation",
+    "Discuss teaching": "Teaching or workshop invitation",
+    "Discuss mentoring": "Technical mentoring enquiry",
+}
+
+def inside_first_view(locator, width, height):
+    box = locator.bounding_box()
+    return bool(box and box["width"] > 0 and box["height"] >= 44
+                and box["x"] >= -1 and box["y"] >= -1
+                and box["x"] + box["width"] <= width + 1
+                and box["y"] + box["height"] <= height + 1)
+
+def valid_subject(link, expected):
+    href = urlparse(link.get_attribute("href"))
+    assert href.scheme == "mailto" and href.path == "ojaas2013@gmail.com", href
+    assert parse_qs(href.query).get("subject") == [expected], href
+    assert link.bounding_box()["height"] >= 44, (expected, link.bounding_box())
+
+def verify_contact(page, route, origin, width, height, output):
+    """No mail is sent: validate actual link targets, and navigate only within local snapshot."""
+    header = page.locator(".header-contact")
+    assert header.count() == 1 and inside_first_view(header, width, height), (route, width, "contact first view")
+    assert header.get_attribute("href") == f"/{BASE}/about/#contact-title"
+    assert page.locator(".header nav a").count() == 5, (route, width)
+    for link in page.locator(".header nav a").all():
+        assert inside_first_view(link, width, height), (route, width, link.inner_text())
+    if route == "":
+        for purpose, label, dest in [("industry", "Discuss leadership", "work/#industry"), ("research", "Discuss research", "research/")]:
+            # On desktop use the path cards; the compact mobile actions appear before the cards.
+            parent = page.locator(f"#{purpose}") if width > 680 else page.locator(".jump-path").filter(has_text=label)
+            contact = parent.get_by_role("link", name=label, exact=True)
+            valid_subject(contact, CONTACT_SUBJECTS[label])
+            assert inside_first_view(contact, width, height), (width, label, contact.bounding_box())
+            primary = parent.locator(".path-primary" if width > 680 else ".jump-primary")
+            assert inside_first_view(primary, width, height), (width, purpose, primary.bounding_box())
+            primary.click()
+            assert page.url == origin + dest, (page.url, origin + dest)
+            target = page.get_by_role("link", name=label if purpose == "industry" else "Discuss PhD supervision or collaboration", exact=True).first
+            valid_subject(target, CONTACT_SUBJECTS[label])
+            page.goto(origin, wait_until="load")
+            page.evaluate("document.fonts.ready")
+        # Keyboard traverse the header to verify the visible contact link participates in the order.
+        tab_names = []
+        for _ in range(9):
+            page.keyboard.press("Tab")
+            tab_names.append(page.evaluate("document.activeElement.textContent.trim()"))
+        assert any("Contact" in x for x in tab_names), (width, tab_names)
+        page.goto(origin, wait_until="load")
+        page.evaluate("document.fonts.ready")
+        page.locator(".header-contact").click()
+        assert page.url == origin + "about/#contact-title", page.url
+        assert page.locator("#contact-title").is_visible()
+    elif route == "about/":
+        page.locator(".header-contact").click()
+        assert page.url == origin + "about/#contact-title", page.url
+    else:
+        return
+    # All six purpose routes, including signed-out LinkedIn URL. Do not launch mail/DM.
+    listing = page.locator(".contact-purposes")
+    assert listing.locator("li").count() == 6
+    for label, subject in CONTACT_SUBJECTS.items():
+        valid_subject(listing.get_by_role("link", name=label, exact=False), subject)
+    linkedin = listing.get_by_role("link", name="Connect on LinkedIn", exact=False)
+    assert linkedin.get_attribute("href") == "https://www.linkedin.com/in/ojaashampiholi/"
+    assert linkedin.bounding_box()["height"] >= 44
+    page.locator("#contact-title").scroll_into_view_if_needed()
+    page.screenshot(path=str(output / f"after-{width}-contact-top.png"))
+    if width <= 680:
+        listing.locator("li").last.scroll_into_view_if_needed()
+        page.screenshot(path=str(output / f"after-{width}-contact-bottom.png"))
+    page.goto(origin + route, wait_until="load")
+    page.evaluate("document.fonts.ready")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--before", type=pathlib.Path, required=True)
@@ -44,7 +126,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     results = []
     with tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = pw.chromium.launch(executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE"))
         try:
             for version, source in [("before", args.before), ("after", args.after)]:
                 directory = pathlib.Path(temp) / version
@@ -76,6 +158,9 @@ def main():
                                 assert response and response.ok, (version, width, route)
                                 assert summary["h1"] == 1, (version, width, route, summary)
                                 assert summary["scrollWidth"] <= summary["width"], (version, width, route, summary)
+                                if version == "after":
+                                    verify_contact(page, route, origin, width, height, args.output)
+                                    summary["contactHeader"] = True
                                 if version == "after" and route in SCREENS and route.startswith("blog/") and route != "blog/":
                                     assert summary["nextLinks"] == 3 and summary["topics"] >= 3, (route, summary)
                                 if version == "after":
@@ -88,6 +173,9 @@ def main():
                                 if route in SCREENS:
                                     name = route.strip("/").replace("/", "-") or "home"
                                     page.screenshot(path=str(args.output / f"{version}-{width}-{name}-top.png"))
+                                    if route == "about/" and version == "before":
+                                        page.locator("#contact-title").scroll_into_view_if_needed()
+                                        page.screenshot(path=str(args.output / f"before-{width}-contact-top.png"))
                                     if page.locator(".blog-next").count():
                                         page.locator(".blog-next").scroll_into_view_if_needed()
                                         page.screenshot(path=str(args.output / f"{version}-{width}-{name}-next.png"))
@@ -95,7 +183,7 @@ def main():
                                     section = page.locator(".case-next")
                                     assert section.count() == 1, route
                                     links = section.locator("a")
-                                    assert links.count() == (4 if version == "after" else 3), (version, route)
+                                    assert (links.count() >= 3 if version == "before" else links.count() == 4), (version, route)
                                     section.scroll_into_view_if_needed()
                                     page.screenshot(path=str(args.output / f"{version}-{width}-{name}-links.png"))
                                     if version == "after" and width == 390:

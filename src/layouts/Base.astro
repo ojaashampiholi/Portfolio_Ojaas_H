@@ -24,7 +24,27 @@ const schema={'@context':'https://schema.org','@graph':[
  ...(article?[{'@type':'BlogPosting',...article,isPartOf:{'@id':blogId},author:{'@type':'Person','@id':personId,name:profile.name,url:siteUrl('/about/',Astro.site)},mainEntityOfPage:canonical.href}]:[])
 ]};
 const nav=[[sitePath('/work/'),'Industry'],[sitePath('/research/'),'Research'],[sitePath('/blog/'),'Blog'],[sitePath('/writing/'),'Writing'],[sitePath('/about/'),'About']];
-const mailto=`mailto:${profile.email}?subject=${encodeURIComponent('A note')}`;
+const contactPage = sitePath('/about/') + '#contact-title';
 ---
 <!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title} | Ojaas Hampiholi</title><meta name="description" content={description}/><meta name="robots" content={indexable?'index, follow':'noindex, follow'}/><link rel="canonical" href={canonical}/>{indexable && Astro.url.pathname === sitePath('/') && <meta name="google-site-verification" content="9UI2VteLdPcUNuEx0c7Z9WpnYBxwOrwaXBYPR-IpWtY" />}{redirectTo&&<meta http-equiv="refresh" content={`0;url=${sitePath(redirectTo)}`}/>}<link rel="icon" href={sitePath('/favicon.svg')} type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="Ojaas Hampiholi — Writing" href={sitePath('/rss.xml')}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content={article?'article':'website'}/><meta property="og:url" content={canonical}/><meta name="twitter:card" content={shareImage?'summary_large_image':'summary'}/>{shareImage&&<><meta property="og:image" content={shareImage.url}/><meta property="og:image:alt" content={shareImage.alt}/><meta name="twitter:image" content={shareImage.url}/><meta name="twitter:image:alt" content={shareImage.alt}/></>}<meta name="author" content={profile.name}/>{identities.map(item=><link rel="me" href={item.url}/>)}<link rel="alternate" type="text/plain" href={sitePath('/llms.txt')} title="Site guide for language models"/><script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\u003c')}/></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="header wrap"><a class="identity" href={sitePath('/')} aria-label="Ojaas Hampiholi — home"><span class="monogram" aria-hidden="true">oh.</span><span>Ojaas Hampiholi</span></a><nav aria-label="Main navigation">{nav.map(([url,label])=><a href={url} aria-current={Astro.url.pathname.startsWith(url)?'page':undefined}>{label}</a>)}<a class="contact-link" href={mailto}>Write to me <span aria-hidden="true">↗</span></a></nav></header><main id="main" tabindex="-1"><slot/></main><footer class="wrap footer"><div><strong>Ojaas Hampiholi</strong><p>Applied ML team leadership and independent research on AI evaluation.</p><p class="motion-control"><label><input id="pause-motion" type="checkbox"/> Pause motion</label></p></div><div class="footer-links">{[...identities,...outside].map(item=><a rel="me" href={item.url}>{item.name}</a>)}<a href={sitePath('/rss.xml')}>RSS</a><a href={sitePath('/llms.txt')}>llms.txt</a></div><small>© {new Date().getFullYear()} Ojaas Hampiholi</small></footer></body></html>
+<body><a class="skip" href="#main">Skip to content</a><header class="header wrap"><a class="identity" href={sitePath('/')} aria-label="Ojaas Hampiholi — home"><span class="monogram" aria-hidden="true">oh.</span><span>Ojaas Hampiholi</span></a><nav aria-label="Main navigation">{nav.map(([url,label])=><a href={url} aria-current={Astro.url.pathname.startsWith(url)?'page':undefined}>{label}</a>)}</nav><a class="header-contact" href={contactPage}>Contact</a></header><main id="main" tabindex="-1"><slot/></main><footer class="wrap footer"><div><strong>Ojaas Hampiholi</strong><p>Applied ML team leadership and independent research on AI evaluation.</p><p class="motion-control"><label><input id="pause-motion" type="checkbox"/> Pause motion</label></p></div><div class="footer-links">{[...identities,...outside].map(item=><a rel="me" href={item.url}>{item.name}</a>)}<a href={sitePath('/rss.xml')}>RSS</a><a href={sitePath('/llms.txt')}>llms.txt</a></div><small>© {new Date().getFullYear()} Ojaas Hampiholi</small></footer></body></html>
+
+<style>
+  .header { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:clamp(.65rem,2vw,1.4rem); }
+  .header nav { justify-content:flex-end; }
+  .header nav a, .header-contact { display:inline-flex; align-items:center; justify-content:center; min-height:44px; }
+  .header-contact { justify-self:end; text-decoration:none; border:1px solid var(--accent); border-radius:4px; color:var(--accent); font-size:.9rem; font-weight:600; white-space:nowrap; padding:.25rem .6rem; gap:.35rem; }
+  @media(max-width:850px) and (min-width:681px) { .header { gap:.65rem; } .header nav { gap:.7rem; } }
+  @media(max-width:680px) {
+    .header { grid-template-columns:minmax(0,1fr) auto; gap:.26rem .5rem; padding-top:.6rem; padding-bottom:.18rem; min-height:0; }
+    .identity { grid-column:1; grid-row:1; gap:.48rem; min-width:0; }
+    .identity>span:last-child { display:inline; font-size:.85rem; }
+    .monogram { flex:0 0 44px; }
+    .header-contact { grid-column:2; grid-row:1; font-size:.79rem; padding:.15rem .55rem; }
+    .header nav { grid-column:1 / -1; grid-row:2; width:100%; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; justify-items:stretch; font-size:.78rem; }
+    .header nav a { padding:.2rem 0; text-align:center; }
+  }
+  @media(max-width:360px) {
+    .header nav { font-size:.74rem; }
+  }
+</style>
