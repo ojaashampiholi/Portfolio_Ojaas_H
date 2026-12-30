@@ -23,8 +23,9 @@ const years = [...new Set(posts.map(p=>p.year))];
         <a href={sitePath('/writing/')}>All writing</a><a href={sitePath('/blog/')}>Original portfolio blog</a><a href={sitePath('/writing/')+'#other-writing'}>Beyond tech</a>
       </nav>
     </PortfolioPageHeading>
+    <noscript><style is:inline>[data-archive-filters]{display:none!important} @media(min-width:1024px){.archive-layout{grid-template-columns:1fr!important}}</style></noscript>
     <div class="archive-layout">
-      <aside class="archive-filter" data-archive-filters hidden aria-label="Archive filters">
+      <aside class="archive-filter" data-archive-filters inert aria-label="Archive filters">
         <div class="filter-heading"><h2>Find writing</h2><span aria-hidden="true" data-mobile-count>{posts.length} pieces</span></div>
         <label for="archive-search">Search</label><input id="archive-search" data-search type="search" maxlength="200" placeholder="Search titles, topics or tags"/>
         <div class="archive-facets">
@@ -35,7 +36,7 @@ const years = [...new Set(posts.map(p=>p.year))];
         </div>
         <div class="archive-topic-group" role="group" aria-label="Filter by topic">
           <p>Topics</p><div class="archive-chips"><button type="button" data-topic="" aria-pressed="true">All <span>{posts.length}</span></button>{topics.slice(0,3).map(t=><button type="button" data-topic={t.key} aria-pressed="false">{t.label} <span>{t.count}</span></button>)}</div>
-          {topics.length>3&&<details class="more-topics" data-more-topics open><summary>More topics ({topics.length-3})</summary><div class="archive-chips">{topics.slice(3).map(t=><button type="button" data-topic={t.key} aria-pressed="false">{t.label} <span>{t.count}</span></button>)}</div></details>}
+          {topics.length>3&&<details class="more-topics" data-more-topics><summary>More topics ({topics.length-3})</summary><div class="archive-chips">{topics.slice(3).map(t=><button type="button" data-topic={t.key} aria-pressed="false">{t.label} <span>{t.count}</span></button>)}</div></details>}
         </div>
         <button class="archive-clear" type="button" data-clear hidden>Clear filters</button>
         <p class="source-note">Topic counts include all matching entries. Related tags may overlap.</p>
@@ -100,7 +101,7 @@ const years = [...new Set(posts.map(p=>p.year))];
   .access-badge { font-weight:650; }
   .archive-row-topics { display:flex; flex-wrap:wrap; gap:.25rem; justify-content:flex-end; }
   .archive-row-topics button { color:var(--accent); background:var(--wash); font-size:.75rem; }
-  .archive-row-topics span { color:var(--muted); font-size:.75rem; border:1px solid var(--rule); border-radius:5px; padding:.24rem .4rem; display:inline-block; }
+  .archive-row-topics span { color:var(--muted); font-size:.75rem; border:1px solid var(--rule); border-radius:5px; padding:.3rem .48rem; min-height:44px; display:inline-flex; align-items:center; background:var(--wash); }
   .archive-empty { padding:.8rem; border:1px solid var(--rule); border-radius:5px; background:var(--wash); }
   .archive-filter :is(button,select,input):focus-visible,.archive-row-topics button:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
   @media(min-width:1024px) { .archive-layout:has(.archive-filter:not([hidden])) { grid-template-columns:minmax(250px,310px) minmax(0,1fr); gap:clamp(1.1rem,3vw,2rem); align-items:start; } .archive-filter { position:sticky; top:1rem; max-height:calc(100vh - 2rem); overflow:auto; } .archive-facets { grid-template-columns:1fr; } }
