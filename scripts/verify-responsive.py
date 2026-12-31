@@ -189,11 +189,14 @@ def verify_evidence(page, version, route, origin, width, height, output):
     page.evaluate("document.fonts.ready")
 
 
-def verify_archive(page, origin, width, output, baseline_links):
+def verify_archive(page, origin, width, output, baseline_links, added_blog_links):
     rows=page.locator("[data-archive-row]")
-    assert rows.count()==len(baseline_links), (width, rows.count(), len(baseline_links))
+    # An article publication legitimately adds one archive row per new blog route.
+    # Keep comparing the exact expected link set, not merely a minimum count.
+    expected_links=set(baseline_links) | set(added_blog_links)
+    assert rows.count()==len(expected_links), (width, rows.count(), len(expected_links))
     actual=rows.locator(".archive-title").evaluate_all("(links)=>links.map(a=>a.getAttribute('href'))")
-    assert set(actual)==set(baseline_links) and len(actual)==len(set(actual))
+    assert set(actual)==expected_links and len(actual)==len(set(actual))
     assert page.locator("[data-archive-filters]").is_visible()
     ids=rows.evaluate_all("(rows)=>rows.map(r=>r.dataset.id)")
     assert len(set(ids))==len(ids)
@@ -219,7 +222,7 @@ def verify_archive(page, origin, width, output, baseline_links):
     assert page.locator("[data-archive-row]:visible").count()==0 and page.locator("[data-empty-results]").is_visible()
     page.screenshot(path=str(output/f"after-{width}-archive-empty.png"))
     panel.locator("[data-clear]").click()
-    assert page.locator("[data-archive-row]:visible").count()==len(baseline_links)
+    assert page.locator("[data-archive-row]:visible").count()==len(expected_links)
     row_topic=page.locator("[data-topic-link]:visible").first
     topic_value=row_topic.get_attribute("data-topic-link");row_topic.click()
     assert page.locator(f"[data-archive-filters] [data-topic='{topic_value}']").get_attribute("aria-pressed")=="true"
@@ -232,6 +235,7 @@ def verify_archive(page, origin, width, output, baseline_links):
     assert page.locator("[data-archive-row]:visible").count()>0
     assert all(page.locator("[data-archive-row]:visible").evaluate_all("rows=>rows.map(r=>r.dataset.source==='Portfolio blog'&&JSON.parse(r.dataset.topics).includes('ranking-systems'))"))
     page.goto(origin+"writing/archive/",wait_until="load")
+    return len(expected_links)
 
 
 def main():
@@ -244,6 +248,11 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     results = []
     baseline_archive = {}
+    added_blog_links = {
+        f"/{BASE}/{route}"
+        for route in set(routes(args.after)) - set(routes(args.before))
+        if route.startswith("blog/") and route != "blog/"
+    }
     with tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE"))
         try:
@@ -279,12 +288,11 @@ def main():
                                 if route=="writing/archive/" and version=="before":
                                     baseline_archive[width]=page.locator("[data-archive-row] .archive-title" if page.locator("[data-archive-row]").count() else ".writing-rows li>a").evaluate_all("links=>links.map(a=>a.getAttribute('href'))")
                                 if route=="writing/archive/" and version=="after":
-                                    verify_archive(page,origin,width,args.output,baseline_archive[width])
-                                    summary["archiveRows"]=len(baseline_archive[width])
+                                    summary["archiveRows"]=verify_archive(page,origin,width,args.output,baseline_archive[width],added_blog_links)
                                     nojs=browser.new_page(viewport={"width":width,"height":height},java_script_enabled=False)
                                     try:
                                         nojs.goto(origin+route,wait_until="load")
-                                        assert nojs.locator("[data-archive-row]:visible").count()==len(baseline_archive[width])
+                                        assert nojs.locator("[data-archive-row]:visible").count()==summary["archiveRows"]
                                         assert not nojs.locator("[data-archive-filters]").is_visible()
                                     finally:nojs.close()
                                 if version=="after" and width>=1440:
