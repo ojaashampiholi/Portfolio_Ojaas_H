@@ -2,14 +2,16 @@ name: Keep the site fresh
 
 on:
   schedule:
-    # Sunday 23:59 Asia/Kolkata (18:29 UTC). GitHub schedules are UTC and can start a few minutes late.
-    - cron: '29 18 * * 0'
+    # Daily at 07:47 Asia/Kolkata (02:17 UTC); GitHub schedule timing is best-effort.
+    - cron: '17 2 * * *'
   push:
     branches: [master]
     paths:
       - 'public/resume.pdf'
       - 'content/resume.pdf'
       - 'src/data/linkedin-posts.txt'
+      - 'src/data/medium-backup.json'
+      - 'src/data/substack-backup.json'
   workflow_dispatch:
 
 permissions:
@@ -32,6 +34,8 @@ jobs:
           python-version: '3.12'
       - name: Refresh public writing
         run: python3 scripts/refresh-writing.py
+      - name: Report source health
+        run: python3 scripts/report-writing-health.py
       - name: Publish a résumé committed under content
         run: |
           if [ -f content/resume.pdf ]; then
