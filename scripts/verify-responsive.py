@@ -212,10 +212,11 @@ def assert_visible_inventory(page, expected):
     assert len(actual) == len(set(actual)) and set(actual) == {r["id"] for r in expected}, (actual,expected)
 
 
-def verify_archive(page, origin, width, output, baseline_ids, inventory):
+def verify_archive(page, origin, width, output, baseline_ids, inventory, removals):
     rows=page.locator("[data-archive-row]")
     actual = verify_archive_inventory(page, inventory)
-    assert set(baseline_ids) <= {r["id"] for r in inventory}, "Previously published archive identity disappeared; review the source removal explicitly"
+    missing = set(baseline_ids) - {r["id"] for r in inventory}
+    assert missing <= removals, ("Previously published archive identity disappeared; review removal explicitly", sorted(missing-removals))
     expected_links = {r["href"] for r in inventory}
     assert_visible_inventory(page, inventory)
     assert page.locator("[data-archive-filters]").is_visible()
@@ -272,7 +273,9 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     results = []
     baseline_archive = {}
-    inventory = json.loads((args.after/"writing/inventory.json").read_text())["technical"]
+    writing_inventory = json.loads((args.after/"writing/inventory.json").read_text())
+    inventory = writing_inventory["technical"]
+    removals = {r["id"] for r in writing_inventory["removals"]}
     with tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE"))
         try:
@@ -308,7 +311,7 @@ def main():
                                 if route=="writing/archive/" and version=="before":
                                     baseline_archive[width]=[r["id"] for r in archive_rows(page)]
                                 if route=="writing/archive/" and version=="after":
-                                    summary["archiveRows"]=verify_archive(page,origin,width,args.output,baseline_archive[width],inventory)
+                                    summary["archiveRows"]=verify_archive(page,origin,width,args.output,baseline_archive[width],inventory,removals)
                                     nojs=browser.new_page(viewport={"width":width,"height":height},java_script_enabled=False)
                                     try:
                                         nojs.goto(origin+route,wait_until="load")
