@@ -245,14 +245,17 @@ def main():
  with ThreadPoolExecutor(max_workers=3) as pool:
   for name,items,error,via in pool.map(run,SOURCES):
    old=next((s for s in previous['sources'] if s['name']==name),{})
-   incoming=list(items)
-   fetched_count=len(items)
+   # Multiple Cosmic pages can repeat posts; count unique fetched URLs.
+   incoming=list({e['url']:e for e in items}.values())
+   items=list(incoming)
+   fetched_count=len(incoming)
    if name=='Substack':
     old_items=[e for e in previous['entries'] if e['source']==name]
     items=merge_substack(old_items,verified_substack,items)
    elif name in ('LinkedIn','Medium'):
     items=merge_technical([e for e in previous['entries'] if e['source']==name],([*verified_medium,*items] if name=='Medium' else items))
-   elif error:items=[e for e in previous['entries'] if e['source']==name]
+   else:
+    items=list({e['url']:e for e in [*[e for e in previous['entries'] if e['source']==name],*items]}.values())
    if name in ('Medium','Substack') and not error and fetched_count:
     # Successful transport can still be a stale feed. Compare it with known newer verified entries.
     known_before=[e for e in previous['entries'] if e['source']==name]
