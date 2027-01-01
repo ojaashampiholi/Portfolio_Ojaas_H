@@ -1051,9 +1051,22 @@
   },
   "themes": [
     {
+      "label": "sub-Neptune exoplanets",
+      "source": "Cosmic Notebook",
+      "count": 1,
+      "basis": "Google autocomplete phrase matched to a public title, excerpt, or topic tag",
+      "evidence": [
+        {
+          "title": "A consistent weigh-in redraws four sub-Neptune interiors",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-11-28_exoplanets_sub-neptune-mass-recheck/",
+          "published": "2026-11-28T00:00:00+00:00"
+        }
+      ]
+    },
+    {
       "label": "planet formation in protoplanetary disks",
       "source": "Cosmic Notebook",
-      "count": 3,
+      "count": 4,
       "basis": "Google autocomplete phrase matched to a public title, excerpt, or topic tag",
       "evidence": [
         {
