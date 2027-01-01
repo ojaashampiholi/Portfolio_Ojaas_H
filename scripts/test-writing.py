@@ -134,3 +134,15 @@ with TemporaryDirectory() as tmp:
  try:m.verified_entries(sub,'Substack',now);raise AssertionError('Foreign verified entry accepted')
  except ValueError:pass
 print('PASS: successful rolling RSS retention, source fallback isolation, retry idempotency, health metadata, invalid/future backup rejection.')
+
+# A transport-successful feed can still lag behind verified metadata.
+with TemporaryDirectory() as tmp:
+ out=Path(tmp)/'public-writing.json';sub=Path(tmp)/'substack-backup.json'
+ known={**verified,'published':'2026-09-26'}
+ sub.write_text(json.dumps([known]))
+ out.write_text(json.dumps({'entries':[], 'sources':[{'name':'Substack','lastSuccess':'2026-09-24T09:00:00Z'}]}))
+ with patch.multiple(m,OUT=out,SUBSTACK_BACKUP=sub,SOURCES=[('Substack',feed)]), patch.object(m,'fetch',return_value=rss),redirect_stdout(StringIO()):
+  m.main()
+ d=json.loads(out.read_text());s=d['sources'][0]
+ assert s['status']=='partial' and s['lastSuccess']=='2026-09-24T09:00:00Z' and s['fetchedCount']==1 and s['includedCount']==2
+print('PASS: stale successful feed flagged partial with previously verified articles retained.')
