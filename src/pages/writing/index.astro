@@ -4,7 +4,7 @@ import PortfolioPageHeading from '../../components/PortfolioPageHeading.astro';
 import SelectedWriting from '../../components/SelectedWriting.astro';
 import WritingRows from '../../components/WritingRows.astro';
 import { featuredWriting, technicalWriting } from '../../data/technical-writing';
-import { beyondTech } from '../../data/writing-picks';
+import { beyondWriting } from '../../data/beyond-writing';
 import { cosmicNotebookUrl } from '../../data/profile';
 import { researchHref } from '../../data/portfolio-paths';
 import { sitePath } from '../../data/paths';
@@ -29,16 +29,16 @@ const recent = writing.filter(post => !featuredPaths.has(post.href)).slice(0, 3)
       <section id="other-writing" class="guide-section" aria-labelledby="other-writing-title">
         <h2 id="other-writing-title">Beyond tech</h2>
         <ul class="other-writing">
-          <li id="fiction">
-            <p class="eyebrow">Fiction · Substack</p>
-            <a class="pick-title" href={beyondTech.fiction.href}>{beyondTech.fiction.title}</a>
-            <a class="guide-link" href="https://ojaashampiholi.substack.com/archive">Browse fiction on Substack</a>
-          </li>
-          <li id="cosmic">
-            <p class="eyebrow">Astronomy · The Cosmic Notebook</p>
-            <a class="pick-title" href={beyondTech.astronomy.href}>{beyondTech.astronomy.title}</a>
-            <a class="guide-link" href={cosmicNotebookUrl}>Browse astronomy notes</a>
-          </li>
+          {beyondWriting.map(group => (
+            <li id={group.source === 'Substack' ? 'fiction' : 'cosmic'} data-beyond-source={group.source}>
+              <p class="eyebrow">{group.source === 'Substack' ? 'Fiction · Substack' : 'Astronomy · The Cosmic Notebook'}</p>
+              {group.delayed && <p class="source-note">Latest public import could not be fully checked. Previously verified pieces are retained.</p>}
+              {group.entries.length ? <ul class="beyond-entries">{group.entries.map(entry => (
+                <li><a class="pick-title" data-beyond-entry href={entry.url}>{entry.title}</a><time datetime={entry.published}>{new Date(entry.published).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'})}</time></li>
+              ))}</ul> : <p class="source-note">No verified entries to list yet.</p>}
+              <a class="guide-link" href={group.source === 'Substack' ? 'https://ojaashampiholi.substack.com/archive' : cosmicNotebookUrl}>{group.source === 'Substack' ? 'Browse fiction on Substack' : 'Browse astronomy notes'}</a>
+            </li>
+          ))}
         </ul>
       </section>
       <p id="research" class="related"><a class="guide-link" href={researchHref}>See my research direction and current work</a></p>
@@ -54,7 +54,10 @@ const recent = writing.filter(post => !featuredPaths.has(post.href)).slice(0, 3)
 .guide-section h2 { font:650 clamp(1.45rem,2.5vw,2rem)/1.25 Nunito,sans-serif; margin:0 0 .25rem; }
 #professional > .guide-link { margin-top:.25rem; font-weight:650; }
 .other-writing { list-style:none; padding:0; margin:.65rem 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem 1.25rem; }
-.other-writing li { display:grid; justify-items:start; align-content:start; border-bottom:1px solid var(--rule); }
+.other-writing > li { display:grid; justify-items:start; align-content:start; border-bottom:1px solid var(--rule); }
+.beyond-entries { list-style:none; padding:0; margin:0; width:100%; }
+.beyond-entries li { border-bottom:1px solid var(--rule); padding:.15rem 0 .35rem; }
+.beyond-entries time,.source-note { display:block; font-size:.82rem; color:var(--muted); }
 .other-writing .eyebrow { margin:0; }
 .pick-title { color:var(--accent); font-weight:650; display:inline-flex; align-items:center; min-height:44px; line-height:1.32; text-underline-offset:.15em; overflow-wrap:anywhere; }
 @media(max-width:660px) { .other-writing { grid-template-columns:minmax(0,1fr); } }
