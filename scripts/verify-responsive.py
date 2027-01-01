@@ -263,6 +263,18 @@ def verify_archive(page, origin, width, output, baseline_ids, inventory, removal
     return len(expected_links)
 
 
+def verify_writing_page(page, inventory):
+    def links(selector):
+        return page.locator(selector).evaluate_all("links=>links.map(a=>({href:a.getAttribute('href'),title:a.textContent.trim()}))")
+    assert links("#professional .writing-rows li > a") == inventory["recentTechnical"], "Recent technical writing is out of date"
+    for source, expected in inventory["beyond"].items():
+        selector = f'[data-beyond-source="{source}"]'
+        assert page.locator(selector).count() == 1, source
+        assert links(selector+" [data-beyond-entry]") == expected, (source,"Beyond Tech display differs from source records")
+    technical_hrefs = {r["href"] for r in inventory["technical"]}
+    assert not technical_hrefs.intersection(r["href"] for entries in inventory["beyond"].values() for r in entries)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--before", type=pathlib.Path, required=True)
@@ -308,6 +320,8 @@ def main():
                                 assert response and response.ok, (version, width, route)
                                 assert summary["h1"] == 1, (version, width, route, summary)
                                 assert summary["scrollWidth"] <= summary["width"], (version, width, route, summary)
+                                if route=="writing/" and version=="after":
+                                    verify_writing_page(page, writing_inventory)
                                 if route=="writing/archive/" and version=="before":
                                     baseline_archive[width]=[r["id"] for r in archive_rows(page)]
                                 if route=="writing/archive/" and version=="after":
