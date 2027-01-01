@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import snapshot from '../../data/public-writing.json';
+import removalLedger from '../../data/archive-removals.json';
 import { technicalWriting, articleKey } from '../../data/technical-writing';
 import { archivedPicks } from '../../data/writing-picks';
 import { publishedPosts } from '../../data/posts';
@@ -30,7 +31,11 @@ export const GET: APIRoute = async () => {
   if (actualIds.size !== rows.length || expectedIds.size !== actualIds.size || [...expectedIds].some(id => !actualIds.has(id))) {
     throw new Error('Technical archive inventory diverges from its eligible source records');
   }
-  return new Response(JSON.stringify({ version: 1, technical: rows }), {
+  const removals = (removalLedger as {id:string;reason:string}[]);
+  if (removals.some(row => !row.id || !row.reason.trim() || actualIds.has(row.id)) || new Set(removals.map(row => row.id)).size !== removals.length) {
+    throw new Error('Archive removal ledger requires unique absent IDs and a reviewable reason');
+  }
+  return new Response(JSON.stringify({ version: 1, technical: rows, removals }), {
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
   });
 };
