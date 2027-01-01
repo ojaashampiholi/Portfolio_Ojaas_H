@@ -363,6 +363,13 @@ def main():
                                                 "route": route, **summary})
                                 name = route.strip("/").replace("/", "-") or "home"
                                 page.screenshot(path=str(args.output / f"{version}-{width}-{name}-top.png"))
+                                if route == "writing/":
+                                    beyond = page.locator("#other-writing")
+                                    assert beyond.is_visible()
+                                    beyond.screenshot(path=str(args.output / f"{version}-{width}-writing-beyond-tech.png"))
+                                    if version == "after":
+                                        for link in beyond.locator("[data-beyond-entry]").all():
+                                            assert link.is_visible() and link.bounding_box()["height"] >= 44
                                 if route == "about/" and version == "before":
                                     page.locator("#contact-title").scroll_into_view_if_needed()
                                     page.screenshot(path=str(args.output / f"before-{width}-contact-top.png"))
