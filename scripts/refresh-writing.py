@@ -245,6 +245,7 @@ def main():
  with ThreadPoolExecutor(max_workers=3) as pool:
   for name,items,error,via in pool.map(run,SOURCES):
    old=next((s for s in previous['sources'] if s['name']==name),{})
+   incoming=list(items)
    fetched_count=len(items)
    if name=='Substack':
     old_items=[e for e in previous['entries'] if e['source']==name]
@@ -252,7 +253,15 @@ def main():
    elif name in ('LinkedIn','Medium'):
     items=merge_technical([e for e in previous['entries'] if e['source']==name],([*verified_medium,*items] if name=='Medium' else items))
    elif error:items=[e for e in previous['entries'] if e['source']==name]
-   statuses.append({'name':name,'status':'partial' if error and fetched_count and name in ('LinkedIn','Medium') else 'cached' if error and items else 'unavailable' if error else 'fresh','lastSuccess':old.get('lastSuccess') if error else now.isoformat(),'error':error,'lastChecked':now.isoformat(),'fetchedCount':fetched_count,'includedCount':len(items),'newestIncluded':max((e['published'] for e in items),key=date,default=None),**({'via':via} if via else {})})
+   if name in ('Medium','Substack') and not error and fetched_count:
+    # Successful transport can still be a stale feed. Compare it with known newer verified entries.
+    known_before=[e for e in previous['entries'] if e['source']==name]
+    verified=verified_medium if name=='Medium' else verified_substack
+    newest_known=max((date(e['published']) for e in [*known_before,*verified]),default=None)
+    newest_fetched=max((date(e['published']) for e in incoming),default=None)
+    if newest_known and newest_fetched and newest_known>newest_fetched:
+     error='Feed is older than previously verified public metadata; retained known entries'
+   statuses.append({'name':name,'status':'partial' if error and fetched_count else 'cached' if error and items else 'unavailable' if error else 'fresh','lastSuccess':old.get('lastSuccess') if error else now.isoformat(),'error':error,'lastChecked':now.isoformat(),'fetchedCount':fetched_count,'includedCount':len(items),'newestIncluded':max((e['published'] for e in items),key=date,default=None),**({'via':via} if via else {})})
    entries.extend(e for e in items if date(e['published'])<=now)
  unique={(e['source'],e['url']):e for e in entries}
  entries=sorted(unique.values(),key=lambda e:date(e['published']),reverse=True)
