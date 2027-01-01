@@ -16,6 +16,7 @@ POSTS=Path(__file__).resolve().parents[1]/'src/data/linkedin-posts.txt'
 SUBSTACK_ORIGIN='https://ojaashampiholi.substack.com'
 SUBSTACK_ARCHIVE=SUBSTACK_ORIGIN+'/api/v1/archive?sort=new&offset=0&limit=12'
 SUBSTACK_BACKUP=OUT.parent/'substack-backup.json'
+MEDIUM_BACKUP=OUT.parent/'medium-backup.json'
 PROFILE='https://www.linkedin.com/in/ojaashampiholi/recent-activity/posts/'
 LINKEDIN='https://www.linkedin.com/posts/ojaashampiholi_ai-writes-the-design-doc-ai-writes-the-activity-7492304953819013120-HbmL'
 BROWSER='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36'
@@ -113,7 +114,10 @@ def merge_substack(previous,verified,incoming):
   for entry in entries:
    try:url=substack_post_url(entry['url'])
    except (KeyError,TypeError,ValueError):continue
-   merged[url]={**entry,'source':'Substack','url':url}
+   old=merged.get(url,{})
+   merged[url]={**old,**entry,'source':'Substack','url':url,
+                'excerpt':entry.get('excerpt') or old.get('excerpt',''),
+                'tags':list(dict.fromkeys([*old.get('tags',[]),*entry.get('tags',[])]))}
  return list(merged.values())
 
 RULES=[
@@ -131,7 +135,7 @@ def rank(label,entry):
  title=entry['title'].lower()
  return sum(w in title or w.rstrip('s') in title for w in words)
 def choose(entries,source,count,windows,now):
- pool=sorted([e for e in entries if e['source']==source and date(e['published'])<=now],key=lambda e:e['published'],reverse=True)
+ pool=sorted([e for e in entries if e['source']==source and date(e['published'])<=now],key=lambda e:date(e['published']),reverse=True)
  if not windows:return pool[:count],None
  windowed=[]
  for days in windows:
@@ -191,10 +195,32 @@ def merge_technical(previous,incoming):
                'tags':list(dict.fromkeys([*old.get('tags',[]),*entry.get('tags',[])]))}
  return list(merged.values())
 
+def verified_entries(path,source,now):
+ """Explicitly verified public metadata, never fetched draft/private content."""
+ if not path.exists():return []
+ rows=json.loads(path.read_text())
+ if not isinstance(rows,list):raise ValueError(f'{path.name}: expected a list')
+ verified=[];seen=set()
+ for row in rows:
+  if not isinstance(row,dict) or row.get('source')!=source:raise ValueError(f'{path.name}: wrong source')
+  if not all(isinstance(row.get(key),str) and row[key].strip() for key in ('title','url','published')):raise ValueError(f'{path.name}: missing title, URL or date')
+  url=clean_url(row['url']);parsed=urlparse(url)
+  if source=='Substack':url=substack_post_url(url)
+  elif parsed.hostname not in {'medium.com','ojaashampiholi.medium.com'} or not re.search(r'[0-9a-f]{10,16}/?$',parsed.path):raise ValueError(f'{path.name}: invalid Medium post URL')
+  when=date(row['published'])
+  if when>now:raise ValueError(f'{path.name}: future publication')
+  if not isinstance(row.get('excerpt',''),str) or not isinstance(row.get('tags',[]),list) or not all(isinstance(t,str) for t in row.get('tags',[])):raise ValueError(f'{path.name}: malformed metadata')
+  item={'title':plain(row['title']),'url':url,'published':when.isoformat(),'source':source,'excerpt':plain(row.get('excerpt',''))[:280],'tags':row.get('tags',[])}
+  key=technical_key(item) if source=='Medium' else url
+  if key in seen or not item['title']:raise ValueError(f'{path.name}: duplicate/empty entry')
+  seen.add(key);verified.append(item)
+ return verified
+
 def main():
  now=datetime.now(timezone.utc)
  previous=json.loads(OUT.read_text()) if OUT.exists() else {'entries':[],'sources':[]}
- verified_substack=json.loads(SUBSTACK_BACKUP.read_text()) if SUBSTACK_BACKUP.exists() else []
+ verified_substack=verified_entries(SUBSTACK_BACKUP,'Substack',now)
+ verified_medium=verified_entries(MEDIUM_BACKUP,'Medium',now)
  def run(pair):
   name,url=pair
   if name=='Substack':return (name,*fetch_substack(url))
@@ -221,16 +247,16 @@ def main():
    old=next((s for s in previous['sources'] if s['name']==name),{})
    fetched_count=len(items)
    if name=='Substack':
-    old_items=[e for e in previous['entries'] if e['source']==name] if via!='rss' else []
+    old_items=[e for e in previous['entries'] if e['source']==name]
     items=merge_substack(old_items,verified_substack,items)
    elif name in ('LinkedIn','Medium'):
-    items=merge_technical([e for e in previous['entries'] if e['source']==name],items)
+    items=merge_technical([e for e in previous['entries'] if e['source']==name],([*verified_medium,*items] if name=='Medium' else items))
    elif error:items=[e for e in previous['entries'] if e['source']==name]
-   statuses.append({'name':name,'status':'partial' if error and fetched_count and name in ('LinkedIn','Medium') else 'cached' if error and items else 'unavailable' if error else 'fresh','lastSuccess':old.get('lastSuccess') if error else now.isoformat(),'error':error,**({'lastChecked':now.isoformat(),'fetchedCount':fetched_count,'includedCount':len(items),'newestIncluded':max((e['published'] for e in items),default=None)} if name in ('LinkedIn','Medium') else {}),**({'via':via} if via else {})})
+   statuses.append({'name':name,'status':'partial' if error and fetched_count and name in ('LinkedIn','Medium') else 'cached' if error and items else 'unavailable' if error else 'fresh','lastSuccess':old.get('lastSuccess') if error else now.isoformat(),'error':error,'lastChecked':now.isoformat(),'fetchedCount':fetched_count,'includedCount':len(items),'newestIncluded':max((e['published'] for e in items),key=date,default=None),**({'via':via} if via else {})})
    entries.extend(e for e in items if date(e['published'])<=now)
  unique={(e['source'],e['url']):e for e in entries}
- entries=sorted(unique.values(),key=lambda e:e['published'],reverse=True)
- result={'refreshed':now.isoformat(),'windowDays':90,'windowStart':(now-timedelta(days=90)).date().isoformat(),'sources':statuses,'entries':entries,'shown':select_display(entries,now),'themes':infer(entries,now),'method':'LinkedIn posts are discovered from the public profile, with permalinks in linkedin-posts.txt kept as a backup. LinkedIn and Medium cards are the four newest posts from the last 180 days, widened to 365 days only when 180 days does not yield four. Substack and The Cosmic Notebook show the four newest. Search phrases still use a 90-day match and are not a search-volume ranking.'}
+ entries=sorted(unique.values(),key=lambda e:date(e['published']),reverse=True)
+ result={'refreshed':now.isoformat(),'windowDays':90,'windowStart':(now-timedelta(days=90)).date().isoformat(),'sources':statuses,'entries':entries,'shown':select_display(entries,now),'themes':infer(entries,now),'method':'LinkedIn posts are discovered from the public profile, with permalinks in linkedin-posts.txt kept as a backup. LinkedIn and Medium cards are the four newest posts from the last 180 days, widened to 365 days only when 180 days does not yield four. Substack and The Cosmic Notebook show the four newest. Previously verified Medium and Substack entries are retained across rolling feed windows, including when a refresh succeeds; verified backup metadata does not imply a source was refreshed. Search phrases still use a 90-day match and are not a search-volume ranking.'}
  OUT.parent.mkdir(parents=True,exist_ok=True);tmp=OUT.with_suffix('.tmp');tmp.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n');tmp.replace(OUT)
  print(json.dumps({'articles':len(entries),'themes':len(result['themes']),'sources':statuses},indent=2))
 if __name__=='__main__':main()
