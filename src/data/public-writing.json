@@ -1,5 +1,5 @@
 {
-  "refreshed": "2027-01-01T05:38:24.642271+00:00",
+  "refreshed": "2027-01-01T05:50:44.933434+00:00",
   "windowDays": 90,
   "windowStart": "2026-10-03",
   "sources": [
@@ -7,39 +7,39 @@
       "name": "LinkedIn",
       "status": "partial",
       "lastSuccess": "2026-12-27T22:33:11.687032+00:00",
-      "error": "Some LinkedIn targets could not be checked: HTTP Error 999: Unknown",
-      "lastChecked": "2027-01-01T05:38:24.642271+00:00",
-      "fetchedCount": 12,
+      "error": "Some LinkedIn targets could not be checked: No dated articles parsed; preserving last successful snapshot; No dated articles parsed; preserving last successful snapshot; No dated articles parsed; preserving last successful snapshot",
+      "lastChecked": "2027-01-01T05:50:44.933434+00:00",
+      "fetchedCount": 9,
       "includedCount": 27,
       "newestIncluded": "2026-11-07T16:25:49.495000+00:00"
     },
     {
       "name": "Medium",
       "status": "fresh",
-      "lastSuccess": "2027-01-01T05:38:24.642271+00:00",
+      "lastSuccess": "2027-01-01T05:50:44.933434+00:00",
       "error": null,
-      "lastChecked": "2027-01-01T05:38:24.642271+00:00",
+      "lastChecked": "2027-01-01T05:50:44.933434+00:00",
       "fetchedCount": 10,
       "includedCount": 10,
       "newestIncluded": "2026-12-25T22:56:01+00:00"
     },
     {
       "name": "Substack",
-      "status": "cached",
-      "lastSuccess": "2026-10-09T14:46:01.932066+00:00",
-      "error": "RSS: HTTP Error 403: Forbidden; archive: HTTP Error 403: Forbidden",
-      "lastChecked": "2027-01-01T05:38:24.642271+00:00",
-      "fetchedCount": 0,
+      "status": "fresh",
+      "lastSuccess": "2027-01-01T05:50:44.933434+00:00",
+      "error": null,
+      "lastChecked": "2027-01-01T05:50:44.933434+00:00",
+      "fetchedCount": 14,
       "includedCount": 14,
-      "newestIncluded": "2026-12-23T00:00:00+00:00",
-      "via": "backup"
+      "newestIncluded": "2026-12-23T21:39:29+00:00",
+      "via": "rss"
     },
     {
       "name": "Cosmic Notebook",
       "status": "fresh",
-      "lastSuccess": "2027-01-01T05:38:24.642271+00:00",
+      "lastSuccess": "2027-01-01T05:50:44.933434+00:00",
       "error": null,
-      "lastChecked": "2027-01-01T05:38:24.642271+00:00",
+      "lastChecked": "2027-01-01T05:50:44.933434+00:00",
       "fetchedCount": 30,
       "includedCount": 34,
       "newestIncluded": "2026-12-31T00:00:00+00:00"
@@ -144,9 +144,9 @@
     {
       "title": "The Intellectual Property Paradox, Part I: The Measure of a Genius",
       "url": "https://ojaashampiholi.substack.com/p/the-intellectual-property-paradox",
-      "published": "2026-12-23T00:00:00+00:00",
+      "published": "2026-12-23T21:39:29+00:00",
       "source": "Substack",
-      "excerpt": "Unofficial fan fiction.",
+      "excerpt": "By Ojaas H",
       "tags": []
     },
     {
@@ -359,7 +359,7 @@
     {
       "title": "The Things We Leave Unanswered",
       "url": "https://ojaashampiholi.substack.com/p/the-things-we-leave-unanswered",
-      "published": "2026-12-07T00:00:00+00:00",
+      "published": "2026-12-07T22:23:28+00:00",
       "source": "Substack",
       "excerpt": "An apology from a civilisation that never existed.",
       "tags": []
@@ -485,17 +485,17 @@
     {
       "title": "The Last Edition of a Kingdom",
       "url": "https://ojaashampiholi.substack.com/p/the-last-edition-of-a-kingdom",
-      "published": "2026-11-19",
+      "published": "2026-11-19T22:23:25+00:00",
       "source": "Substack",
-      "excerpt": "A reporter investigates how a princely state was sold and who still benefits.",
+      "excerpt": "An editor died on 3 February 1948. His newspaper appeared on 5 February. Eight decades later, a journalist discovers why someone preserved the last edition—and erased one name from its most dangerous story.",
       "tags": []
     },
     {
       "title": "The Man Who Signed Both Orders",
       "url": "https://ojaashampiholi.substack.com/p/the-man-who-signed-both-orders",
-      "published": "2026-11-08",
+      "published": "2026-11-08T22:23:32+00:00",
       "source": "Substack",
-      "excerpt": "Contradictory orders pull an intelligence officer into a power struggle in Paris.",
+      "excerpt": "Three men thought they controlled France. Only one had signed the terms.",
       "tags": []
     },
     {
@@ -509,9 +509,9 @@
     {
       "title": "The Good Citizen Award",
       "url": "https://ojaashampiholi.substack.com/p/the-good-citizen-award",
-      "published": "2026-10-30",
+      "published": "2026-10-30T22:57:40+00:00",
       "source": "Substack",
-      "excerpt": "A murder investigation during Edinburgh’s festival season exposes the city’s power brokers.",
+      "excerpt": "In festival-season Edinburgh, a murder investigation exposes who has been quietly allowed to own the city.",
       "tags": []
     },
     {
@@ -549,7 +549,7 @@
     {
       "title": "Five AI judges agree.",
       "url": "https://www.linkedin.com/posts/ojaashampiholi_five-ai-judges-agree-would-you-trust-the-activity-7519393512417697792-Qb-j",
-      "published": "2026-10-23T13:45:16.935000+00:00",
+      "published": "2026-10-23T13:45:16.907000+00:00",
       "source": "LinkedIn",
       "excerpt": "Five AI judges agree. Would you trust the decision? I wouldn’t treat agreement as the end of verification. Models can share blind spots, even when they come from different providers. Google Research’s new Deep Review caught my eye for a related reason: it spends more reasoning ef",
       "tags": []
@@ -557,9 +557,9 @@
     {
       "title": "The Settlement Clause",
       "url": "https://ojaashampiholi.substack.com/p/the-settlement-clause",
-      "published": "2026-10-20",
+      "published": "2026-10-20T10:28:34+00:00",
       "source": "Substack",
-      "excerpt": "A short story about the parts of an institution that survive a change in the law.",
+      "excerpt": "When the Law Moves, but the Institution Survives",
       "tags": []
     },
     {
@@ -573,7 +573,7 @@
     {
       "title": "I started noticing a problem in my AI agent workflows: the answers looked right, but some of the steps didn’t.",
       "url": "https://www.linkedin.com/posts/ojaashampiholi_your-agent-passed-the-benchmark-should-you-activity-7516494352458850304-FZ6D",
-      "published": "2026-10-15T13:45:03.337000+00:00",
+      "published": "2026-10-15T13:45:03.311000+00:00",
       "source": "LinkedIn",
       "excerpt": "I started noticing a problem in my AI agent workflows: the answers looked right, but some of the steps didn’t. That led me to spend time researching how we evaluate an agent’s actions alongside its final answer, and what that means for production readiness. I’ve brought that read",
       "tags": []
@@ -970,15 +970,15 @@
         {
           "title": "The Intellectual Property Paradox, Part I: The Measure of a Genius",
           "url": "https://ojaashampiholi.substack.com/p/the-intellectual-property-paradox",
-          "published": "2026-12-23T00:00:00+00:00",
+          "published": "2026-12-23T21:39:29+00:00",
           "source": "Substack",
-          "excerpt": "Unofficial fan fiction.",
+          "excerpt": "By Ojaas H",
           "tags": []
         },
         {
           "title": "The Things We Leave Unanswered",
           "url": "https://ojaashampiholi.substack.com/p/the-things-we-leave-unanswered",
-          "published": "2026-12-07T00:00:00+00:00",
+          "published": "2026-12-07T22:23:28+00:00",
           "source": "Substack",
           "excerpt": "An apology from a civilisation that never existed.",
           "tags": []
@@ -986,17 +986,17 @@
         {
           "title": "The Last Edition of a Kingdom",
           "url": "https://ojaashampiholi.substack.com/p/the-last-edition-of-a-kingdom",
-          "published": "2026-11-19",
+          "published": "2026-11-19T22:23:25+00:00",
           "source": "Substack",
-          "excerpt": "A reporter investigates how a princely state was sold and who still benefits.",
+          "excerpt": "An editor died on 3 February 1948. His newspaper appeared on 5 February. Eight decades later, a journalist discovers why someone preserved the last edition—and erased one name from its most dangerous story.",
           "tags": []
         },
         {
           "title": "The Man Who Signed Both Orders",
           "url": "https://ojaashampiholi.substack.com/p/the-man-who-signed-both-orders",
-          "published": "2026-11-08",
+          "published": "2026-11-08T22:23:32+00:00",
           "source": "Substack",
-          "excerpt": "Contradictory orders pull an intelligence officer into a power struggle in Paris.",
+          "excerpt": "Three men thought they controlled France. Only one had signed the terms.",
           "tags": []
         }
       ]
