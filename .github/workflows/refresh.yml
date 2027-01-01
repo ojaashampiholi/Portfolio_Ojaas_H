@@ -27,11 +27,21 @@ jobs:
     outputs:
       snapshot_sha: ${{ steps.commit.outputs.snapshot_sha }}
     runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://ojaashampiholi.github.io
+      BASE_PATH: /Portfolio_Ojaas_H
+      PUBLIC_INDEXABLE: 'true'
+      ASTRO_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test importer
+        run: python3 scripts/test-writing.py
       - name: Refresh public writing
         run: python3 scripts/refresh-writing.py
       - name: Report source health
@@ -42,6 +52,12 @@ jobs:
             mkdir -p public
             cp content/resume.pdf public/resume.pdf
           fi
+      - name: Verify refreshed snapshot before committing
+        run: |
+          npm ci
+          npm run check
+          npx astro build
+          python3 scripts/verify.py
       - name: Commit the refreshed snapshot
         id: commit
         run: |
