@@ -2,14 +2,16 @@ name: Keep the site fresh
 
 on:
   schedule:
-    # Sunday 23:59 Asia/Kolkata (18:29 UTC). GitHub schedules are UTC and can start a few minutes late.
-    - cron: '29 18 * * 0'
+    # Daily at 07:47 Asia/Kolkata (02:17 UTC); GitHub schedule timing is best-effort.
+    - cron: '17 2 * * *'
   push:
     branches: [master]
     paths:
       - 'public/resume.pdf'
       - 'content/resume.pdf'
       - 'src/data/linkedin-posts.txt'
+      - 'src/data/medium-backup.json'
+      - 'src/data/substack-backup.json'
   workflow_dispatch:
 
 permissions:
@@ -25,19 +27,37 @@ jobs:
     outputs:
       snapshot_sha: ${{ steps.commit.outputs.snapshot_sha }}
     runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://ojaashampiholi.github.io
+      BASE_PATH: /Portfolio_Ojaas_H
+      PUBLIC_INDEXABLE: 'true'
+      ASTRO_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test importer
+        run: python3 scripts/test-writing.py
       - name: Refresh public writing
         run: python3 scripts/refresh-writing.py
+      - name: Report source health
+        run: python3 scripts/report-writing-health.py
       - name: Publish a résumé committed under content
         run: |
           if [ -f content/resume.pdf ]; then
             mkdir -p public
             cp content/resume.pdf public/resume.pdf
           fi
+      - name: Verify refreshed snapshot before committing
+        run: |
+          npm ci
+          npm run check
+          npx astro build
+          python3 scripts/verify.py
       - name: Commit the refreshed snapshot
         id: commit
         run: |

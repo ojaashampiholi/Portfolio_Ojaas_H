@@ -1,41 +1,98 @@
 {
-  "refreshed": "2026-12-27T22:33:11.687032+00:00",
+  "refreshed": "2027-01-01T05:38:24.642271+00:00",
   "windowDays": 90,
-  "windowStart": "2026-09-28",
+  "windowStart": "2026-10-03",
   "sources": [
     {
       "name": "LinkedIn",
-      "status": "fresh",
+      "status": "partial",
       "lastSuccess": "2026-12-27T22:33:11.687032+00:00",
-      "error": null
+      "error": "Some LinkedIn targets could not be checked: HTTP Error 999: Unknown",
+      "lastChecked": "2027-01-01T05:38:24.642271+00:00",
+      "fetchedCount": 12,
+      "includedCount": 27,
+      "newestIncluded": "2026-11-07T16:25:49.495000+00:00"
     },
     {
       "name": "Medium",
       "status": "fresh",
-      "lastSuccess": "2026-12-27T22:33:11.687032+00:00",
-      "error": null
+      "lastSuccess": "2027-01-01T05:38:24.642271+00:00",
+      "error": null,
+      "lastChecked": "2027-01-01T05:38:24.642271+00:00",
+      "fetchedCount": 10,
+      "includedCount": 10,
+      "newestIncluded": "2026-12-25T22:56:01+00:00"
     },
     {
       "name": "Substack",
       "status": "cached",
       "lastSuccess": "2026-10-09T14:46:01.932066+00:00",
       "error": "RSS: HTTP Error 403: Forbidden; archive: HTTP Error 403: Forbidden",
+      "lastChecked": "2027-01-01T05:38:24.642271+00:00",
+      "fetchedCount": 0,
+      "includedCount": 14,
+      "newestIncluded": "2026-12-23T00:00:00+00:00",
       "via": "backup"
     },
     {
       "name": "Cosmic Notebook",
       "status": "fresh",
-      "lastSuccess": "2026-12-27T22:33:11.687032+00:00",
-      "error": null
+      "lastSuccess": "2027-01-01T05:38:24.642271+00:00",
+      "error": null,
+      "lastChecked": "2027-01-01T05:38:24.642271+00:00",
+      "fetchedCount": 30,
+      "includedCount": 34,
+      "newestIncluded": "2026-12-31T00:00:00+00:00"
     }
   ],
   "entries": [
+    {
+      "title": "Two planets near a five-to-four rhythm give away their masses",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-31_exoplanets_toi-4647-orbital-rhythm/",
+      "published": "2026-12-31T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "",
+      "tags": [
+        "Exoplanets"
+      ]
+    },
+    {
+      "title": "Roman and Euclid find a candidate for a remarkably bright early galaxy",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-30_cosmology_roman-edfs-z10/",
+      "published": "2026-12-30T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "Roman and Euclid both detected the light from a candidate galaxy that may date to the first half-billion years of the universe. Its colors favor that early origin, but a spectrum is still needed to confirm it.",
+      "tags": [
+        "Cosmology & Early Universe",
+        "Galaxies & Galactic Evolution"
+      ]
+    },
+    {
+      "title": "A slow wave in the Sun points to the pull of magnetism",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-29_sun_magnetic-rossby-waves/",
+      "published": "2026-12-29T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "Fifteen years of solar observations reveal two families of waves traveling in opposite directions relative to the Sun’s rotation. The slower family fits a prediction for waves that depend on magnetism.",
+      "tags": [
+        "Sun & Space Weather"
+      ]
+    },
+    {
+      "title": "Ultraviolet light may help build bigger molecules in Titan’s clouds",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-28_solar-system_titan-benzene-ice/",
+      "published": "2026-12-28T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "A floating crystal of benzene ice made larger molecules when researchers shone ultraviolet light on it. The lab result suggests that clouds high above Saturn's moon Titan could change what reaches its surface.",
+      "tags": [
+        "Solar System & Planetary Science"
+      ]
+    },
     {
       "title": "A supernova kept glowing in radio for more than two years",
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-27_stars_sn-2024uwq-radio/",
       "published": "2026-12-27T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "",
+      "excerpt": "A radio telescope in Australia picked up emission from SN 2024uwq more than two years after the explosion. The signal rose for months before fading, offering a way to study gas the star left behind.",
       "tags": [
         "Stars & Stellar Evolution"
       ]
@@ -85,6 +142,14 @@
       ]
     },
     {
+      "title": "The Intellectual Property Paradox, Part I: The Measure of a Genius",
+      "url": "https://ojaashampiholi.substack.com/p/the-intellectual-property-paradox",
+      "published": "2026-12-23T00:00:00+00:00",
+      "source": "Substack",
+      "excerpt": "Unofficial fan fiction.",
+      "tags": []
+    },
+    {
       "title": "An ancient star has almost no iron but too many heavy elements",
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-23_stars_desi-1917-heavy-elements/",
       "published": "2026-12-23T00:00:00+00:00",
@@ -123,7 +188,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-21_stars_white-dwarf-neutron-star-candidates/",
       "published": "2026-12-21T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "Gaia measured small orbital wobbles in nearby white dwarfs, allowing astronomers to estimate the masses of companions that give off almost no light. Seventeen systems now stand out as strong white dwarf and neutron star candidates, but follow-up observations are still needed.",
+      "excerpt": "",
       "tags": [
         "Stars & Stellar Evolution"
       ]
@@ -133,7 +198,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-20_solar-system_bennu-polyphosphates/",
       "published": "2026-12-20T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "Samples returned from asteroid Bennu contain soluble chains of phosphate, including triphosphate, a component of the molecule that powers every known cell. The finding shows that useful energy chemistry can form without biology in wet asteroid material.",
+      "excerpt": "",
       "tags": [
         "Solar System & Planetary Science",
         "Astrobiology & Habitability"
@@ -144,7 +209,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-19_stars_v3101-cyg-brown-dwarf-origin/",
       "published": "2026-12-19T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "V3101 Cyg is a compact binary where a brown dwarf feeds matter to a white dwarf every 77 minutes. Hubble measurements and evolutionary models indicate that the companion was probably born substellar, rather than being stripped down from an ordinary star.",
+      "excerpt": "",
       "tags": [
         "Stars & Stellar Evolution"
       ]
@@ -154,7 +219,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-18_cosmology_ump-dla-1-pristine-galaxy/",
       "published": "2026-12-18T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "Astronomers found a galaxy whose neutral gas contains only about one eleven-thousandth of the Sun's carbon abundance. Its chemistry falls below a cooling threshold linked to ordinary low-mass star formation, preserving evidence of a time when the cosmos made stars differently.",
+      "excerpt": "",
       "tags": [
         "Cosmology & Early Universe",
         "Galaxies & Galactic Evolution"
@@ -292,6 +357,14 @@
       ]
     },
     {
+      "title": "The Things We Leave Unanswered",
+      "url": "https://ojaashampiholi.substack.com/p/the-things-we-leave-unanswered",
+      "published": "2026-12-07T00:00:00+00:00",
+      "source": "Substack",
+      "excerpt": "An apology from a civilisation that never existed.",
+      "tags": []
+    },
+    {
       "title": "Methanol survives the fall toward planet-forming disks",
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-07_planet-formation_methanol-survives-collapse/",
       "published": "2026-12-07T00:00:00+00:00",
@@ -301,14 +374,6 @@
         "Planet Formation",
         "Astrobiology & Habitability"
       ]
-    },
-    {
-      "title": "The Things We Leave Unanswered",
-      "url": "https://ojaashampiholi.substack.com/p/the-things-we-leave-unanswered",
-      "published": "2026-12-07",
-      "source": "Substack",
-      "excerpt": "An apology from a civilisation that never existed.",
-      "tags": []
     },
     {
       "title": "Two neutron stars nearly escaped each other, but stayed bound",
@@ -654,7 +719,7 @@
     {
       "title": "AI can now write code faster than humans can review it.",
       "url": "https://www.linkedin.com/posts/ojaashampiholi_ai-can-now-write-code-faster-than-humans-activity-7508529371763245056-naO2",
-      "published": "2026-09-23T14:15:03.957000+00:00",
+      "published": "2026-09-23T14:15:03.908000+00:00",
       "source": "LinkedIn",
       "excerpt": "AI can now write code faster than humans can review it. Excellent, we automated ourselves into a new queue. GitHub’s recent Copilot review updates point to where this is going: severity, re-review, validation, resolved findings. Writing the code is becoming the cheap part, provin",
       "tags": []
@@ -903,9 +968,17 @@
       "windowDays": null,
       "entries": [
         {
+          "title": "The Intellectual Property Paradox, Part I: The Measure of a Genius",
+          "url": "https://ojaashampiholi.substack.com/p/the-intellectual-property-paradox",
+          "published": "2026-12-23T00:00:00+00:00",
+          "source": "Substack",
+          "excerpt": "Unofficial fan fiction.",
+          "tags": []
+        },
+        {
           "title": "The Things We Leave Unanswered",
           "url": "https://ojaashampiholi.substack.com/p/the-things-we-leave-unanswered",
-          "published": "2026-12-07",
+          "published": "2026-12-07T00:00:00+00:00",
           "source": "Substack",
           "excerpt": "An apology from a civilisation that never existed.",
           "tags": []
@@ -925,14 +998,6 @@
           "source": "Substack",
           "excerpt": "Contradictory orders pull an intelligence officer into a power struggle in Paris.",
           "tags": []
-        },
-        {
-          "title": "The Good Citizen Award",
-          "url": "https://ojaashampiholi.substack.com/p/the-good-citizen-award",
-          "published": "2026-10-30",
-          "source": "Substack",
-          "excerpt": "A murder investigation during Edinburgh’s festival season exposes the city’s power brokers.",
-          "tags": []
         }
       ]
     },
@@ -941,44 +1006,44 @@
       "windowDays": null,
       "entries": [
         {
-          "title": "A supernova kept glowing in radio for more than two years",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-27_stars_sn-2024uwq-radio/",
-          "published": "2026-12-27T00:00:00+00:00",
+          "title": "Two planets near a five-to-four rhythm give away their masses",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-31_exoplanets_toi-4647-orbital-rhythm/",
+          "published": "2026-12-31T00:00:00+00:00",
           "source": "Cosmic Notebook",
           "excerpt": "",
-          "tags": [
-            "Stars & Stellar Evolution"
-          ]
-        },
-        {
-          "title": "Crater halos reveal buried lava on the Moon's far side",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-26_solar-system_lunar-buried-lava/",
-          "published": "2026-12-26T00:00:00+00:00",
-          "source": "Cosmic Notebook",
-          "excerpt": "Some craters on the Moon's far side are ringed by dark rock thrown out by impacts. A new map of the South Pole-Aitken basin uses those rings to help distinguish buried lava from plains made of impact debris.",
-          "tags": [
-            "Solar System & Planetary Science"
-          ]
-        },
-        {
-          "title": "A young planet's escaping hydrogen may be falling toward its star",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-25_exoplanets_ds-tuc-hydrogen/",
-          "published": "2026-12-25T00:00:00+00:00",
-          "source": "Cosmic Notebook",
-          "excerpt": "Hubble found signs that hydrogen is moving toward the star of a young Neptune-sized planet, DS Tucanae A b. The gas likely escaped from the planet, and the researchers propose that the star's magnetic field helps guide it inward.",
           "tags": [
             "Exoplanets"
           ]
         },
         {
-          "title": "An Einstein spiral points to a 23-billion-solar-mass black hole",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-24_black-holes_einstein-spiral/",
-          "published": "2026-12-24T00:00:00+00:00",
+          "title": "Roman and Euclid find a candidate for a remarkably bright early galaxy",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-30_cosmology_roman-edfs-z10/",
+          "published": "2026-12-30T00:00:00+00:00",
           "source": "Cosmic Notebook",
-          "excerpt": "A foreground galaxy bends light from a galaxy behind it into a pattern that looks like a spiral. Combining that pattern with measurements of stellar motions, astronomers estimate that the foreground galaxy holds a black hole about 23 billion times as massive as the Sun. The resul",
+          "excerpt": "Roman and Euclid both detected the light from a candidate galaxy that may date to the first half-billion years of the universe. Its colors favor that early origin, but a spectrum is still needed to confirm it.",
           "tags": [
-            "Black Holes",
-            "Gravity & Fundamental Physics"
+            "Cosmology & Early Universe",
+            "Galaxies & Galactic Evolution"
+          ]
+        },
+        {
+          "title": "A slow wave in the Sun points to the pull of magnetism",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-29_sun_magnetic-rossby-waves/",
+          "published": "2026-12-29T00:00:00+00:00",
+          "source": "Cosmic Notebook",
+          "excerpt": "Fifteen years of solar observations reveal two families of waves traveling in opposite directions relative to the Sun’s rotation. The slower family fits a prediction for waves that depend on magnetism.",
+          "tags": [
+            "Sun & Space Weather"
+          ]
+        },
+        {
+          "title": "Ultraviolet light may help build bigger molecules in Titan’s clouds",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-28_solar-system_titan-benzene-ice/",
+          "published": "2026-12-28T00:00:00+00:00",
+          "source": "Cosmic Notebook",
+          "excerpt": "A floating crystal of benzene ice made larger molecules when researchers shone ultraviolet light on it. The lab result suggests that clouds high above Saturn's moon Titan could change what reaches its surface.",
+          "tags": [
+            "Solar System & Planetary Science"
           ]
         }
       ]
@@ -1022,5 +1087,5 @@
       ]
     }
   ],
-  "method": "LinkedIn posts are discovered from the public profile, with permalinks in linkedin-posts.txt kept as a backup. LinkedIn and Medium cards are the four newest posts from the last 180 days, widened to 365 days only when 180 days does not yield four. Substack and The Cosmic Notebook show the four newest. Search phrases still use a 90-day match and are not a search-volume ranking."
+  "method": "LinkedIn posts are discovered from the public profile, with permalinks in linkedin-posts.txt kept as a backup. LinkedIn and Medium cards are the four newest posts from the last 180 days, widened to 365 days only when 180 days does not yield four. Substack and The Cosmic Notebook show the four newest. Previously verified Medium and Substack entries are retained across rolling feed windows, including when a refresh succeeds; verified backup metadata does not imply a source was refreshed. Search phrases still use a 90-day match and are not a search-volume ranking."
 }

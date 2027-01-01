@@ -5,13 +5,19 @@ import json, os, xml.etree.ElementTree as ET
 root=Path('dist')
 class Page(HTMLParser):
  def __init__(self,text):
-  super().__init__();self.h1=0;self.links=[];self.meta={};self.canonical='';self.schemas=[];self.script=False;self.client_scripts=[];self.buffer='';self.title='';self.in_title=False;self.ids=set();self.feed(text)
+  self.archive_rows=[];self.archive_links=[];self.current_archive_id=None;self.beyond_links=[];super().__init__();self.h1=0;self.links=[];self.meta={};self.canonical='';self.schemas=[];self.script=False;self.client_scripts=[];self.buffer='';self.title='';self.in_title=False;self.ids=set();self.feed(text)
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
   if a.get('id'):self.ids.add(a['id'])
   if tag=='h1':self.h1+=1
   if tag=='title':self.in_title=True
-  if tag=='a' and a.get('href'):self.links.append(a['href'])
+  if 'data-archive-row' in a:
+   self.current_archive_id=a['data-id']
+   self.archive_rows.append((a['data-id'],a['data-source'],a['data-format'],a['data-published'],json.loads(a['data-topics'])))
+  if tag=='a' and a.get('href'):
+   self.links.append(a['href'])
+   if 'archive-title' in a.get('class','').split():self.archive_links.append((self.current_archive_id,a['href']))
+   if 'data-beyond-entry' in a:self.beyond_links.append(a['href'])
   if tag=='link' and a.get('rel')=='canonical':self.canonical=a['href']
   if tag=='meta':self.meta[a.get('name',a.get('property',a.get('http-equiv','')))]=a.get('content','')
   if tag=='script':
@@ -116,6 +122,18 @@ urls={x.text for x in sitemap.iter() if x.tag.endswith('loc')}
 assert urls=={page.canonical for path,page in pages.items() if path.name!='404.html' and 'refresh' not in page.meta},(len(urls),len(pages))
 assert all(u.startswith(origin+'/') for u in urls)
 assert not any('/404' in u for u in urls)
+writing_inventory=json.loads((root/'writing/inventory.json').read_text())
+inventory=writing_inventory['technical']
+archive=pages[root/'writing/archive/index.html']
+assert archive.archive_rows==[(r['id'],r['source'],r['format'],r['published'],r['topics']) for r in inventory], 'Static archive metadata mismatch'
+assert archive.archive_links==[(r['id'],r['href']) for r in inventory], 'Static archive membership mismatch'
+assert writing.beyond_links==[r['href'] for entries in writing_inventory['beyond'].values() for r in entries], 'Static Beyond Tech display mismatch'
+assert len({row['id'] for row in inventory}) == len(inventory)
+assert all(row['source'] in ('Portfolio blog','Medium','LinkedIn') for row in inventory)
+native_urls={origin+row['href'] for row in inventory if row['source']=='Portfolio blog'}
+feed_links=[item.findtext('link') for item in rss.findall('./channel/item')]
+assert len(feed_links)==len(set(feed_links)) and set(feed_links)==native_urls, ('RSS inventory mismatch',feed_links,native_urls)
+assert native_urls=={u for u in urls if u.startswith(origin+base+'/blog/') and u!=origin+base+'/blog/'}, 'Sitemap native inventory mismatch'
 robots=(root/'robots.txt').read_text()
 assert ('Allow: /' in robots) if public else ('Disallow: /' in robots)
 if os.getenv('VERIFY_ARTICLE'):

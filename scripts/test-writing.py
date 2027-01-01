@@ -107,3 +107,55 @@ updated=next(e for e in merged if e['source']=='LinkedIn')
 assert updated['tags']==['ranking'] and updated['excerpt']=='Previously verified excerpt'
 assert len(m.merge_technical(merged,[]))==3
 print('PASS: rolling-feed retention, stable LinkedIn IDs, metadata preservation, cross-platform records.')
+
+# A healthy but limited RSS response must not delete older Substack posts.
+# Backup entries are explicit public metadata, and a failed source is never fresh.
+with TemporaryDirectory() as tmp:
+ out=Path(tmp)/'public-writing.json'
+ sub=Path(tmp)/'substack-backup.json'
+ med=Path(tmp)/'medium-backup.json'
+ old_story={**verified,'url':'https://ojaashampiholi.substack.com/p/old','title':'Old story'}
+ med_entry={**old_medium,'url':'https://ojaashampiholi.medium.com/verified-abcdef123456','title':'Verified medium fallback'}
+ sub.write_text(json.dumps([verified]));med.write_text(json.dumps([med_entry]))
+ out.write_text(json.dumps({'entries':[old_story], 'sources':[{'name':'Substack','lastSuccess':'2026-09-25T09:00:00Z'}]}))
+ medium_feed=dict(m.SOURCES)['Medium']
+ with patch.multiple(m,OUT=out,SUBSTACK_BACKUP=sub,MEDIUM_BACKUP=med,SOURCES=[('Substack',feed),('Medium',medium_feed)]), \
+      patch.object(m,'fetch',side_effect=lambda url,**kw:rss if url==feed else (_ for _ in ()).throw(denied(url))), redirect_stdout(StringIO()):
+  m.main();first=json.loads(out.read_text());m.main();second=json.loads(out.read_text())
+ assert first['entries']==second['entries']
+ assert {e['title'] for e in first['entries']}=={'Old story','Verified public story','RSS story','Verified medium fallback'}
+ status={s['name']:s for s in first['sources']}
+ assert status['Substack']['status']=='fresh' and status['Substack']['fetchedCount']==1 and status['Substack']['includedCount']==3
+ assert status['Medium']['status']=='cached' and status['Medium']['lastSuccess'] is None and status['Medium']['fetchedCount']==0 and status['Medium']['includedCount']==1
+ sub.write_text(json.dumps([{**verified,'published':'2099-01-01'}]))
+ try:m.verified_entries(sub,'Substack',now);raise AssertionError('Future verified entry accepted')
+ except ValueError:pass
+ sub.write_text(json.dumps([{**verified,'url':'https://example.com/bad'}]))
+ try:m.verified_entries(sub,'Substack',now);raise AssertionError('Foreign verified entry accepted')
+ except ValueError:pass
+print('PASS: successful rolling RSS retention, source fallback isolation, retry idempotency, health metadata, invalid/future backup rejection.')
+
+# A transport-successful feed can still lag behind verified metadata.
+with TemporaryDirectory() as tmp:
+ out=Path(tmp)/'public-writing.json';sub=Path(tmp)/'substack-backup.json'
+ known={**verified,'published':'2026-09-26'}
+ sub.write_text(json.dumps([known]))
+ out.write_text(json.dumps({'entries':[], 'sources':[{'name':'Substack','lastSuccess':'2026-09-24T09:00:00Z'}]}))
+ with patch.multiple(m,OUT=out,SUBSTACK_BACKUP=sub,SOURCES=[('Substack',feed)]), patch.object(m,'fetch',return_value=rss),redirect_stdout(StringIO()):
+  m.main()
+ d=json.loads(out.read_text());s=d['sources'][0]
+ assert s['status']=='partial' and s['lastSuccess']=='2026-09-24T09:00:00Z' and s['fetchedCount']==1 and s['includedCount']==2
+print('PASS: stale successful feed flagged partial with previously verified articles retained.')
+
+# Archive + homepage overlap must not inflate counts or prune rolling astronomy records.
+with TemporaryDirectory() as tmp:
+ out=Path(tmp)/'public-writing.json'
+ old_cos=post('Cosmic Notebook','Older note',10,'https://ojaashampiholi.github.io/the-cosmic-notebook/posts/older/')
+ new_cos=post('Cosmic Notebook','Newer note',1,'https://ojaashampiholi.github.io/the-cosmic-notebook/posts/newer/')
+ out.write_text(json.dumps({'entries':[old_cos], 'sources':[]}))
+ cosmic_url=dict(m.SOURCES)['Cosmic Notebook']
+ with patch.multiple(m,OUT=out,SOURCES=[('Cosmic Notebook',cosmic_url)]),patch.object(m,'fetch',return_value='fixture'),patch.object(m,'extract',return_value=[new_cos,new_cos]),redirect_stdout(StringIO()):
+  m.main()
+ d=json.loads(out.read_text());s=d['sources'][0]
+ assert s['fetchedCount']==1 and s['includedCount']==2 and len(d['entries'])==2
+print('PASS: astronomy rolling-window historical retention and distinct-source health counts.')

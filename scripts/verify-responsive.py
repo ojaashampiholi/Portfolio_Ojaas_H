@@ -189,14 +189,36 @@ def verify_evidence(page, version, route, origin, width, height, output):
     page.evaluate("document.fonts.ready")
 
 
-def verify_archive(page, origin, width, output, baseline_links, added_blog_links):
+def archive_rows(page):
+    return page.locator("[data-archive-row]").evaluate_all("""rows=>rows.map(r=>({
+      id:r.dataset.id, href:r.querySelector('.archive-title').getAttribute('href'),
+      title:r.querySelector('.archive-title').textContent.trim(),
+      source:r.dataset.source, format:r.dataset.format, published:r.dataset.published,
+      topics:JSON.parse(r.dataset.topics), membersOnly:!!r.querySelector('.access-badge')
+    }))""")
+
+
+def verify_archive_inventory(page, inventory):
+    actual = archive_rows(page)
+    assert len({r["id"] for r in actual}) == len(actual), "duplicate archive ID"
+    assert len({r["href"] for r in actual}) == len(actual), "duplicate archive URL"
+    assert actual == inventory, "archive rows or metadata differ from source inventory"
+    assert all(r["source"] in ("Portfolio blog", "Medium", "LinkedIn") for r in actual)
+    return actual
+
+
+def assert_visible_inventory(page, expected):
+    actual = page.locator("[data-archive-row]:visible").evaluate_all("rows=>rows.map(r=>r.dataset.id)")
+    assert len(actual) == len(set(actual)) and set(actual) == {r["id"] for r in expected}, (actual,expected)
+
+
+def verify_archive(page, origin, width, output, baseline_ids, inventory, removals):
     rows=page.locator("[data-archive-row]")
-    # An article publication legitimately adds one archive row per new blog route.
-    # Keep comparing the exact expected link set, not merely a minimum count.
-    expected_links=set(baseline_links) | set(added_blog_links)
-    assert rows.count()==len(expected_links), (width, rows.count(), len(expected_links))
-    actual=rows.locator(".archive-title").evaluate_all("(links)=>links.map(a=>a.getAttribute('href'))")
-    assert set(actual)==expected_links and len(actual)==len(set(actual))
+    actual = verify_archive_inventory(page, inventory)
+    missing = set(baseline_ids) - {r["id"] for r in inventory}
+    assert missing <= removals, ("Previously published archive identity disappeared; review removal explicitly", sorted(missing-removals))
+    expected_links = {r["href"] for r in inventory}
+    assert_visible_inventory(page, inventory)
     assert page.locator("[data-archive-filters]").is_visible()
     ids=rows.evaluate_all("(rows)=>rows.map(r=>r.dataset.id)")
     assert len(set(ids))==len(ids)
@@ -207,35 +229,50 @@ def verify_archive(page, origin, width, output, baseline_links, added_blog_links
     panel.locator("[data-topic=ai-evaluation]").click()
     panel.locator("[data-source]").select_option("LinkedIn")
     panel.locator("[data-format]").select_option("Short post")
-    expected=rows.evaluate_all("""rows=>rows.filter(r=>JSON.parse(r.dataset.topics).includes('ai-evaluation')&&r.dataset.source==='LinkedIn'&&r.dataset.format==='Short post').length""")
-    assert expected>0 and page.locator("[data-archive-row]:visible").count()==expected
+    expected=[r for r in inventory if 'ai-evaluation' in r["topics"] and r["source"]=='LinkedIn' and r["format"]=='Short post']
+    assert expected
+    assert_visible_inventory(page, expected)
     assert "topic=ai-evaluation" in page.url and "LinkedIn" in page.url
     page.screenshot(path=str(output/f"after-{width}-archive-combined.png"))
-    page.reload(wait_until="load");assert page.locator("[data-archive-row]:visible").count()==expected
+    page.reload(wait_until="load");assert_visible_inventory(page, expected)
     panel.locator("[data-format]").select_option("")
     page.go_back();page.wait_for_function("document.querySelector('[data-archive-filters] [data-format]').value === 'Short post'")
     panel.locator("[data-clear]").click()
     panel.locator("[data-source]").select_option("Medium");panel.locator("[data-format]").select_option("Essay")
-    assert page.locator("[data-archive-row]:visible").count()==rows.evaluate_all("rows=>rows.filter(r=>r.dataset.source==='Medium').length")
-    assert page.locator("[data-archive-row]:visible .access-badge").count()==2
+    medium = [r for r in inventory if r["source"]=="Medium" and r["format"]=="Essay"]
+    assert_visible_inventory(page, medium)
+    assert page.locator("[data-archive-row]:visible .access-badge").count()==sum(r["membersOnly"] for r in medium)
     panel.locator("[data-search]").fill("zzzz-no-such-technical-article")
     assert page.locator("[data-archive-row]:visible").count()==0 and page.locator("[data-empty-results]").is_visible()
     page.screenshot(path=str(output/f"after-{width}-archive-empty.png"))
     panel.locator("[data-clear]").click()
-    assert page.locator("[data-archive-row]:visible").count()==len(expected_links)
+    assert_visible_inventory(page, inventory)
     row_topic=page.locator("[data-topic-link]:visible").first
     topic_value=row_topic.get_attribute("data-topic-link");row_topic.click()
     assert page.locator(f"[data-archive-filters] [data-topic='{topic_value}']").get_attribute("aria-pressed")=="true"
-    assert all(page.locator("[data-archive-row]:visible").evaluate_all("(rows,key)=>rows.map(r=>JSON.parse(r.dataset.topics).includes(key))",topic_value))
+    assert_visible_inventory(page, [r for r in inventory if topic_value in r["topics"]])
     panel.locator("[data-clear]").click()
     panel.locator("[data-sort]").select_option("oldest")
     dates=page.locator("[data-archive-row]:visible").evaluate_all("rows=>rows.map(r=>Date.parse(r.dataset.published))")
     assert dates==sorted(dates)
     page.goto(origin+"writing/archive/?topic=ranking-systems&source=Portfolio+blog",wait_until="load")
-    assert page.locator("[data-archive-row]:visible").count()>0
-    assert all(page.locator("[data-archive-row]:visible").evaluate_all("rows=>rows.map(r=>r.dataset.source==='Portfolio blog'&&JSON.parse(r.dataset.topics).includes('ranking-systems'))"))
+    expected = [r for r in inventory if r["source"]=="Portfolio blog" and "ranking-systems" in r["topics"]]
+    assert expected
+    assert_visible_inventory(page, expected)
     page.goto(origin+"writing/archive/",wait_until="load")
     return len(expected_links)
+
+
+def verify_writing_page(page, inventory):
+    def links(selector):
+        return page.locator(selector).evaluate_all("links=>links.map(a=>({href:a.getAttribute('href'),title:a.textContent.trim()}))")
+    assert links("#professional .writing-rows li > a") == inventory["recentTechnical"], "Recent technical writing is out of date"
+    for source, expected in inventory["beyond"].items():
+        selector = f'[data-beyond-source="{source}"]'
+        assert page.locator(selector).count() == 1, source
+        assert links(selector+" [data-beyond-entry]") == expected, (source,"Beyond Tech display differs from source records")
+    technical_hrefs = {r["href"] for r in inventory["technical"]}
+    assert not technical_hrefs.intersection(r["href"] for entries in inventory["beyond"].values() for r in entries)
 
 
 def main():
@@ -248,11 +285,9 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     results = []
     baseline_archive = {}
-    added_blog_links = {
-        f"/{BASE}/{route}"
-        for route in set(routes(args.after)) - set(routes(args.before))
-        if route.startswith("blog/") and route != "blog/"
-    }
+    writing_inventory = json.loads((args.after/"writing/inventory.json").read_text())
+    inventory = writing_inventory["technical"]
+    removals = {r["id"] for r in writing_inventory["removals"]}
     with tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE"))
         try:
@@ -285,14 +320,17 @@ def main():
                                 assert response and response.ok, (version, width, route)
                                 assert summary["h1"] == 1, (version, width, route, summary)
                                 assert summary["scrollWidth"] <= summary["width"], (version, width, route, summary)
+                                if route=="writing/" and version=="after":
+                                    verify_writing_page(page, writing_inventory)
                                 if route=="writing/archive/" and version=="before":
-                                    baseline_archive[width]=page.locator("[data-archive-row] .archive-title" if page.locator("[data-archive-row]").count() else ".writing-rows li>a").evaluate_all("links=>links.map(a=>a.getAttribute('href'))")
+                                    baseline_archive[width]=[r["id"] for r in archive_rows(page)]
                                 if route=="writing/archive/" and version=="after":
-                                    summary["archiveRows"]=verify_archive(page,origin,width,args.output,baseline_archive[width],added_blog_links)
+                                    summary["archiveRows"]=verify_archive(page,origin,width,args.output,baseline_archive[width],inventory,removals)
                                     nojs=browser.new_page(viewport={"width":width,"height":height},java_script_enabled=False)
                                     try:
                                         nojs.goto(origin+route,wait_until="load")
-                                        assert nojs.locator("[data-archive-row]:visible").count()==summary["archiveRows"]
+                                        verify_archive_inventory(nojs, inventory)
+                                        assert_visible_inventory(nojs, inventory)
                                         assert not nojs.locator("[data-archive-filters]").is_visible()
                                     finally:nojs.close()
                                 if version=="after" and width>=1440:
@@ -325,6 +363,13 @@ def main():
                                                 "route": route, **summary})
                                 name = route.strip("/").replace("/", "-") or "home"
                                 page.screenshot(path=str(args.output / f"{version}-{width}-{name}-top.png"))
+                                if route == "writing/":
+                                    beyond = page.locator("#other-writing")
+                                    assert beyond.is_visible()
+                                    beyond.screenshot(path=str(args.output / f"{version}-{width}-writing-beyond-tech.png"))
+                                    if version == "after":
+                                        for link in beyond.locator("[data-beyond-entry]").all():
+                                            assert link.is_visible() and link.bounding_box()["height"] >= 44
                                 if route == "about/" and version == "before":
                                     page.locator("#contact-title").scroll_into_view_if_needed()
                                     page.screenshot(path=str(args.output / f"before-{width}-contact-top.png"))

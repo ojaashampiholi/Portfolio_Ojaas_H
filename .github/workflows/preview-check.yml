@@ -39,6 +39,7 @@ jobs:
         run: |
           npm ci
           npm run check
+          python3 scripts/test-writing.py
           npx astro build
           python3 scripts/verify.py
           python3 scripts/audit-discoverability.py
