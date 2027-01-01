@@ -146,3 +146,16 @@ with TemporaryDirectory() as tmp:
  d=json.loads(out.read_text());s=d['sources'][0]
  assert s['status']=='partial' and s['lastSuccess']=='2026-09-24T09:00:00Z' and s['fetchedCount']==1 and s['includedCount']==2
 print('PASS: stale successful feed flagged partial with previously verified articles retained.')
+
+# Archive + homepage overlap must not inflate counts or prune rolling astronomy records.
+with TemporaryDirectory() as tmp:
+ out=Path(tmp)/'public-writing.json'
+ old_cos=post('Cosmic Notebook','Older note',10,'https://ojaashampiholi.github.io/the-cosmic-notebook/posts/older/')
+ new_cos=post('Cosmic Notebook','Newer note',1,'https://ojaashampiholi.github.io/the-cosmic-notebook/posts/newer/')
+ out.write_text(json.dumps({'entries':[old_cos], 'sources':[]}))
+ cosmic_url=dict(m.SOURCES)['Cosmic Notebook']
+ with patch.multiple(m,OUT=out,SOURCES=[('Cosmic Notebook',cosmic_url)]),patch.object(m,'fetch',return_value='fixture'),patch.object(m,'extract',return_value=[new_cos,new_cos]),redirect_stdout(StringIO()):
+  m.main()
+ d=json.loads(out.read_text());s=d['sources'][0]
+ assert s['fetchedCount']==1 and s['includedCount']==2 and len(d['entries'])==2
+print('PASS: astronomy rolling-window historical retention and distinct-source health counts.')
