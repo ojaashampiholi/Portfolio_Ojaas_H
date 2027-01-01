@@ -116,6 +116,13 @@ urls={x.text for x in sitemap.iter() if x.tag.endswith('loc')}
 assert urls=={page.canonical for path,page in pages.items() if path.name!='404.html' and 'refresh' not in page.meta},(len(urls),len(pages))
 assert all(u.startswith(origin+'/') for u in urls)
 assert not any('/404' in u for u in urls)
+inventory=json.loads((root/'writing/inventory.json').read_text())['technical']
+assert len({row['id'] for row in inventory}) == len(inventory)
+assert all(row['source'] in ('Portfolio blog','Medium','LinkedIn') for row in inventory)
+native_urls={origin+row['href'] for row in inventory if row['source']=='Portfolio blog'}
+feed_links=[item.findtext('link') for item in rss.findall('./channel/item')]
+assert len(feed_links)==len(set(feed_links)) and set(feed_links)==native_urls, ('RSS inventory mismatch',feed_links,native_urls)
+assert native_urls=={u for u in urls if u.startswith(origin+base+'/blog/') and u!=origin+base+'/blog/'}, 'Sitemap native inventory mismatch'
 robots=(root/'robots.txt').read_text()
 assert ('Allow: /' in robots) if public else ('Disallow: /' in robots)
 if os.getenv('VERIFY_ARTICLE'):
