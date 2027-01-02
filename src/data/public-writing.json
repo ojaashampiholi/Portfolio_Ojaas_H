@@ -1,14 +1,14 @@
 {
-  "refreshed": "2027-01-01T05:50:44.933434+00:00",
+  "refreshed": "2027-01-02T09:05:10.236564+00:00",
   "windowDays": 90,
-  "windowStart": "2026-10-03",
+  "windowStart": "2026-10-04",
   "sources": [
     {
       "name": "LinkedIn",
       "status": "partial",
       "lastSuccess": "2026-12-27T22:33:11.687032+00:00",
       "error": "Some LinkedIn targets could not be checked: No dated articles parsed; preserving last successful snapshot; No dated articles parsed; preserving last successful snapshot; No dated articles parsed; preserving last successful snapshot",
-      "lastChecked": "2027-01-01T05:50:44.933434+00:00",
+      "lastChecked": "2027-01-02T09:05:10.236564+00:00",
       "fetchedCount": 9,
       "includedCount": 27,
       "newestIncluded": "2026-11-07T16:25:49.495000+00:00"
@@ -16,42 +16,66 @@
     {
       "name": "Medium",
       "status": "fresh",
-      "lastSuccess": "2027-01-01T05:50:44.933434+00:00",
+      "lastSuccess": "2027-01-02T09:05:10.236564+00:00",
       "error": null,
-      "lastChecked": "2027-01-01T05:50:44.933434+00:00",
+      "lastChecked": "2027-01-02T09:05:10.236564+00:00",
       "fetchedCount": 10,
-      "includedCount": 10,
-      "newestIncluded": "2026-12-25T22:56:01+00:00"
+      "includedCount": 11,
+      "newestIncluded": "2027-01-01T09:21:01+00:00"
     },
     {
       "name": "Substack",
-      "status": "fresh",
+      "status": "cached",
       "lastSuccess": "2027-01-01T05:50:44.933434+00:00",
-      "error": null,
-      "lastChecked": "2027-01-01T05:50:44.933434+00:00",
-      "fetchedCount": 14,
+      "error": "RSS: HTTP Error 403: Forbidden; archive: HTTP Error 403: Forbidden",
+      "lastChecked": "2027-01-02T09:05:10.236564+00:00",
+      "fetchedCount": 0,
       "includedCount": 14,
-      "newestIncluded": "2026-12-23T21:39:29+00:00",
-      "via": "rss"
+      "newestIncluded": "2026-12-23T00:00:00+00:00",
+      "via": "backup"
     },
     {
       "name": "Cosmic Notebook",
       "status": "fresh",
-      "lastSuccess": "2027-01-01T05:50:44.933434+00:00",
+      "lastSuccess": "2027-01-02T09:05:10.236564+00:00",
       "error": null,
-      "lastChecked": "2027-01-01T05:50:44.933434+00:00",
+      "lastChecked": "2027-01-02T09:05:10.236564+00:00",
       "fetchedCount": 30,
-      "includedCount": 34,
-      "newestIncluded": "2026-12-31T00:00:00+00:00"
+      "includedCount": 35,
+      "newestIncluded": "2027-01-01T00:00:00+00:00"
     }
   ],
   "entries": [
+    {
+      "title": "What a Benchmark Score Leaves Out",
+      "url": "https://ojaashampiholi.medium.com/what-a-benchmark-score-leaves-out-97b367333a00",
+      "published": "2027-01-01T09:21:01+00:00",
+      "source": "Medium",
+      "excerpt": "",
+      "tags": [
+        "machine-learning",
+        "ai-evaluation",
+        "software-engineering",
+        "statistics",
+        "llm"
+      ]
+    },
+    {
+      "title": "Hot methane may help power the ice giants’ strange magnetic fields",
+      "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2027-01-01_solar-system_ice-giants-methane-conductivity/",
+      "published": "2027-01-01T00:00:00+00:00",
+      "source": "Cosmic Notebook",
+      "excerpt": "",
+      "tags": [
+        "Solar System & Planetary Science"
+      ]
+    },
     {
       "title": "Two planets near a five-to-four rhythm give away their masses",
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-31_exoplanets_toi-4647-orbital-rhythm/",
       "published": "2026-12-31T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "",
+      "excerpt": "Around TOI-4647, the inner planet makes nearly five trips for every four by the outer planet. When one tends to cross the star early, the other tends to cross late, a clue to how strongly they pull on each other.",
       "tags": [
         "Exoplanets"
       ]
@@ -144,9 +168,9 @@
     {
       "title": "The Intellectual Property Paradox, Part I: The Measure of a Genius",
       "url": "https://ojaashampiholi.substack.com/p/the-intellectual-property-paradox",
-      "published": "2026-12-23T21:39:29+00:00",
+      "published": "2026-12-23T00:00:00+00:00",
       "source": "Substack",
-      "excerpt": "By Ojaas H",
+      "excerpt": "Unofficial fan fiction.",
       "tags": []
     },
     {
@@ -164,7 +188,7 @@
       "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-22_solar-system_hera-orbiting-boulders/",
       "published": "2026-12-22T00:00:00+00:00",
       "source": "Cosmic Notebook",
-      "excerpt": "ESA's Hera spacecraft expected to find two asteroids at Didymos. Instead, its cameras revealed hundreds of smaller boulders moving through the system, some as small as a football and others about the size of a washing machine.",
+      "excerpt": "",
       "tags": [
         "Solar System & Planetary Science"
       ]
@@ -359,7 +383,7 @@
     {
       "title": "The Things We Leave Unanswered",
       "url": "https://ojaashampiholi.substack.com/p/the-things-we-leave-unanswered",
-      "published": "2026-12-07T22:23:28+00:00",
+      "published": "2026-12-07T00:00:00+00:00",
       "source": "Substack",
       "excerpt": "An apology from a civilisation that never existed.",
       "tags": []
@@ -541,7 +565,7 @@
     {
       "title": "A recommender doesn’t just learn what people want.",
       "url": "https://www.linkedin.com/posts/ojaashampiholi_a-recommender-doesnt-just-learn-what-people-activity-7519759927226339328-XrAs",
-      "published": "2026-10-24T14:01:17.033000+00:00",
+      "published": "2026-10-24T14:01:17.007000+00:00",
       "source": "LinkedIn",
       "excerpt": "A recommender doesn’t just learn what people want. It can change what they want next. I’ve seen versions of this in production: after recommendations influenced what users explored, the next round of behavior data no longer looked quite like the old one. Meta’s new GEM architectu",
       "tags": []
@@ -663,7 +687,7 @@
     {
       "title": "Apple Pay hit India a decade late.",
       "url": "https://www.linkedin.com/posts/ojaashampiholi_apple-pay-hit-india-a-decade-late-launch-activity-7511340058743005185-miD-",
-      "published": "2026-10-01T08:23:43.952000+00:00",
+      "published": "2026-10-01T08:23:43.936000+00:00",
       "source": "LinkedIn",
       "excerpt": "Apple Pay hit India a decade late. Launch day is easy- Axis Bank cards, no UPI, and big headlines. The real scoreboard is quieter: did the tap work, and more importantly did they tap again next week? Payments are won on reliability, not launch day and the verdict on this one rema",
       "tags": []
@@ -907,6 +931,20 @@
       "windowDays": 180,
       "entries": [
         {
+          "title": "What a Benchmark Score Leaves Out",
+          "url": "https://ojaashampiholi.medium.com/what-a-benchmark-score-leaves-out-97b367333a00",
+          "published": "2027-01-01T09:21:01+00:00",
+          "source": "Medium",
+          "excerpt": "",
+          "tags": [
+            "machine-learning",
+            "ai-evaluation",
+            "software-engineering",
+            "statistics",
+            "llm"
+          ]
+        },
+        {
           "title": "Why an AI Agent Still Remembers What You Deleted",
           "url": "https://ojaashampiholi.medium.com/why-an-ai-agent-still-remembers-what-you-deleted-2a3400474ed6",
           "published": "2026-12-25T22:56:01+00:00",
@@ -946,20 +984,6 @@
             "ai",
             "machine-learning"
           ]
-        },
-        {
-          "title": "Why the Same Model Passes One Benchmark and Fails Another",
-          "url": "https://ojaashampiholi.medium.com/why-the-same-model-passes-one-benchmark-and-fails-another-abf8d6013056",
-          "published": "2026-12-14T14:31:01+00:00",
-          "source": "Medium",
-          "excerpt": "",
-          "tags": [
-            "benchmarking",
-            "evaluation",
-            "artificial-intelligence",
-            "large-language-models",
-            "machine-learning"
-          ]
         }
       ]
     },
@@ -970,15 +994,15 @@
         {
           "title": "The Intellectual Property Paradox, Part I: The Measure of a Genius",
           "url": "https://ojaashampiholi.substack.com/p/the-intellectual-property-paradox",
-          "published": "2026-12-23T21:39:29+00:00",
+          "published": "2026-12-23T00:00:00+00:00",
           "source": "Substack",
-          "excerpt": "By Ojaas H",
+          "excerpt": "Unofficial fan fiction.",
           "tags": []
         },
         {
           "title": "The Things We Leave Unanswered",
           "url": "https://ojaashampiholi.substack.com/p/the-things-we-leave-unanswered",
-          "published": "2026-12-07T22:23:28+00:00",
+          "published": "2026-12-07T00:00:00+00:00",
           "source": "Substack",
           "excerpt": "An apology from a civilisation that never existed.",
           "tags": []
@@ -1006,11 +1030,21 @@
       "windowDays": null,
       "entries": [
         {
+          "title": "Hot methane may help power the ice giants’ strange magnetic fields",
+          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2027-01-01_solar-system_ice-giants-methane-conductivity/",
+          "published": "2027-01-01T00:00:00+00:00",
+          "source": "Cosmic Notebook",
+          "excerpt": "",
+          "tags": [
+            "Solar System & Planetary Science"
+          ]
+        },
+        {
           "title": "Two planets near a five-to-four rhythm give away their masses",
           "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-31_exoplanets_toi-4647-orbital-rhythm/",
           "published": "2026-12-31T00:00:00+00:00",
           "source": "Cosmic Notebook",
-          "excerpt": "",
+          "excerpt": "Around TOI-4647, the inner planet makes nearly five trips for every four by the outer planet. When one tends to cross the star early, the other tends to cross late, a clue to how strongly they pull on each other.",
           "tags": [
             "Exoplanets"
           ]
@@ -1034,16 +1068,6 @@
           "excerpt": "Fifteen years of solar observations reveal two families of waves traveling in opposite directions relative to the Sun’s rotation. The slower family fits a prediction for waves that depend on magnetism.",
           "tags": [
             "Sun & Space Weather"
-          ]
-        },
-        {
-          "title": "Ultraviolet light may help build bigger molecules in Titan’s clouds",
-          "url": "https://ojaashampiholi.github.io/the-cosmic-notebook/posts/2026-12-28_solar-system_titan-benzene-ice/",
-          "published": "2026-12-28T00:00:00+00:00",
-          "source": "Cosmic Notebook",
-          "excerpt": "A floating crystal of benzene ice made larger molecules when researchers shone ultraviolet light on it. The lab result suggests that clouds high above Saturn's moon Titan could change what reaches its surface.",
-          "tags": [
-            "Solar System & Planetary Science"
           ]
         }
       ]
